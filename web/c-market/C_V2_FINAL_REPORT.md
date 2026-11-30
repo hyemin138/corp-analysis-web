@@ -1,5 +1,7 @@
 # C 대시보드 V2 최종 인계 보고서
 
+2026-11-27 인계 판본 기록입니다. 후속 연구 흐름 연결 개정은 C_STORY_INTEGRATION_FINAL_REPORT.md와 신규 독립 검수 상태를 참고하세요. 이 문서의 이전 ZIP·Git·검사 결과를 새 판본 전체의 결과로 해석하지 않습니다.
+
 ## 1. 작업 범위와 기준
 
 `hyemin138/corp-analysis-web`의 기존 Draft PR #2와 `feat/c-market-dashboard`를 이어서 작업했다. 시작 기준은 `49e13b5`, 당시 작업트리는 깨끗했고 main은 `d166d2d`였다. 저장소는 안내 폴더 중심으로 실제 공통 프런트엔드·DB·API가 없어, 기존 C 모듈을 `web/c-market` 안에서 독립 실행하도록 유지했다. main, A/B, DB, 전처리, 기존 공통 파일은 변경하지 않았다.
