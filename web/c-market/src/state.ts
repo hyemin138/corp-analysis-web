@@ -1,6 +1,6 @@
 import type {MarketData} from './data/provider';
 import {evaluationRows,MODEL_LABELS,PORTS,ROUTES,shiftDate,STATES} from './domain.ts';
-export type View='market'|'context'|'compare'|'forecast';
+export type View='market'|'context'|'compare'|'forecast'|'cross';
 export interface Preferences {
  view:View;start:string;end:string;date:string;index:string;contextIndex:string;freightKeys:string[];routeKeys:string[];portKeys:string[];
  frequency:'daily'|'weekly';transitMode:'level'|'percent';compareState:string;aDate:string;bDate:string;
@@ -18,7 +18,7 @@ export function initialPreferences(d:MarketData,saved:Partial<Preferences>={}):P
  const pick=(a:unknown,defs:string[],allowed:string[])=>Array.isArray(a)?[...new Set(a.filter(x=>typeof x==='string'&&allowed.includes(x)))]:defs;
  const year=['ALL','2025','2026'].includes(saved.year??'')?saved.year!:'ALL';
  const rows=evaluationRows(d).filter(x=>year==='ALL'||x.origin.startsWith(year));
- return {view:['market','context','compare','forecast'].includes(saved.view??'')?saved.view!:'market',start,end,date,
+ return {view:['market','context','compare','forecast','cross'].includes(saved.view??'')?saved.view!:'market',start,end,date,
  index:['KCCI','SCFI','CCFI'].includes(saved.index??'')?saved.index!:'KCCI',contextIndex:Object.keys(ROUTES).includes(saved.contextIndex??'')?saved.contextIndex!:'KCCI',
  freightKeys:pick(saved.freightKeys,['KCCI','SCFI','CCFI'],Object.keys(ROUTES).concat(['SCFI','CCFI'])),
  routeKeys:pick(saved.routeKeys,['KNEI','KMDI','KUWI'],Object.keys(ROUTES).filter(k=>k!=='KCCI')),

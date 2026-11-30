@@ -10,12 +10,13 @@ export function ResearchEntry(){
  </section>;
 }
 
-export function ResearchBridge(){
+export function ResearchBridge({onContinue}:{onContinue?:()=>void}={}){
  return <section className="research-bridge" aria-label="C에서 교차분석으로 이어지는 질문">
   <span className="eyebrow">다음 연구 질문 · 팀 통합 준비</span>
   <h2>시장 변화는 기업·고객산업의 변화와 어떤 관계를 보일까요?</h2>
   <p>C에서 관찰한 운임·통항환경을 태웅의 수익성과 한국 PE·PP 수출 지표의 변화에 나란히 놓고, 어떤 동시 변화와 반례를 검토할 수 있을까요? 상관과 기간 비교로 실제 원인을 확정하지 않습니다.</p>
   <details><summary>교차분석·결론에 전달할 기준</summary><ul><li>분기15개·연간6개·월별46개 표본을 구분하고 검정별 유효 표본과 보정 여부를 표시합니다.</li><li>종합물류 사업표의 단일분기 총이익률과 연결 영업이익률을 구분합니다.</li><li>확인된 사실 / 탐색적 관계 / 미확인 원인 / 경영 점검을 나눕니다.</li></ul></details>
-  <small>교차분석과 결론의 정식 화면 위치·제작 담당·공통 라우트는 팀 공동 결정사항입니다. 연구 결과를 연결하는 방식은 팀 합의 후 정합니다.</small>
+  <small>교차분석과 결론의 전체 프로젝트 최종 배치·제작 담당은 팀 공동 결정사항입니다. 현재 연결된 교차분석은 팀 승인 전 검토 시안입니다.</small>
+  {onContinue&&<button className="button primary" onClick={onContinue}>교차분석 · 검토 열기</button>}
  </section>;
 }
