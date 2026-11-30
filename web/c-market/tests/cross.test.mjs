@@ -1,0 +1,5 @@
+import{test}from'node:test';import assert from'node:assert/strict';
+import{displayValue,pearson,ranks,reproduceCorrelation}from'../src/cross/analysis.ts';
+test('cross units distinguish fraction, percent, plain log and HHI',()=>{assert.equal(displayValue(.09,'fraction'),9);assert.equal(displayValue(9,'percent'),9);assert.equal(displayValue(.1,'ln_ratio'),10);assert.equal(displayValue(.15,'hhi'),.15);assert.equal(displayValue(null,'ln_ratio'),null);assert.equal(displayValue(-1,'log1p_diff'),-1);});
+test('correlation uses complete finite pairs, average tied ranks and no zero fill',()=>{assert.deepEqual(ranks([2,2,4,1]),[2.5,2.5,4,1]);assert.equal(pearson([1,1,1],[1,2,3]),null);assert.equal(pearson([1,2],[2,3]),null);const s=reproduceCorrelation([{quarter:'q1',a:1,b:2},{quarter:'q2',a:null,b:3},{quarter:'q3',a:2,b:4},{quarter:'q4',a:3,b:6}],'a','b');assert.equal(s.n,3);assert.equal(s.pearson,1);assert.equal(s.spearman,1);});
+test('source fields are not mutated by display conversion',()=>{const a={margin:.09,change:.1,hhi:.15};displayValue(a.margin,'fraction');displayValue(a.change,'ln_ratio');assert.deepEqual(a,{margin:.09,change:.1,hhi:.15});});

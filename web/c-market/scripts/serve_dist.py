@@ -11,7 +11,7 @@ class Handler(SimpleHTTPRequestHandler):
    self.send_response(204);self.end_headers();return
   super().do_GET()
  def translate_path(self,path):
-  if urlsplit(path).path=='/data/market.json':return str(R/'public/data/market.json')
+  if urlsplit(path).path in ('/data/market.json','/data/cross-analysis.json'):return str(R/'public'/urlsplit(path).path.lstrip('/'))
   return super().translate_path(path)
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--port',type=int,default=4194);args=p.parse_args()
