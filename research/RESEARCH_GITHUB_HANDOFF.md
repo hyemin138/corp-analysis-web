@@ -25,11 +25,13 @@ GitHub의 `research/README.md`부터 읽고 원자료 담당자에게 입력 계
 
 ## 독립 검수 기록
 
-Vera / Claude Sonnet 5.5: 초기 `4b2e1cc` 공개 코드 QA CHANGES_REQUIRED(P1 입력계약2, P2 권고6) → `da06bb6`에서 기존 항목 해결. 추가 P1인 XLS2개/3개 문서 충돌을 실제3파일790행 기준으로 수정했으며 최종 재검수 대기다. 원자료/원본함수/실제수치 대사는 검수 범위 밖이다.
+Vera / Claude Sonnet 5.5: 최종 검수 SHA **e010d8ad1bc6c8265aeb9aa75be73f6c51ebba5f**, **PASS_IN_SCOPE**. 초기 입력 계약·재현 절차·추가 입력/잠금 경계 지적을 수정하고 P0~P2가 남지 않았음을 확인했다. 공식 core6·guard11 통과, 이관 해시19/19·공개 패키지 검사 통과. forecast3은 Python3.13 보조 통과이며 지정3.12 원 재현이 아니다. 원자료/원본함수/실제수치 대사는 검수 범위 밖이다.
 
-Research Editor / Claude Sonnet 5.5: 초기 `4b2e1cc` 공개 코드·문서 QA CHANGES_REQUIRED(P1 4) → `da06bb6`에서 P1 모두 해결. 추가 P2인 사전/사후 해시 검사·단계간 정확비교·부분잠금 처리를 수정했으며 최종 재검수 대기다. 검수자가 실제 실행한 forecast fixture는 Python3.13 보조 결과이며 지정3.12 환경의 실데이터 재현은 작성자 범위다.
+Research Editor / Claude Sonnet 5.5: 같은 **e010d8a**에서 **PASS_IN_SCOPE**, P0~P2 없음. 문서·공개 코드의 입출력/실행 경계, 합성20건·pip check·패키지 검사를 확인했다. 검수 환경 두 개 모두 Python3.13.3이므로 forecast fixture는 보조 결과이며 지정3.12 실데이터 재현은 작성자 범위다. 이 SHA 뒤의 인계 상태 기록 변경은 문서만 해당한다.
 
 원자료를 포함한 Claude 검수 요청은 외부모델에 비공개 입력이 전달될 수 있다는 이유로 자동 승인 심사에서 거부됐다. 별도 worktree의 Git tracked 공개 코드·문서만 검수했다. 원자료 독립 QA를 완료로 표시하지 않는다.
+
+남은 P3: Windows 보고서 파일 교체가 일시 잠금으로 실패할 수 있어 **종료코드가0이 아니면 JSON의 과거 상태를 신뢰하지 않는다**. validator 실패 항목 목록은 콘솔에 있고 JSON에는 FAIL/error만 남을 수 있으므로 콘솔도 보존한다. legacy 취득목록에 필수 retrieved_utc가 없으면 KeyError로 중단한다(작성자 실제 사본의 a-legacy 재실행은 통과). 루트 README는 기존 파일 보존을 위해 수정하지 않았으므로 PR 본문의 research/README 진입 링크를 사용한다. 원 검수 보고서는 각 QA worktree의 `_local/qa/FINAL_PUBLIC_RECHECK.md`에 보관하고 공개에는 이 요약만 넣었다.
 
 검수 원문은 비공개 로컬 `_local/qa`에 보존하며 원자료·개인 경로가 포함될 수 있는 보고서는 자동 커밋하지 않는다. 검수한 SHA·판정·수정 사항은 완료 후 여기에 요약한다.
 

@@ -17,7 +17,7 @@
 
 아래 상태는 **작성자 실제 실행 결과**이며 원자료 독립 QA 통과를 뜻하지 않는다. 원문→보조기업 포함 채택 FY 입력의 자동 조립은 미포함이다. 지표 단계는 채택 원금액·판본·분류 입력을 별도로 받아 재현했다. 기존 QA 문서인 FINAL_QA_STATUS/release는 비공개 전달 자료라 GitHub에 없으며, REUSED_VERIFIED의 범위는 팀 내부에서 별도 확인해야 한다.
 
-대조 합계54 CSV는 A4종+정규화패널1종+로그5종=10, C상태20, 예측22, 특징2다. 공개 `REPRODUCTION_MANIFEST.json`의 comparisons가 파일명·기준SHA·제외 주석 열을 전수 열거한다. 초기 대조51개 바이트 동일에서 WC 비가산 표시를 추가한 뒤 **50개 바이트 동일**이다. 나머지4개는 표현 정밀도/제외 군집 주석/새 additivity 메타 열 차이이며 비교한 기존 값·열은 일치했다. `research.run compare`로 재실행할 수 있다. 기준54CSV는 manifest 경로대로 비공개 `_local/reference`에 별도 제공받아야 한다. 입력118파일 SHA 검사도 `verify-inputs`로 실행한다.
+대조 합계54 CSV는 A4종+정규화패널1종+로그5종=10, C상태20, 예측22, 특징2다. 공개 `REPRODUCTION_MANIFEST.json`의 comparisons가 파일명·기준SHA·제외 주석 열을 전수 열거한다. 초기 대조51개 바이트 동일에서 WC 비가산 표시를 추가한 뒤 **50개 바이트 동일**이다. 나머지4개는 표현 정밀도/제외 군집 주석/새 additivity 메타 열 차이이며 비교한 기존 값·열은 일치했다. `research.run compare`로 재실행할 수 있다. 기준54CSV는 manifest 경로대로 비공개 `_local/reference`에 별도 제공받아야 한다. 입력118파일 SHA 전체 검사는 `verify-inputs --phase all`로 실행한다.
 
 작성자 로컬 증빙은 `_local/work/comparison_all.json`, `input_verification_all_delivered.json`, `input_verification_all_generated.json`, `validation_all.json`, `_local/raw_recheck.json` 및 단계별 로그다. 입력118개는 전달108개·생성10개로 구분한다. 원문 검산은 먼저 a-legacy/a-dart를 재실행한 다음 **추출CSV↔최종패널**252셀을 비교한다. CSV만 읽는 검산을 매번 HTML을 새로 읽는 검사라고 부르지 않는다. 이 증빙에는 연구자료가 들어갈 수 있어 Git에 포함하지 않는다.
 
@@ -42,3 +42,5 @@ A 최종 release에는 생성 코드 뒤에 보강된 비교기업 limitation �
 ## 독립 QA
 
 실제 Claude Vera 및 Research Editor의 이번 **공개 코드·문서** 검수는 인계 문서에 최종 판정·검수 SHA·범위를 기록한다. 원자료 포함 검수는 외부모델 노출 위험으로 자동 승인 심사에서 거부되어 미수행이다. 원자료·실제 결과의 독립 검수로 확대하지 않는다. 이전 대시보드 검수 결과를 이번 연구 코드 검수로 재사용하지 않는다.
+
+최종 공개 검수는 두 역할 모두 **e010d8a / PASS_IN_SCOPE**, P0~P2 없음이다. 공식 core6·guard11과 공개 코드/문서 검사를 통과했고 forecast3은 검수자 Python3.13 보조 결과다. 작성자는 별도 Python3.12 환경에서 forecast3 및 실제 모델·평가를 실행했다. P3와 종료코드/보고서 주의사항은 인계 문서에 남겼다.
