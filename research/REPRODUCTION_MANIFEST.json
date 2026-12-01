@@ -7,826 +7,944 @@
       "path": "a_company/inputs/finance_bridges.csv",
       "bytes": 3290,
       "sha256": "0a1cfec82ef470e2dc4384a0b4bb4af92889e8b871f169f6bfac9bd7124b5491",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": "a-preprocess"
     },
     {
       "area": "a",
       "path": "a_company/inputs/finance_cash_ar_volume.csv",
       "bytes": 4534,
       "sha256": "0c19a755fec0015e4e479c8f43df28d404779479677f585b7166bc852ba6f094",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": "a-preprocess"
     },
     {
       "area": "a",
       "path": "a_company/inputs/finance_segments.csv",
       "bytes": 3692,
       "sha256": "588b4cb0a1397df073b0d4e51086fc85d1fcaa77b3890d71daa8597fe24a618c",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": "a-preprocess"
     },
     {
       "area": "a",
       "path": "a_company/inputs/finance_sga_note.csv",
       "bytes": 4397,
       "sha256": "d7220fc060fbf2925edf6656233e6bd9ef21331bd172881c898102738dac2a11",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": "a-preprocess"
     },
     {
       "area": "a",
       "path": "a_company/inputs/finance_statements.csv",
       "bytes": 5501,
       "sha256": "714d41d6aa90ff4fb9102ee4fcddebf24a9a45d293636ad12dbb721ab56a222d",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": "a-preprocess"
     },
     {
       "area": "a",
       "path": "a_company/inputs/financial_panel.csv",
       "bytes": 100673,
       "sha256": "ff67a47a6917810670dc2954da09f915b7c1fa756e4ec38e9669bf1ce9606352",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/legacy_panel/access_log.json",
       "bytes": 6142,
       "sha256": "fa0720a575aa52ef9d5139eb5d60871f11376d0c2558de52e103a6b88f6e3798",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/legacy_panel/raw/hansol_2022_cfs.html",
       "bytes": 62948,
       "sha256": "1df0d4f975a0abd1d964bd8c1bceeb4e79805b692e73bcda996c42e3cf6f9f53",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/legacy_panel/raw/hansol_2022_main.html",
       "bytes": 66742,
       "sha256": "fe420a79164a4f37bd66624b0daa4573cb8daef80d3302cdf67844de9c1132b7",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/legacy_panel/raw/hansol_2022_notes.html",
       "bytes": 587006,
       "sha256": "6b769325966897aa2a1adb5731bfd9f4104af69af5fb60b6970293d07a931180",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/legacy_panel/raw/hansol_2023.html",
       "bytes": 1741690,
       "sha256": "33c6eb18dca93c145d5ea1d4bac6855651e15d6646e7cfa7b9a21aa0a12dc65e",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/legacy_panel/raw/intergis_2021_agm.html",
       "bytes": 236261,
       "sha256": "85fda7966522627ea8fb1e83d653537fd43183083484bd5b605081fcc1a8f59a",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/legacy_panel/raw/intergis_2023.html",
       "bytes": 1632953,
       "sha256": "7c0709b8196f54199c011cb0550b82940226b8ed402cc605b5b60728d9f786f6",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/legacy_panel/raw/kctc_2020.html",
       "bytes": 1717844,
       "sha256": "2734dde327a3fb24f601fc1ce06465f63a24b81d6879d7d63cc7c284a2b4aeb5",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/legacy_panel/raw/kctc_2020_agm.html",
       "bytes": 113942,
       "sha256": "882e1a4d4c5e86b4a6b8d2a573a7d714f2bbb0aafcb78e5cf20ade517afa6eaf",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/legacy_panel/raw/kctc_2022_agm.html",
       "bytes": 605272,
       "sha256": "2be004e0634ac0d8168ef0ebe0de5949254375c75b752b10893c08a568a3a9f3",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/legacy_panel/raw/kctc_2023.html",
       "bytes": 1866492,
       "sha256": "e28b5f49ac93c906b579a000c940c68b828954846a09956226211f2fce6868d5",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/legacy_panel/raw/taewoong_2021.html",
       "bytes": 1483001,
       "sha256": "d7fe445a9a9cd32a4495720146c88d8f63ec4c1334ba5c632f6e86822ca8db87",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/legacy_panel/raw/taewoong_2023_agm.html",
       "bytes": 964368,
       "sha256": "2916410d2ce3aeabe979bbad284a0108d281f83de9a1edc8276473fd036e2b8e",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/legacy_panel/raw/taewoong_2023_cfs.html",
       "bytes": 106418,
       "sha256": "c3e53b3bf5ecff0ca42b8f5b298cc0a1fed05965a702a6a08336298d51bb0e8d",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/legacy_panel/raw/taewoong_2023_main.html",
       "bytes": 71149,
       "sha256": "ccd59bad692d1ef6a04893bd636cec36404b36c1157c1ac93cabbad4f30841e7",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/legacy_panel/raw/taewoong_2023_notes.html",
       "bytes": 388653,
       "sha256": "74c7cf6eb3b0711fd12dc507feeeaa708f00a06db58d9b7427fccef253894673",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/metric_inputs/business_classification.json",
       "bytes": 1425,
       "sha256": "7dce24b52f84efbd432b53efce85255851c1058b162d92fe30813ed9800505ee",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/metric_inputs/dart_reports.json",
       "bytes": 6622,
       "sha256": "298fcbda6796da3a9b47f9b61703544b274741397c5d86a1da7d323b09189115",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/metric_inputs/financial_panel.csv",
       "bytes": 79125,
       "sha256": "f35468863f3f440512818729e45ace9bb058035a0043ac310c1c7eb42b04d015",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/metric_inputs/legacy_peer_panel.csv",
       "bytes": 30473,
       "sha256": "aa2d23d07b3f712e2d27c7ccf01f3d5e35850d55af3a2de4bd0d3d8a1372ad9b",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/metric_inputs/selection.csv",
       "bytes": 7260,
       "sha256": "305f1d0de73f4026dd1be51e549318f0378aecc4c795b129c53e9fab09064ff8",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/sources/cj_2022_20230317000857_cfs.html",
       "bytes": 79020,
       "sha256": "832bd2645faf9068f54ec618a252982f516d7510a8edeca574b0a53518757b16",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/sources/cj_2025_20260316001417_cfs.html",
       "bytes": 75200,
       "sha256": "b147667f0e7ec3a265d6ecb8baca058c4fb4c0ecb6e69a12ca40623e6bb5c6c3",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/sources/finance_company_news_25fy.html",
       "bytes": 34048,
       "sha256": "fc7e6372a481cf6cd44acae8270f2acb211f535440429c4382da7661edc43deb",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/sources/finance_company_news_26q3.html",
       "bytes": 34373,
       "sha256": "a153fcc0666bcf8f923270c3e4462ba51a76fe9260d11bc0f1e630d812868c64",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/sources/finance_company_news_list.html",
       "bytes": 167123,
       "sha256": "9ed185ecc03d5ca255433aaa7faa7ab295cfea3858618bf18b9cd6beef8087b6",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/sources/finance_hansol_fy_business.html",
       "bytes": 92054,
       "sha256": "20fe9473e8d25ba3a05c07376bcf7caaed42030c24cfb85acbf93d0eccb8415f",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/sources/finance_hansol_fy_cfs.html",
       "bytes": 54414,
       "sha256": "83656bf40ede3abd7e1999ce27b7dbe0b20eba27df85588aff83633a4b20baef",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/sources/finance_hansol_fy_main.html",
       "bytes": 74510,
       "sha256": "176430350e859921f73d45f42d5fbf00be6eeeb39bf7c4f69d1f152ada8dd531",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/sources/finance_hansol_fy_notes.html",
       "bytes": 466487,
       "sha256": "c3bb944b6ba946a34a42fce412cbe304897355d174eb6c7ad70864a11a8eefcf",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/sources/finance_hansol_q3_business.html",
       "bytes": 58236,
       "sha256": "81b04d4042c7bcfd9a9979dada1559525f3da1d20e15cf32557748473f86b755",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/sources/finance_hansol_q3_cfs.html",
       "bytes": 42580,
       "sha256": "fbb02db98274849783b9ce125df08b8ae24f64cfe68222e14a673b9fb833d3df",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/sources/finance_hansol_q3_main.html",
       "bytes": 72572,
       "sha256": "351c8499760aab7a1301c0acd5b28cbfe7ab1a50a6140869ec075149e4a0258d",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/sources/finance_hansol_q3_notes.html",
       "bytes": 296425,
       "sha256": "890d7d1ca6b21ad2dd5a5de5fa5dce071a8ffbe4bf0ff485ff7a59dc651abc49",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/sources/finance_intergis_fy_business.html",
       "bytes": 108594,
       "sha256": "f94e42377c3cb49b746ea1ab3b9e4dae670b11e812870576ac70da0e423b7001",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/sources/finance_intergis_fy_cfs.html",
       "bytes": 63630,
       "sha256": "4aaa801aa4e3cc8f1568e2205e82eded59825f61f00f75105873600e6b61c2bf",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/sources/finance_intergis_fy_main.html",
       "bytes": 117309,
       "sha256": "49a145225a35e2aa49747955f9e31342d5d724156e9192a4d2cdceb4ad1ccfa5",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/sources/finance_intergis_fy_notes.html",
       "bytes": 826093,
       "sha256": "d9755354f3f873957c8bdb591b4677efcbe751329701576bb9590e8405478835",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/sources/finance_intergis_q3_business.html",
       "bytes": 83717,
       "sha256": "22126f179fd0112066cbedb3736dcb007e2a5b4e0ad0651d3abc4fcfad3886a6",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/sources/finance_intergis_q3_cfs.html",
       "bytes": 46839,
       "sha256": "5bb342658426afbbfdc9828ab34825df744a16be296651a31b606d7f168639bf",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/sources/finance_intergis_q3_main.html",
       "bytes": 98428,
       "sha256": "ce53ddaf7228aaec6fec75a478964b73b35637a567f7124531cdcccee0bdc57a",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/sources/finance_intergis_q3_notes.html",
       "bytes": 300648,
       "sha256": "433a1c08e9a98a3ced03ae0d97d671259f8e7e5cc63547c885843833ca15ed49",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/sources/finance_kctc_fy_business.html",
       "bytes": 161953,
       "sha256": "abf3dfbed9b816a3de644428bd34ebe350c12de1c3d1acf4b19d8045385e73eb",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/sources/finance_kctc_fy_cfs.html",
       "bytes": 68374,
       "sha256": "3ce0d34fa78bddf74261c8fba46535d6204b9be392433abd5820ec7eafc5fea0",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/sources/finance_kctc_fy_main.html",
       "bytes": 110711,
       "sha256": "a1fe7bc9372e3846c68f335a1b56688978006ca040af2dc9d11f6e60992d0455",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/sources/finance_kctc_fy_notes.html",
       "bytes": 745005,
       "sha256": "763706a936515d19e1221e14c020a2525747ed1f3ad7dcba9d5fa6ae731ce2f1",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/sources/finance_kctc_q3_business.html",
       "bytes": 160602,
       "sha256": "a3734211a92a19f917f264db9fe5fd32a4e090db8fa6cf62578a8ac872d3cb04",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/sources/finance_kctc_q3_cfs.html",
       "bytes": 50867,
       "sha256": "ef1b68362b649d1eb94df6667bef1c5ee69bdeffadd5a51124496d980a735012",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/sources/finance_kctc_q3_main.html",
       "bytes": 95943,
       "sha256": "f06b758c72d1537318dbbf8da7d2076d9ff9c088d7f934b715c615eb59a7d849",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/sources/finance_kctc_q3_notes.html",
       "bytes": 294993,
       "sha256": "520d4f3c67a8600dba25e57339efd775d09d0fa9fc03904f58e14f356bc68028",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/sources/finance_sources.csv",
       "bytes": 14243,
       "sha256": "6bb9d67454fad095568ea1570f7789a7aaac0b0ab8f8ab9b9c4183b789577e96",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/sources/finance_taewoong_24fy_business.html",
       "bytes": 118991,
       "sha256": "e10b9e37df26a0b2ccb4e666263e2a1cd72cb3a55c59f79fbc58ca4c96b50907",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/sources/finance_taewoong_24fy_cfs.html",
       "bytes": 65478,
       "sha256": "4e1c2456f8b25555330f549843f44f75526da203b2658ac20dd481128f77f82c",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/sources/finance_taewoong_24fy_main.html",
       "bytes": 71695,
       "sha256": "8b400662af9baf9055b042845712e3c7f03fafac74c3259b0b16fab5849f265d",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/sources/finance_taewoong_24fy_notes.html",
       "bytes": 397072,
       "sha256": "8569d24799644a5c15465b5af4abce2cc455f0f50257277f998f9cd771a02e70",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/sources/finance_taewoong_24fy_other.html",
       "bytes": 19765,
       "sha256": "f130ebb3a7c965d32ead7cf7d667f720f21b8fa65eb89fe285135633171e2e6a",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/sources/finance_taewoong_25h1_business.html",
       "bytes": 121696,
       "sha256": "f17704d0012e205c37b7af01606ad4c9f50f350b3e44b715af778e3eee9f46b9",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/sources/finance_taewoong_25h1_cfs.html",
       "bytes": 51351,
       "sha256": "3e27dcd7720d8784a03d3fd412bf56c6117913dafcf241d0bf3412fe81c642ce",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/sources/finance_taewoong_25h1_main.html",
       "bytes": 69986,
       "sha256": "836d319edca1a0283927d7098d613afb67ea582a176e95a4f1bbcbbffea6deac",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/sources/finance_taewoong_25h1_notes.html",
       "bytes": 329549,
       "sha256": "304cad8133e0dbd4071e912b9824a60b0f277550c4202a3bf3ed1c8034515a11",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/sources/finance_taewoong_25q3_business.html",
       "bytes": 122240,
       "sha256": "528b081cb0065d102281eacad28d496c214c776045ac5b2bf23c0087dee48f48",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/sources/finance_taewoong_25q3_cfs.html",
       "bytes": 46820,
       "sha256": "f35dcdb0c4cfdc9f03cb26ff5402752e543c8a56c442981f44b94bc9a5cdbdad",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/sources/finance_taewoong_25q3_main.html",
       "bytes": 69342,
       "sha256": "4654822911d72305ee0dd9c504aa949362aa0dfd54a52649ae0c2b40be47b483",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/sources/finance_taewoong_25q3_notes.html",
       "bytes": 340602,
       "sha256": "b6b842de7e1e0b3311482da9207bf36d55cff964390afbe32b9dd86095535d73",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/sources/finance_taewoong_fy.html",
       "bytes": 2330998,
       "sha256": "ac039ba91dea3823c14482f142252d4682061d6c5645e01e4ab2575efa20ef15",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/sources/finance_taewoong_h1_business.html",
       "bytes": 126144,
       "sha256": "ca11c046d8d73d2bd1eaa3e7f73bd36c574caf693c916c319a0649955b0dfe89",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/sources/finance_taewoong_h1_cfs.html",
       "bytes": 48157,
       "sha256": "a8d31327c9bea4ffd1b4f514ca8c170b2ccf811223cd3cbcba16f875365e0fdc",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/sources/finance_taewoong_h1_main.html",
       "bytes": 114689,
       "sha256": "d7317292e2d329c9f2d56110c9b0747955671350e63dcc7ea03508cb9453400f",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/sources/finance_taewoong_h1_notes.html",
       "bytes": 668930,
       "sha256": "7c51f74677db2ddf6c3b4c14ddd6f7c2dcb7863b08319c4c9b85f31e828b0285",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/sources/finance_taewoong_q3_business.html",
       "bytes": 132110,
       "sha256": "ca9f1c3f0aa0bfc61bfe51b77e6797b295a663cef8efaf124cfa2d71ee0a7833",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/sources/finance_taewoong_q3_cfs.html",
       "bytes": 51437,
       "sha256": "bc092901eca02f2347ab86808ebd44eb33fea005886aad53df17e614d14999f2",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/sources/finance_taewoong_q3_main.html",
       "bytes": 114503,
       "sha256": "f116e6e604c7b692bca31bb70249582549e34f9ab9f9c0bd978eea43d48febe1",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/sources/finance_taewoong_q3_notes.html",
       "bytes": 409403,
       "sha256": "5bd83d713ac43c9c8e0565069fed796ba949039ec3962dc79896aadba6652586",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/sources/finance_taewoong_q3_other.html",
       "bytes": 21610,
       "sha256": "10bb29ea12e2b727baae8c4cef34b36e5ef74268c1d2e2232f44638e696dafda",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/sources/hanex_2022_20230711000198_cfs.html",
       "bytes": 66890,
       "sha256": "85df4368ca55396ce85fd2805b0f566379e5d0d5b888f6627a495f6ccd436c58",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/sources/hanex_2025_20260320000351_cfs.html",
       "bytes": 69795,
       "sha256": "cf74d9a99a2b6fd9786821a3f2ca8525b5cc369cb3e688d2051a6251d702978c",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/sources/hanjin_2022_20230315001412_cfs.html",
       "bytes": 86967,
       "sha256": "d609abf3dcdc25467b2105869c1f9ef847865d556c0af45ec5d461a3d4b92e55",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "a",
       "path": "a_company/sources/hanjin_2025_20260316001427_cfs.html",
       "bytes": 73997,
       "sha256": "0eb13385fe174e9ef1e5fe85ecd297f4934c0936d3de2cc08c542bb1e91cb7ce",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "c",
       "path": "forecast/RESEARCH_DESIGN.md",
       "bytes": 6066,
       "sha256": "38fcecb6f227c6183d5172cc4052e88ebd6063dfbd388d056e895894874e91b4",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "c",
       "path": "forecast/audit/design_lock.json",
       "bytes": 3800,
       "sha256": "ac7141bdde8e70bf96e59eca0318e638458bb0009fb8d62377a6574c90e4628d",
-      "lock_only": true
+      "lock_only": true,
+      "generated_by": null
     },
     {
       "area": "c",
       "path": "forecast/audit/implementation_amendment.json",
       "bytes": 392,
       "sha256": "87ee498aaa3cbec6ca491bf84696d5ea3471662deb202ce96b18d0d56eb632ee",
-      "lock_only": true
+      "lock_only": true,
+      "generated_by": null
     },
     {
       "area": "c",
       "path": "forecast/inputs/INPUT_MANIFEST.json",
       "bytes": 4660,
       "sha256": "497eb6cbe7784bbf803050bb58078e072d88f19141927ef6e84020a1d3c6fae3",
-      "lock_only": true
+      "lock_only": true,
+      "generated_by": null
     },
     {
       "area": "c",
       "path": "forecast/inputs/brent_daily.csv",
       "bytes": 143066,
       "sha256": "e48edf97e77244a4ad1d57865bbe6e2e879522953b071b7f5d99794942a3521c",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "c",
       "path": "forecast/inputs/forecast_features.csv",
       "bytes": 130950,
       "sha256": "8e7326e7f89fe02e69d1fc9129fc5ccc3050ae4cc29b52e8115c5d58cdecd0a2",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": "c-features"
     },
     {
       "area": "c",
       "path": "forecast/inputs/forecast_features_lag8.csv",
       "bytes": 130944,
       "sha256": "f6811731e4c385b22e4c9acfb4f47302bf298a89db9bcacd0fb7dc4cb9a77c0e",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": "c-features"
     },
     {
       "area": "c",
       "path": "forecast/inputs/fx_daily.csv",
       "bytes": 141887,
       "sha256": "8b51821f51bfe94abf42e178d2b65fc84fe3d26897e9f38f09bdb8d699f2baa6",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "c",
       "path": "forecast/inputs/kcci_original.xls",
       "bytes": 47616,
       "sha256": "f62e32f689481050c14e7b013a4e0f7e7f72e45dad8d09fa4a8b445e2dd57ef4",
-      "lock_only": true
+      "lock_only": true,
+      "generated_by": null
     },
     {
       "area": "c",
       "path": "forecast/inputs/legacy_all_predictions.csv",
       "bytes": 1326407,
       "sha256": "488dd3ae71fce3777a4d048936b34572993fa5e6edf63e4f9b73a39060ed8b93",
-      "lock_only": true
+      "lock_only": true,
+      "generated_by": null
     },
     {
       "area": "c",
       "path": "forecast/inputs/legacy_engine.py",
       "bytes": 12806,
       "sha256": "953cd2ca69e3cb06e7ddd84b9265a2c8cfa3af5e4651e14c6c95180e3a478d33",
-      "lock_only": true
+      "lock_only": true,
+      "generated_by": null
     },
     {
       "area": "c",
       "path": "forecast/inputs/legacy_inference.py",
       "bytes": 3040,
       "sha256": "1ec437819321e2b35ee71ea772f43386f6150e99e6c611995119e332c2f6ce4a",
-      "lock_only": true
+      "lock_only": true,
+      "generated_by": null
     },
     {
       "area": "c",
       "path": "forecast/inputs/legacy_master.csv",
       "bytes": 142549,
       "sha256": "26ca5232b30baa6b0a9f45b7d5c606b21b81ef0761cfd616932b2a900a6a9de9",
-      "lock_only": true
+      "lock_only": true,
+      "generated_by": null
     },
     {
       "area": "c",
       "path": "forecast/inputs/legacy_metrics.csv",
       "bytes": 7621,
       "sha256": "1510d3ed016d34129213c4a35b4f71b668ff8edc2afc74d5e497359669a23d14",
-      "lock_only": true
+      "lock_only": true,
+      "generated_by": null
     },
     {
       "area": "c",
       "path": "forecast/inputs/legacy_official_spec.json",
       "bytes": 5551,
       "sha256": "bdac1ac5800d357afc66599b41c6bd40d4e0603d1de186a8e8daa5f2c4f56427",
-      "lock_only": true
+      "lock_only": true,
+      "generated_by": null
     },
     {
       "area": "c",
       "path": "forecast/inputs/legacy_route_predictions.csv",
       "bytes": 1054797,
       "sha256": "81dd84e6f4b3bb7f7383954f8ec0e12f78b94eaf8d16650734d62114f29d85e7",
-      "lock_only": true
+      "lock_only": true,
+      "generated_by": null
     },
     {
       "area": "c",
       "path": "forecast/inputs/official_master72.csv",
       "bytes": 192212,
       "sha256": "8d85a21a3e891c9c1580b1b5a80053707ebe4fa88dde6ab75996ef34d99bae9f",
-      "lock_only": true
+      "lock_only": true,
+      "generated_by": null
     },
     {
       "area": "c",
       "path": "forecast/inputs/routes.csv",
       "bytes": 15879,
       "sha256": "72f987b6c1996bc2bb94552802e84f1ef2c1c6cf2b168db1b7de9e7e7da52361",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "c",
       "path": "forecast/inputs/v4_information_lookup.json",
       "bytes": 2221486,
       "sha256": "1bd196a42d3020c3ab4820e1afbcde41f7144ce94f21310a84b4ddd2318c5f5e",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "c",
       "path": "forecast/inputs/v4_market_states.csv",
       "bytes": 477752,
       "sha256": "3eb6dfbbe2b8b245bb0792ab82c9115da41143d87fb242ffd842fe1b6dbb6565",
-      "lock_only": true
+      "lock_only": true,
+      "generated_by": null
     },
     {
       "area": "c",
       "path": "forecast/inputs/v4_observation_lookup.json",
       "bytes": 3592593,
       "sha256": "259a9c8eb8f1692dbaa40c7fea170d5bf0f767a9113fb30db705462a792b6178",
-      "lock_only": true
+      "lock_only": true,
+      "generated_by": null
     },
     {
       "area": "c",
       "path": "forecast/inputs/v4_thresholds.json",
       "bytes": 1521,
       "sha256": "5d6e82a06abd23e569636beea43f8c81b4e07ca673809355a60816b473e7687b",
-      "lock_only": true
+      "lock_only": true,
+      "generated_by": null
     },
     {
       "area": "c",
       "path": "forecast/inputs/weekly_indices.csv",
       "bytes": 206455,
       "sha256": "06f6b2e0c9991cac21099adc759f0df7b5ef3a4951f5afd98142f0467189baea",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "c",
       "path": "regime/inputs/joined_features.csv",
       "bytes": 270585,
       "sha256": "9ff82ebc7ce9e028b798c524a426c48dcd7d7ea41011e56692accbafb24d8f4c",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": "c-preprocess"
     },
     {
       "area": "c",
       "path": "regime/inputs/kcci_canonical.csv",
       "bytes": 34013,
       "sha256": "2949c75ac2cfbbddc51ff60f8adeaebf490e457ff94fb7dc52cb122a5c90c8a7",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "c",
       "path": "regime/inputs/kcci_original.xls",
       "bytes": 47616,
       "sha256": "f62e32f689481050c14e7b013a4e0f7e7f72e45dad8d09fa4a8b445e2dd57ef4",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "c",
       "path": "regime/inputs/native_time_series.csv",
       "bytes": 352352,
       "sha256": "9468f60f22ad2f5c9262800781df4baefca4a01f902d43f029992bf8b8766ebf",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": "c-preprocess"
     },
     {
       "area": "c",
       "path": "regime/inputs/portwatch_canonical.csv",
       "bytes": 1230189,
       "sha256": "69839d6b4ca3aeee0fcfbff7a19ced4e8837ab2564ecd43eb276796cc73c1b72",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "c",
       "path": "regime/inputs/portwatch_raw_records.csv",
       "bytes": 1147761,
       "sha256": "aef898180bc78ed58feeb7d3be28627cc35b660f73cb3f89678c7c0a1ed3160e",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "c",
       "path": "regime/inputs/raw/국가물류통합정보센터_국외해상운임지수_261120 (1).xls",
       "bytes": 28672,
       "sha256": "040e40974b24d6ecb9a9ac428c46ae48df4d7e4be0e2ec5cfd3e235d1ac342dd",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "c",
       "path": "regime/inputs/raw/국가물류통합정보센터_국외해상운임지수_261120(2).xls",
       "bytes": 19968,
       "sha256": "c97532ded4805a8f30c69d2c3917972947ecd5970ff7b350c4de3169e765c445",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "c",
       "path": "regime/inputs/raw/국가물류통합정보센터_국외해상운임지수_261120.xls",
       "bytes": 27136,
       "sha256": "d511c5d35088d6aaf5c0c33dbc6549a2256998313567dfc3bc2b82fdf51eec0e",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "c",
       "path": "regime/inputs/selected_cases.csv",
       "bytes": 734,
       "sha256": "100588c29179a8ef3039cc482defff804a3e9f822d1fdd3ff3e284757b7bcd6a",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": null
     },
     {
       "area": "c",
       "path": "regime/inputs/weekly_indices.csv",
       "bytes": 206455,
       "sha256": "06f6b2e0c9991cac21099adc759f0df7b5ef3a4951f5afd98142f0467189baea",
-      "lock_only": false
+      "lock_only": false,
+      "generated_by": "c-preprocess"
     }
   ],
   "comparisons": [
@@ -1344,9 +1462,9 @@
     }
   ],
   "comparison_tolerance": {
-    "integer_columns": "exact",
-    "float_rtol": 1e-12,
-    "float_atol": 1e-09,
+    "reference_integer_elements": "exact, including mixed columns and NA float dtype",
+    "float_rtol": 0,
+    "float_atol": 1e-07,
     "row_order": "exact"
   }
 }

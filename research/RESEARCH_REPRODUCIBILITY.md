@@ -5,8 +5,8 @@
 |대상|상태|실제 확인한 범위|
 |---|---|---|
 |A 원문·기간·단위|FULL_REPRODUCED|4개사 FY/M9 원문 패널32×61열, 직접3개사 FY18행 재추출. 태웅+직접6의 FY42행×매출/원가/GP/SGA/OP/CFO 252셀 최종 패널과 일치. 별도는 연결에 혼합하지 않음|
-|A 지표 정규화|FULL_REPRODUCED|원 입력→110×73열 최종 패널 전열 일치. FY/M9 구분·원 부호·영업대손 위치·평균 분모·NA 처리|
-|A 영업이익/GP/사업표/비교/CFO|FULL_REPRODUCED|A 독립 CSV4종과 로그5종 대조. 총이익·대손·기타 판관비 연결, Fraction 순차·대칭 분해 잔차0, 직접6 변화량 중앙값, 음수 연결조정, CFO 본표/주석 정밀도 연결|
+|A 지표 정규화|FULL_REPRODUCED|채택 FY 입력→110×73열 최종 패널 전열 일치. FY/M9 구분·원 부호·영업대손 위치·평균 분모·NA 처리|
+|A 영업이익/GP/사업표/비교/CFO|FULL_REPRODUCED|A 전용 CSV4종과 로그5종 대조. 총이익·대손·기타 판관비 연결, Fraction 순차·대칭 분해 잔차0, 직접6 변화량 중앙값, 음수 연결조정, CFO 본표/주석 정밀도 연결|
 |C 원자료 정제|FULL_REPRODUCED|KCCI201×14셀 원 XLS 대사, SCFI/CCFI 각395, PortWatch7,064행 원 취득행 대사·상충키 없음. 가용일·결측·완전7일 창 재생성|
 |C 고정 상태·구간·전환|FULL_REPRODUCED|201발표일/완전192=개발151+설명41, 대표9상태,62연속구간,53유효전환. 분석 CSV20종 대조; 제거한 군집 주석 외 모든 공통 열 일치|
 |C EUMED 특징·11모델·평가|FULL_REPRODUCED|원 설계·입력 잠금 확인,2660예측행·560통계적합·1260Ridge적합, 원래와 같은5건fallback. 특징2종·결과22종 대조; 예측/평가22 CSV 바이트 동일|
@@ -19,7 +19,7 @@
 
 대조 합계54 CSV는 A4종+정규화패널1종+로그5종=10, C상태20, 예측22, 특징2다. 공개 `REPRODUCTION_MANIFEST.json`의 comparisons가 파일명·기준SHA·제외 주석 열을 전수 열거한다. 초기 대조51개 바이트 동일에서 WC 비가산 표시를 추가한 뒤 **50개 바이트 동일**이다. 나머지4개는 표현 정밀도/제외 군집 주석/새 additivity 메타 열 차이이며 비교한 기존 값·열은 일치했다. `research.run compare`로 재실행할 수 있다. 기준54CSV는 manifest 경로대로 비공개 `_local/reference`에 별도 제공받아야 한다. 입력118파일 SHA 검사도 `verify-inputs`로 실행한다.
 
-작성자 로컬 증빙은 `_local/work/comparison_all.json`, `input_verification_all.json`, `validation_all.json`, `_local/raw_recheck.json` 및 단계별 로그다. 원문 검산은 먼저 a-legacy/a-dart를 재실행한 다음 **추출CSV↔최종패널**252셀을 비교한다. CSV만 읽는 검산을 매번 HTML을 새로 읽는 검사라고 부르지 않는다. 이 증빙에는 연구자료가 들어갈 수 있어 Git에 포함하지 않는다.
+작성자 로컬 증빙은 `_local/work/comparison_all.json`, `input_verification_all_delivered.json`, `input_verification_all_generated.json`, `validation_all.json`, `_local/raw_recheck.json` 및 단계별 로그다. 입력118개는 전달108개·생성10개로 구분한다. 원문 검산은 먼저 a-legacy/a-dart를 재실행한 다음 **추출CSV↔최종패널**252셀을 비교한다. CSV만 읽는 검산을 매번 HTML을 새로 읽는 검사라고 부르지 않는다. 이 증빙에는 연구자료가 들어갈 수 있어 Git에 포함하지 않는다.
 
 ## 핵심 결과와 해석
 
@@ -35,7 +35,9 @@
 
 A 최종 release에는 생성 코드 뒤에 보강된 비교기업 limitation 열이 있었다. 최신 apply_qa의 A 주석만 peer_notes.py에 이관하여 수치 변경 없이 원42행 메타데이터도 일치시켰다. 원 코드를 통째로 복사하지 않았다.
 
-검사 명령과 입력 계약은 README를 따른다. 의존성 pip check 양 환경 통과. 합성 테스트 core6/guard6/forecast3 통과. `validate --area a|c`로 각 영역만 검산하며, 인자를 생략하면 모두 검사한다. 생성패널/원 채택패널·원32행·CFO 라벨/정밀도와 C 창 재계산을 확인하고19개 **이관 파일 해시**를 대조한다(원본 파일 해시는 이 명령이 읽지 않음). 검사 개수는 독립 QA나 연구 전체 승인 수준을 뜻하지 않는다. 원 분해 코드의 잔차0 출력 검사는 새 독립 계산이 아니라 원 Fraction assert 통과 결과의 확인이다.
+검사 명령과 입력 계약은 README를 따른다. 의존성 pip check 양 환경 통과. 합성 테스트 core6/guard11/forecast3 통과. `validate --area a|c`로 각 영역만 검산하며, 인자를 생략하면 모두 검사한다. 생성패널/원 채택패널·원32행·CFO 라벨/정밀도와 필수 C 창 재계산10행·불변성2행을 확인하고19개 **이관 파일 해시**를 대조한다(원본 파일 해시는 이 명령이 읽지 않음). 검사 개수는 독립 QA나 연구 전체 승인 수준을 뜻하지 않는다. 원 분해 코드의 잔차0 출력 검사는 새 독립 계산이 아니라 원 Fraction assert 통과 결과의 확인이다. 비교·검산은 예외 시 FAIL 보고서를 기록해 이전 PASS를 재사용하지 않는다.
+
+잠금 경계의 별도 실제 검사: 같은 필수 입력을 새 사본에 두고 원 잠금 두 파일과 미사용 과거 입력을 제외한 뒤 c-fit/c-evaluate를 실행했다. 새 package code_hash 잠금을 생성하고 C44개 기준CSV 비교를 통과했다. 전달본 검사는14개 통과/원 사슬 전용15개 skip이며 원 잠금 재현으로 부풀리지 않는다. 이후 같은 새 잠금의 freeze 재실행도 통과했다. 실제 원 잠금 사본의108개 전달/10개 생성 해시와54개 비교는 별도로 모두 통과했다.
 
 ## 독립 QA
 

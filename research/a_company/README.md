@@ -8,7 +8,7 @@
 |나머지 직접 3개사|`research.run a-dart`: `metric_inputs/dart_reports.json`, `sources`|`results/dart_extracted.csv` 18행, `results/dart_cells.csv`; 회사·범위·연도별 최신 접수 비교열 채택|
 |FY25/M9·사업표|`research.run a-preprocess`: 공시 HTML|`inputs/finance_*.csv`: 연결 재무·대손·판관비·현금·사업표 추출|
 |지표|`research.run a-metrics`: `metric_inputs`의 채택 FY 패널·동일9개월·선정·사업분류|`results/financial_panel.csv` 110행·73열과 `financial_bridges.csv`|
-|분해·검산|`research.run a-analyze`: 최종 `inputs/financial_panel.csv`, `finance_*.csv`, 원문|A_로 시작하는 독립 분석 CSV 4종, `logs`의 비교기업·구성효과·CFO 연결|
+|분해·검산|`research.run a-analyze`: 최종 `inputs/financial_panel.csv`, `finance_*.csv`, 원문|A_로 시작하는 A 전용 분석 CSV 4종, `logs`의 비교기업·구성효과·CFO 연결|
 
 `a-metrics`는 원 연구의 채택/분류 메타데이터를 포함한 입력 패널에서 지표를 계산한다. 원문 추출 결과를 판본 확인 없이 최종 패널에 자동 합치지 않는다. 재현 시 생성된 `results/financial_panel.csv`와 최종 `inputs/financial_panel.csv`가 같아야 하며, `source_cells`는 4개사 FY24행+3개사 FY18행의 252셀을 후자와 대사한다. 32행 원문 패널도 채택 `metric_inputs/legacy_peer_panel.csv`와 동일함을 확인했다. 보조기업을 포함한 110행 전체의 모든 원문을 이번에 전수 검수했다는 뜻은 아니다.
 

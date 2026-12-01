@@ -22,16 +22,16 @@
 |`TAEWOONG_PROFITABILITY_DEEP_DIVE/code/report_update_tmp.py`|공통/혼합|이전 수집·실험·보고·QA|LOCAL_ARCHIVE|과거 입력/결과 → 이력·검수|`1e5faf83ed5f`|기존 QA/설계 이력 보존; 이번 업로드 실행 대상 아님|최종 수치 재현은 선별 함수·새 검산으로 처리; 군집·과거 미복구 예측 실행 제외|
 |`TAEWOONG_PROFITABILITY_DEEP_DIVE/code/reports.py`|공통/혼합|교차/통합 또는 혼합 배포|OUT_OF_SCOPE|혼합 입력 → 혼합 보고/패키지|`2991618d50a0`|실행하지 않음|A·C 독립 계산에 불필요한 B/ABC/BC 또는 통합 작업|
 |`TAEWOONG_PROFITABILITY_DEEP_DIVE/code/stage_context.py`|공통/혼합|교차/통합 또는 혼합 배포|OUT_OF_SCOPE|혼합 입력 → 혼합 보고/패키지|`da05b1277044`|실행하지 않음|A·C 독립 계산에 불필요한 B/ABC/BC 또는 통합 작업|
-|`TAEWOONG_RESEARCH_FINALIZATION_V2/review_20261124/code/apply_qa.py`|A|analysis; peer limitation amendment only|INCLUDE|공시·금액패널 → A 독립 CSV/검산|`1aaa3de596e4`|작성자 재실행·원본 SHA/결과 대조|채택 부분만 이관; 나머지 원본은 보존|
-|`TAEWOONG_RESEARCH_FINALIZATION_V2/review_20261124/release/references/deep_code/build.py`|A|analysis; read, save, num, main|INCLUDE|공시·금액패널 → A 독립 CSV/검산|`2a7861da74d2`|작성자 재실행·원본 SHA/결과 대조|채택 부분만 이관; 나머지 원본은 보존|
+|`TAEWOONG_RESEARCH_FINALIZATION_V2/review_20261124/code/apply_qa.py`|A|analysis; peer limitation amendment only|INCLUDE|공시·금액패널 → A 전용 CSV/검산|`1aaa3de596e4`|작성자 재실행·원본 SHA/결과 대조|채택 부분만 이관; 나머지 원본은 보존|
+|`TAEWOONG_RESEARCH_FINALIZATION_V2/review_20261124/release/references/deep_code/build.py`|A|analysis; read, save, num, main|INCLUDE|공시·금액패널 → A 전용 CSV/검산|`2a7861da74d2`|작성자 재실행·원본 SHA/결과 대조|채택 부분만 이관; 나머지 원본은 보존|
 |`TAEWOONG_RESEARCH_FINALIZATION_V2/review_20261124/release/references/deep_code/coordinator_verify.py`|A|이전 수집·실험·보고·QA|LOCAL_ARCHIVE|과거 입력/결과 → 이력·검수|`3156d9f2c203`|기존 QA/설계 이력 보존; 이번 업로드 실행 대상 아님|최종 수치 재현은 선별 함수·새 검산으로 처리; 군집·과거 미복구 예측 실행 제외|
-|`TAEWOONG_RESEARCH_FINALIZATION_V2/review_20261124/release/references/deep_code/financial_extra.py`|A|analysis; module|INCLUDE|공시·금액패널 → A 독립 CSV/검산|`164d677f7056`|작성자 재실행·원본 SHA/결과 대조|채택 부분만 이관; 나머지 원본은 보존|
-|`TAEWOONG_RESEARCH_FINALIZATION_V2/review_20261124/release/references/deep_code/financial_validate.py`|A|validation; module|INCLUDE|공시·금액패널 → A 독립 CSV/검산|`9dde2d94ecda`|작성자 재실행·원본 SHA/결과 대조|채택 부분만 이관; 나머지 원본은 보존|
+|`TAEWOONG_RESEARCH_FINALIZATION_V2/review_20261124/release/references/deep_code/financial_extra.py`|A|analysis; module|INCLUDE|공시·금액패널 → A 전용 CSV/검산|`164d677f7056`|작성자 재실행·원본 SHA/결과 대조|채택 부분만 이관; 나머지 원본은 보존|
+|`TAEWOONG_RESEARCH_FINALIZATION_V2/review_20261124/release/references/deep_code/financial_validate.py`|A|validation; module|INCLUDE|공시·금액패널 → A 전용 CSV/검산|`9dde2d94ecda`|작성자 재실행·원본 SHA/결과 대조|채택 부분만 이관; 나머지 원본은 보존|
 |`taewoong_ac_cluster_v2/code/a_amend_optional_data.py`|A|보조 실행/포장|EXCLUDE|원 작업 환경 전용|`6603d956977e`|재실행하지 않음|중복·일회성 또는 배포/표현 보조|
 |`taewoong_ac_cluster_v2/code/a_collect.py`|A|이전 수집·실험·보고·QA|LOCAL_ARCHIVE|과거 입력/결과 → 이력·검수|`ce8fd5483f19`|기존 QA/설계 이력 보존; 이번 업로드 실행 대상 아님|최종 수치 재현은 선별 함수·새 검산으로 처리; 군집·과거 미복구 예측 실행 제외|
-|`taewoong_ac_cluster_v2/code/a_data.py`|A|preprocessing; METRICS, PATS, sha, number|INCLUDE|공시·금액패널 → A 독립 CSV/검산|`2c42fb01d70d`|작성자 재실행·원본 SHA/결과 대조|채택 부분만 이관; 나머지 원본은 보존|
+|`taewoong_ac_cluster_v2/code/a_data.py`|A|preprocessing; METRICS, PATS, sha, number|INCLUDE|공시·금액패널 → A 전용 CSV/검산|`2c42fb01d70d`|작성자 재실행·원본 SHA/결과 대조|채택 부분만 이관; 나머지 원본은 보존|
 |`taewoong_ac_cluster_v2/code/a_finalize.py`|A|보조 실행/포장|EXCLUDE|원 작업 환경 전용|`5a39e486c431`|재실행하지 않음|중복·일회성 또는 배포/표현 보조|
-|`taewoong_ac_cluster_v2/code/a_inspect.py`|A|preprocessing; norm, tables|INCLUDE|공시·금액패널 → A 독립 CSV/검산|`883c8146f5da`|작성자 재실행·원본 SHA/결과 대조|채택 부분만 이관; 나머지 원본은 보존|
+|`taewoong_ac_cluster_v2/code/a_inspect.py`|A|preprocessing; norm, tables|INCLUDE|공시·금액패널 → A 전용 CSV/검산|`883c8146f5da`|작성자 재실행·원본 SHA/결과 대조|채택 부분만 이관; 나머지 원본은 보존|
 |`taewoong_ac_cluster_v2/code/a_interpretation.py`|A|보조 실행/포장|EXCLUDE|원 작업 환경 전용|`f3c4d4e42a40`|재실행하지 않음|중복·일회성 또는 배포/표현 보조|
 |`taewoong_ac_cluster_v2/code/a_interpretation_finalize.py`|A|보조 실행/포장|EXCLUDE|원 작업 환경 전용|`0dc66b0bcf72`|재실행하지 않음|중복·일회성 또는 배포/표현 보조|
 |`taewoong_ac_cluster_v2/code/a_metadata.py`|A|이전 수집·실험·보고·QA|LOCAL_ARCHIVE|과거 입력/결과 → 이력·검수|`e6921930f52b`|기존 QA/설계 이력 보존; 이번 업로드 실행 대상 아님|최종 수치 재현은 선별 함수·새 검산으로 처리; 군집·과거 미복구 예측 실행 제외|
@@ -56,7 +56,7 @@
 |`taewoong_ac_cluster_v2/code/w3_reports.py`|C|이전 수집·실험·보고·QA|LOCAL_ARCHIVE|과거 입력/결과 → 이력·검수|`bda4f28b5672`|기존 QA/설계 이력 보존; 이번 업로드 실행 대상 아님|최종 수치 재현은 선별 함수·새 검산으로 처리; 군집·과거 미복구 예측 실행 제외|
 |`taewoong_ac_cluster_v2/code/w3_validate.py`|C|이전 수집·실험·보고·QA|LOCAL_ARCHIVE|과거 입력/결과 → 이력·검수|`e775dcb169f9`|기존 QA/설계 이력 보존; 이번 업로드 실행 대상 아님|최종 수치 재현은 선별 함수·새 검산으로 처리; 군집·과거 미복구 예측 실행 제외|
 |`taewoong_ac_cluster_v2/code/weekly_discovery.py`|공통/혼합|보조 실행/포장|EXCLUDE|원 작업 환경 전용|`382b14e478aa`|재실행하지 않음|중복·일회성 또는 배포/표현 보조|
-|`taewoong_ac_competitor_market_v3/code/a_build.py`|A|preprocessing; METRICS, RAW, read, sha|INCLUDE|공시·금액패널 → A 독립 CSV/검산|`91f4c7b830c3`|작성자 재실행·원본 SHA/결과 대조|채택 부분만 이관; 나머지 원본은 보존|
+|`taewoong_ac_competitor_market_v3/code/a_build.py`|A|preprocessing; METRICS, RAW, read, sha|INCLUDE|공시·금액패널 → A 전용 CSV/검산|`91f4c7b830c3`|작성자 재실행·원본 SHA/결과 대조|채택 부분만 이관; 나머지 원본은 보존|
 |`taewoong_ac_competitor_market_v3/code/a_editorial_verify.py`|A|이전 수집·실험·보고·QA|LOCAL_ARCHIVE|과거 입력/결과 → 이력·검수|`cac435cc8183`|기존 QA/설계 이력 보존; 이번 업로드 실행 대상 아님|최종 수치 재현은 선별 함수·새 검산으로 처리; 군집·과거 미복구 예측 실행 제외|
 |`taewoong_ac_competitor_market_v3/code/a_figures.py`|A|이전 수집·실험·보고·QA|LOCAL_ARCHIVE|과거 입력/결과 → 이력·검수|`601b229d83a4`|기존 QA/설계 이력 보존; 이번 업로드 실행 대상 아님|최종 수치 재현은 선별 함수·새 검산으로 처리; 군집·과거 미복구 예측 실행 제외|
 |`taewoong_ac_competitor_market_v3/code/a_inspect_inputs.py`|A|이전 수집·실험·보고·QA|LOCAL_ARCHIVE|과거 입력/결과 → 이력·검수|`9771c3a74810`|기존 QA/설계 이력 보존; 이번 업로드 실행 대상 아님|최종 수치 재현은 선별 함수·새 검산으로 처리; 군집·과거 미복구 예측 실행 제외|
@@ -72,9 +72,9 @@
 |`taewoong_ac_competitor_market_v3/code/package_delivery.py`|공통/혼합|교차/통합 또는 혼합 배포|OUT_OF_SCOPE|혼합 입력 → 혼합 보고/패키지|`22b5176e5a3f`|실행하지 않음|A·C 독립 계산에 불필요한 B/ABC/BC 또는 통합 작업|
 |`taewoong_ac_competitor_market_v3/code/protect_v2.py`|공통/혼합|이전 수집·실험·보고·QA|LOCAL_ARCHIVE|과거 입력/결과 → 이력·검수|`7657586c97ae`|기존 QA/설계 이력 보존; 이번 업로드 실행 대상 아님|최종 수치 재현은 선별 함수·새 검산으로 처리; 군집·과거 미복구 예측 실행 제외|
 |`taewoong_ac_competitor_market_v3/code/render_report.py`|공통/혼합|이전 수집·실험·보고·QA|LOCAL_ARCHIVE|과거 입력/결과 → 이력·검수|`788b67ff60b0`|기존 QA/설계 이력 보존; 이번 업로드 실행 대상 아님|최종 수치 재현은 선별 함수·새 검산으로 처리; 군집·과거 미복구 예측 실행 제외|
-|`taewoong_ac_extended_analysis/src/a_build.py`|A|preprocessing; offline financial extraction|INCLUDE|공시·금액패널 → A 독립 CSV/검산|`d702f2b3f4c7`|작성자 재실행·원본 SHA/결과 대조|채택 부분만 이관; 나머지 원본은 보존|
+|`taewoong_ac_extended_analysis/src/a_build.py`|A|preprocessing; offline financial extraction|INCLUDE|공시·금액패널 → A 전용 CSV/검산|`d702f2b3f4c7`|작성자 재실행·원본 SHA/결과 대조|채택 부분만 이관; 나머지 원본은 보존|
 |`taewoong_ac_extended_analysis/src/a_collect.py`|A|이전 수집·실험·보고·QA|LOCAL_ARCHIVE|과거 입력/결과 → 이력·검수|`25202c91d281`|기존 QA/설계 이력 보존; 이번 업로드 실행 대상 아님|최종 수치 재현은 선별 함수·새 검산으로 처리; 군집·과거 미복구 예측 실행 제외|
-|`taewoong_ac_extended_analysis/src/a_extract.py`|A|preprocessing; offline financial extraction|INCLUDE|공시·금액패널 → A 독립 CSV/검산|`5226bd6cd67f`|작성자 재실행·원본 SHA/결과 대조|채택 부분만 이관; 나머지 원본은 보존|
+|`taewoong_ac_extended_analysis/src/a_extract.py`|A|preprocessing; offline financial extraction|INCLUDE|공시·금액패널 → A 전용 CSV/검산|`5226bd6cd67f`|작성자 재실행·원본 SHA/결과 대조|채택 부분만 이관; 나머지 원본은 보존|
 |`taewoong_ac_extended_analysis/src/a_report.py`|A|이전 수집·실험·보고·QA|LOCAL_ARCHIVE|과거 입력/결과 → 이력·검수|`dd954cb91544`|기존 QA/설계 이력 보존; 이번 업로드 실행 대상 아님|최종 수치 재현은 선별 함수·새 검산으로 처리; 군집·과거 미복구 예측 실행 제외|
 |`taewoong_ac_extended_analysis/src/a_validate.py`|A|이전 수집·실험·보고·QA|LOCAL_ARCHIVE|과거 입력/결과 → 이력·검수|`759c3a4a3bc5`|기존 QA/설계 이력 보존; 이번 업로드 실행 대상 아님|최종 수치 재현은 선별 함수·새 검산으로 처리; 군집·과거 미복구 예측 실행 제외|
 |`taewoong_ac_extended_analysis/src/c_market_regime.py`|C|preprocessing; ROUTES, PORTS, audit_inputs, weekly_flows|INCLUDE|운임·통항·시계열 → C 특징/상태/예측/평가|`4ab4e96f3b36`|작성자 재실행·원본 SHA/결과 대조|채택 부분만 이관; 나머지 원본은 보존|
@@ -85,9 +85,9 @@
 |`taewoong_ac_extended_analysis/src/render_report.py`|공통/혼합|이전 수집·실험·보고·QA|LOCAL_ARCHIVE|과거 입력/결과 → 이력·검수|`16ad1c3ebc8a`|기존 QA/설계 이력 보존; 이번 업로드 실행 대상 아님|최종 수치 재현은 선별 함수·새 검산으로 처리; 군집·과거 미복구 예측 실행 제외|
 |`taewoong_business_market_rootcause/code/INVENTORY_build.py`|공통/혼합|보조 실행/포장|EXCLUDE|원 작업 환경 전용|`2b8322208ceb`|재실행하지 않음|중복·일회성 또는 배포/표현 보조|
 |`taewoong_business_market_rootcause/code/build_ch123.py`|공통/혼합|교차/통합 또는 혼합 배포|OUT_OF_SCOPE|혼합 입력 → 혼합 보고/패키지|`8a800880482b`|실행하지 않음|A·C 독립 계산에 불필요한 B/ABC/BC 또는 통합 작업|
-|`taewoong_business_market_rootcause/code/finance_build.py`|A|preprocessing; COMPANIES, patterns, PAIRS, number|INCLUDE|공시·금액패널 → A 독립 CSV/검산|`33b52d7c3c09`|작성자 재실행·원본 SHA/결과 대조|채택 부분만 이관; 나머지 원본은 보존|
+|`taewoong_business_market_rootcause/code/finance_build.py`|A|preprocessing; COMPANIES, patterns, PAIRS, number|INCLUDE|공시·금액패널 → A 전용 CSV/검산|`33b52d7c3c09`|작성자 재실행·원본 SHA/결과 대조|채택 부분만 이관; 나머지 원본은 보존|
 |`taewoong_business_market_rootcause/code/finance_sources.py`|A|보조 실행/포장|EXCLUDE|원 작업 환경 전용|`da255ece9b21`|재실행하지 않음|중복·일회성 또는 배포/표현 보조|
-|`taewoong_business_market_rootcause/code/finance_tables.py`|A|preprocessing; doc, clean, tables|INCLUDE|공시·금액패널 → A 독립 CSV/검산|`a8ef51d32717`|작성자 재실행·원본 SHA/결과 대조|채택 부분만 이관; 나머지 원본은 보존|
+|`taewoong_business_market_rootcause/code/finance_tables.py`|A|preprocessing; doc, clean, tables|INCLUDE|공시·금액패널 → A 전용 CSV/검산|`a8ef51d32717`|작성자 재실행·원본 SHA/결과 대조|채택 부분만 이관; 나머지 원본은 보존|
 |`taewoong_business_market_rootcause/code/package_delivery.py`|공통/혼합|교차/통합 또는 혼합 배포|OUT_OF_SCOPE|혼합 입력 → 혼합 보고/패키지|`67fd32c89184`|실행하지 않음|A·C 독립 계산에 불필요한 B/ABC/BC 또는 통합 작업|
 |`taewoong_business_market_rootcause/code/quarterly_target.py`|A|보조 실행/포장|EXCLUDE|원 작업 환경 전용|`38c221031d6d`|재실행하지 않음|중복·일회성 또는 배포/표현 보조|
 |`taewoong_business_market_rootcause/code/render_report.py`|공통/혼합|이전 수집·실험·보고·QA|LOCAL_ARCHIVE|과거 입력/결과 → 이력·검수|`c443abc497f0`|기존 QA/설계 이력 보존; 이번 업로드 실행 대상 아님|최종 수치 재현은 선별 함수·새 검산으로 처리; 군집·과거 미복구 예측 실행 제외|

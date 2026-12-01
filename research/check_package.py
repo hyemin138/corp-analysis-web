@@ -33,8 +33,11 @@ def main():
             if meta.get('schema') != 'research-reproduction-metadata-v1':
                 failures.append(relative+': unexpected metadata schema')
             for entry in meta['inputs']:
-                if set(entry) != {'area','path','bytes','sha256','lock_only'} or not re.fullmatch('[0-9a-f]{64}',entry['sha256']):
+                if set(entry) != {'area','path','bytes','sha256','lock_only','generated_by'} or not re.fullmatch('[0-9a-f]{64}',entry['sha256']):
                     failures.append(relative+': input metadata keys/digest invalid')
+            for entry in meta['comparisons']:
+                if set(entry) != {'area','output','reference_source','reference_sha256','rows','ignored_reference_columns','allowed_extra_columns'} or not re.fullmatch('[0-9a-f]{64}',entry['reference_sha256']):
+                    failures.append(relative+': comparison metadata keys/digest invalid')
     print(json.dumps({'files':len(files),'failures':failures},ensure_ascii=False))
     if failures:
         raise SystemExit(1)

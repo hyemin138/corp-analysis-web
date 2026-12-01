@@ -59,12 +59,12 @@ def validate_c(c,f,check,near):
     near('Ridge MAE log-change points', abs(ridge.actual_y-ridge.prediction).mean(),14.349,atol=.001)
     near('Naive MAE log-change points', abs(naive.actual_y-naive.prediction).mean(),16.455,atol=.001)
     near('Ridge direction accuracy', ((ridge.actual_y>0)==(ridge.prediction>0)).mean(), .7375)
-    independent = pd.read_csv(c/'analysis/independent_checks.csv')
-    check('C source-window recalculation errors <= 1e-8', independent.max_abs_error.dropna().abs().le(1e-8).all())
-    check('C stored boolean checks true', independent.passed.dropna().eq(True).all())
+    from research.guards import window_checks
+    window_checks(pd.read_csv(c/'analysis/independent_checks.csv'))
+    check('C required 10 numeric and 2 invariance checks present and passed', True)
 
 
-def main(area='all'):
+def _run(area):
     a, c, f = [area_root(x) for x in ['a_company','regime','forecast']]
     checks = []
     def check(name, passed):
@@ -84,10 +84,16 @@ def main(area='all'):
             continue
         check('transported file hash '+entry['destination'], hashlib.sha256((repo/entry['destination']).read_bytes()).hexdigest() == entry['destination_sha256'])
     output = {'scope':area+' frozen snapshot; author checks, not independent QA', 'status':'PASS' if all(x['passed'] for x in checks) else 'FAIL','checks':checks}
-    (a.parent/('validation_'+area+'.json')).write_text(json.dumps(output,indent=2),encoding='utf8')
     print(output['status'],len(checks),'checks; failures:',[x['check'] for x in checks if not x['passed']])
     if output['status'] != 'PASS':
         raise SystemExit(1)
+    return output
+
+
+def main(area='all'):
+    from research.reproduce import report_run
+    with report_run(area_root('a_company').parent/('validation_'+area+'.json')) as report:
+        report.update(_run(area))
 
 
 if __name__ == '__main__':

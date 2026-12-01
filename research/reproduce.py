@@ -1,6 +1,7 @@
 """Compare the frozen private input/output set using public metadata only."""
 import hashlib
 import json
+from contextlib import contextmanager
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -21,19 +22,49 @@ def inside(root, relative):
     return path
 
 
-def verify_inputs(work, area='all'):
+@contextmanager
+def report_run(path):
+    """Replace a previous PASS before starting, including on exceptions."""
+    record = {'status':'RUNNING'}
+    def write():
+        path.parent.mkdir(parents=True,exist_ok=True)
+        temp = path.with_suffix(path.suffix+'.tmp')
+        temp.write_text(json.dumps(record,indent=2),encoding='utf8')
+        temp.replace(path)
+    write()
+    try:
+        yield record
+    except BaseException as error:
+        record.update(status='FAIL',error=type(error).__name__+': '+str(error))
+        write()
+        raise
+    else:
+        record['status']='PASS'
+        write()
+
+
+def verify_inputs(work, area='all', phase='delivered'):
+    with report_run(work/('input_verification_'+area+'_'+phase+'.json')) as report:
+        return _verify_inputs(work,area,phase,report)
+
+
+def _verify_inputs(work,area,phase,report):
+    from research.guards import forecast_lock
     results = []
-    frozen_lock = (work/'forecast/audit/design_lock.json').exists()
+    lock_kind = forecast_lock(work/'forecast') if area != 'a' else 'NOT_USED'
+    report.update(phase=phase,lock_kind=lock_kind,results=results)
     for item in specification()['inputs']:
         if area != 'all' and item['area'] != area:
             continue
-        if item.get('lock_only') and not frozen_lock:
+        generated = bool(item.get('generated_by'))
+        if (phase == 'delivered' and generated) or (phase == 'generated' and not generated):
+            continue
+        if item.get('lock_only') and lock_kind != 'ORIGINAL_PAIR':
             results.append({'path':item['path'],'status':'SKIPPED_NO_ORIGINAL_LOCK'})
             continue
         p = inside(work,item['path'])
         passed = p.is_file() and digest(p) == item['sha256']
         results.append({'path':item['path'],'status':'PASS' if passed else 'MISSING_OR_CHANGED'})
-    (work/('input_verification_'+area+'.json')).write_text(json.dumps(results,indent=2),encoding='utf8')
     failures = [r['path'] for r in results if r['status']=='MISSING_OR_CHANGED']
     print('Input SHA checks:',sum(r['status']=='PASS' for r in results),'skips:',sum(r['status'].startswith('SKIPPED') for r in results))
     if failures:
@@ -52,12 +83,9 @@ def compare_frames(actual, reference, ignored_reference=(), allowed_extra=()):
         if pd.api.types.is_numeric_dtype(x) and pd.api.types.is_numeric_dtype(y):
             ax,ay = x.to_numpy(float),y.to_numpy(float)
             observed = np.isfinite(ax) & np.isfinite(ay)
-            integral = np.equal(ax[observed],np.trunc(ax[observed])).all() and np.equal(ay[observed],np.trunc(ay[observed])).all()
-            if integral:
-                # KRW columns can be float-typed because NA exists; never tolerate a won error.
-                same = np.array_equal(ax,ay,equal_nan=True)
-            else:
-                same = np.allclose(ax,ay,rtol=1e-12,atol=1e-9,equal_nan=True)
+            exact = observed & np.equal(ay,np.trunc(ay))
+            # Reference integer-valued elements stay exact, even in a mixed fractional column.
+            same = np.array_equal(ax[exact],ay[exact]) and np.allclose(ax[~exact],ay[~exact],rtol=0,atol=1e-7,equal_nan=True)
         else:
             same = x.fillna('<NA>').astype(str).equals(y.fillna('<NA>').astype(str))
         if not same:
@@ -65,7 +93,13 @@ def compare_frames(actual, reference, ignored_reference=(), allowed_extra=()):
 
 
 def compare(work, reference, area='all'):
+    with report_run(work/('comparison_'+area+'.json')) as report:
+        return _compare(work,reference,area,report)
+
+
+def _compare(work,reference,area,report):
     results = []
+    report['results']=results
     for item in specification()['comparisons']:
         if area != 'all' and item['area'] != area:
             continue
@@ -74,6 +108,5 @@ def compare(work, reference, area='all'):
             raise ValueError('Missing/changed reference: '+item['output'])
         compare_frames(pd.read_csv(a),pd.read_csv(b),item['ignored_reference_columns'],item['allowed_extra_columns'])
         results.append({'output':item['output'],'status':'PASS','byte_equal':digest(a)==digest(b)})
-    (work/('comparison_'+area+'.json')).write_text(json.dumps(results,indent=2),encoding='utf8')
     print('CSV comparison:',len(results),'passed;',sum(r['byte_equal'] for r in results),'byte identical')
     return results

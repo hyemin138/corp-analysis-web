@@ -20,6 +20,8 @@ _local/forecast-venv/Scripts/python.exe -m pip install -r research/c_market/fore
 [입력 계약](RESEARCH_DATA_REQUIREMENTS.md)에 있는 파일을 연구자료 담당자로부터 별도로 받는다. GitHub에는 원자료나 연구 스냅샷이 없다. 부족한 입력으로 전체 재현이 가능한 것처럼 표시하지 않는다. [A 상세](a_company/README.md)와 [C 상세](c_market/README.md)에 입력·출력 관계가 있다.
 
 ```powershell
+# 전달본108파일 사전 검사: 생성 파일10개는 아직 요구하지 않음
+_local/core-venv/Scripts/python.exe -B -m research.run verify-inputs
 # A: 원문 추출과 채택 입력의 지표/분해를 각각 실행 (아래 경계 설명 참고)
 _local/core-venv/Scripts/python.exe -B -m research.run a-legacy
 _local/core-venv/Scripts/python.exe -B -m research.run a-dart
@@ -37,8 +39,8 @@ _local/forecast-venv/Scripts/python.exe -B -m research.prepare_lock
 _local/forecast-venv/Scripts/python.exe -B -m research.run c-fit
 _local/forecast-venv/Scripts/python.exe -B -m research.run c-evaluate
 _local/core-venv/Scripts/python.exe -B -m research.run validate --area c
-# 입력 판본과 별도 전달받은 기준 CSV 검증 (A/C 각각 --area 가능)
-_local/core-venv/Scripts/python.exe -B -m research.run verify-inputs
+# 생성 파일10개 사후 검사와 별도 전달받은 기준 CSV 검증 (A/C 각각 --area 가능)
+_local/core-venv/Scripts/python.exe -B -m research.run verify-inputs --phase generated
 _local/core-venv/Scripts/python.exe -B -m research.run compare --reference-dir _local/reference
 ```
 
@@ -58,6 +60,8 @@ _local/forecast-venv/Scripts/python.exe -m pip check
 ```
 
 Fixture는 합성 자료다. 테스트 통과와 실제 연구 결과 재현은 구분한다. `validate`는 확보된 최종 스냅샷 전용이며 다른 기간 자료의 일반 품질 검사기가 아니다. [재현 결과](RESEARCH_REPRODUCIBILITY.md), [선별 기준](RESEARCH_CODE_SELECTION.md), [원본 인벤토리](RESEARCH_CODE_INVENTORY.md), [인계](RESEARCH_GITHUB_HANDOFF.md)를 참고한다.
+
+`verify-inputs --phase delivered`가 기본값이며 `--phase generated`는 생성10개만, `--phase all`은118개 전체를 검사한다. manifest의 generated_by가 생성 단계를 표시한다. 원 잠금이 없거나 현재 패키지가 생성한 새 잠금이면 원 사슬 전용15항목은 SKIPPED_NO_ORIGINAL_LOCK으로 남는다. 새 잠금은 code_hash가 현재 이관 모델 코드와 일치하는 파일로 식별하며 원 잠금으로 간주하지 않는다. 비교·검산 보고서는 시작 시 RUNNING, 예외 시 FAIL로 교체해 이전 PASS를 남기지 않는다.
 
 ## 해석 범위
 

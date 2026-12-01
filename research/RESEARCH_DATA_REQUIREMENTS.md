@@ -50,12 +50,13 @@
 |FY24 / FY25|FY2024 / FY2025|연간 누적|
 |25M9 / 26M9|2025M9 / 2026M9|동일9개월 누적|
 |25H1 / 26H1|패널과 별도|반기 누적 사업표/검산|
-|25Q3 / 26Q3|패널과 별도|3분기 단독; 사업표 일부는 M9−H1, 전사PL은 원 단독분기 열|
+|25Q3 / 26Q3|패널과 별도|3분기 단독; 사업표·현금흐름·처리량은 M9−H1, 전사PL은 원 단독분기 열|
 
 |산출|회계범위·단위|
 |---|---|
 |패널·재무 연결|연결 전사 KRW(원문 천원·백만원은 배수 적용); 비율 fraction, METRICS의 ratio/times 구분|
 |finance_bridges|금액 KRW, 성장률%, 비율 변화%p|
+|finance_statements/4개사 원문 패널|gpm_pct/sga_pct/opm_pct와 *_pct_revenue는 %; 나머지 원금액은 KRW|
 |종합물류 사업표|부문·종속법인·연결조정·합계를 구분; KRW(원표 천원×1,000), 마진 fraction|
 |CFO·WC|KRW; 주석 정밀도1,000원/본표1원. 합계·하위항목 중복행은 비가산 표시|
 |처리량 보조행|TEU이며 금액 합계/현금흐름 산출에서 제외|
@@ -68,7 +69,7 @@
 |---|---|---|
 |`kcci_original.xls`|원 BIFF, header=1, `DATE,KCCI`와 ROUTES13항로. DATE YYYYMMDD|기존 extended_analysis의 원 XLS. 201발표일·14개 수치 대사|
 |`kcci_canonical.csv`|`date,KCCI,KUWI,KUEI,KNEI,KMDI,KMEI,KAUI,KLEI,KLWI,KSAI,KWAI,KCI,KJI,KSEI`|원 스냅샷과 원 XLS 값 동일; 항로코드 추측 변경 금지|
-|`raw/*.xls`|국가물류통합정보센터 BIFF XLS; 구분/운임지수/등록일과 빈4열, SCFI/CCFI 각395개|기존 사용 파일2개만. 상충된 원 단위 헤더는 보존하고 경제적 단위는 index points|
+|`raw/*.xls`|국가물류통합정보센터 BIFF XLS; 구분/운임지수/등록일과 빈4열, SCFI/CCFI 각395개|기존 사용 파일 **3개**(261120.xls=286행, 261120 (1).xls=304행, 261120(2).xls=200행; 합790). 전체 파일명·SHA는 manifest. 상충 원 헤더 보존, 경제적 단위는 index points|
 |`portwatch_raw_records.csv`|`date,portid,n_container`; 동일키 상충값은 중단|기존 PortWatch 취득행. 새 수집 금지|
 |`portwatch_canonical.csv`|`date,portid,portname,n_container,snapshot_at`|Suez/Panama/Bab/Cape 4경로, 7,064행. snapshot_at은 과거 공개시각 아님|
 |`selected_cases.csv`|`case_id,role,start,end` 필수; start/end YYYY-MM-DD. date 열은 읽지 않음|최종 v4 사례 그대로. KCCI 발표일과 불일치하면 not_KCCI_release로 기록. 사후 설명용, 모형입력 아님|
@@ -92,10 +93,12 @@ PortWatch portid 매핑은 `chokepoint1`=Suez, `chokepoint2`=Panama, `chokepoint
 
 `forecast/inputs/weekly_indices.csv`는 **원 forecast 스냅샷으로 전달받는다**. regime 출력과 값은 검사하지만 CSV 재저장·수동 복사로 바이트를 바꾸면 원 잠금에 실패할 수 있다. routes.csv도 전달본이다. 두 단계가 같은 work-dir에 있으면 runner가 날짜·KCCI/EUMED 항로·weekly 값을 대조한다. `v4_information_lookup.json`은 원 v4 시점정보 전달본이며 이 패키지에서 생성하지 않는다. fx/Brent 역시 기존 전달본이다. `c-features`가 생성하는 것은 두 forecast_features CSV뿐이다.
 
-잠금 두 파일이 모두 있으면 원 inputs 집합을 먼저 준비하고 `c-features` 후 `prepare_lock`, `c-fit` 순서다. **하나만 있으면** 나머지 원 파일을 확보할 때까지 중단한다. 두 파일이 모두 없다면 원 설계와 필수 입력으로 새 잠금을 만들 수 있으나, 이는 원 잠금 사슬 재현이 아니다. 원 결과와 compare하기 전 동일 판본 재현이라 표시하지 않는다. verify-inputs의 lock_only 항목은 원 잠금이 없으면 SKIPPED_NO_ORIGINAL_LOCK으로 남는다. 전체 파일명·SHA는 REPRODUCTION_MANIFEST의 inputs에 있다.
+잠금 두 파일이 모두 있으면 원 inputs 집합을 먼저 준비하고 `c-features` 후 `prepare_lock`, `c-fit` 순서다. **원 잠금 파일이 하나만 있으면** runner가 중단한다. 두 파일이 모두 없다면 원 설계와 필수 입력으로 새 잠금을 만들 수 있으나, 이는 원 잠금 사슬 재현이 아니다. 이 패키지가 생성한 새 design_lock은 code_hash=현재 이관 모델 파일 SHA로 식별하므로 amendment 없이 재실행할 수 있다(원/다른 코드의 lock 단독 파일은 거부). 원 결과와 compare하기 전 동일 판본 재현이라 표시하지 않는다. verify-inputs는 원 잠금 쌍만 ORIGINAL_PAIR로 보고 원 사슬 전용15항목을 검사하며, 새 잠금/무잠금이면 SKIPPED_NO_ORIGINAL_LOCK으로 남긴다. 전체 파일명·SHA는 REPRODUCTION_MANIFEST의 inputs에 있다.
 
 ## 기준 산출물과 대조
 
-원 연구 담당자가 REPRODUCTION_MANIFEST의 comparisons 목록대로 **54개 기준 CSV**를 별도 `_local/reference/<output 상대경로>`에 제공해야 한다. `reference_source`는 원 위치 식별자다. 값은 Git에 없고 경로·SHA·비교 제외 주석 열만 있다. `research.run compare --reference-dir <폴더>`는 기준 SHA, 행/열, 정수 정확 일치·실수 rtol1e-12/atol1e-9, 행순서를 검사한다. market_states의 미채택 군집 주석만 제외하고 새 WC additivity 열만 추가 허용한다. 입력 없이 이 명령을 통과시킬 수 없다.
+원 연구 담당자가 REPRODUCTION_MANIFEST의 comparisons 목록대로 **54개 기준 CSV**를 별도 `_local/reference/<output 상대경로>`에 제공해야 한다. `reference_source`는 원 위치 식별자다. 값은 Git에 없고 경로·SHA·비교 제외 주석 열만 있다. `research.run compare --reference-dir <폴더>`는 기준 SHA, 행/열, **기준값이 정수인 각 원소의 정확 일치**(같은 열에 소수가 있어도 동일)와 그 밖의 실수 절대오차≤1e-7(rtol=0), 행순서를 검사한다. market_states의 미채택 군집 주석만 제외하고 새 WC additivity 열만 추가 허용한다. 입력 없이 이 명령을 통과시킬 수 없다.
+
+manifest의118개 중108개는 전달본,10개는 generated_by 단계의 생성본이다. 실행 전 verify-inputs(기본 delivered), 실행 후 --phase generated를 쓰고 전체 재확인은 --phase all이다. 원 잠금이 없는 경우 원 사슬 전용 파일을 제외한 검사라는 점을 보고서의 lock_kind/skip으로 구분한다. 날짜 정렬 후 비교하는 단계 간 routes/weekly 검사는 **정확 비교**이며 provider_registration_date도 양쪽을 날짜로 파싱한다.
 
 누락 파일은 FileNotFoundError 등으로 중단한다. 원래 파일명을 유지하는 것은 기존 원점·선택·해시 잠금을 보존하기 위한 계약이다. 부분 입력 테스트는 합성 fixture로 별도 실행한다. ABC/BC 입력이나 B 수출 자료는 위 어떤 단계에도 필요 없다.
