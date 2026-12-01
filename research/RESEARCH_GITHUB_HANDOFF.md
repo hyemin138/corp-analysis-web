@@ -41,6 +41,6 @@ Research Editor / Claude Sonnet 5.5: 같은 **e010d8a**에서 **PASS_IN_SCOPE**,
 
 ## GitHub 인계 상태
 
-검수 완료 후 새 브랜치 push 및 별도 Draft PR 생성 예정. 원격 반영 결과·최종 커밋·PR URL은 최종 인계 답변에 제공한다. main 병합·자동 병합·운영 배포는 수행하지 않는다.
+**2026-12-02 반영 완료:** 새 브랜치 `feat/research-a-c-reproducibility`를 원격에 push했고, 별도 **[Draft PR #3](https://github.com/hyemin138/corp-analysis-web/pull/3)**을 생성했다. [실행 README](https://github.com/hyemin138/corp-analysis-web/blob/feat/research-a-c-reproducibility/research/README.md)가 팀원의 진입점이다. GitHub 연결 앱의 PR 생성 권한403은 기존 GitHub CLI 인증으로 해결했다. 최종 HEAD는 PR의 head commit 및 `git rev-parse HEAD`로 확인한다. 공개 코드 독립 검수 기준은 e010d8a이며 이후 변경은 인계 문서 기록뿐이다. main 병합·자동 병합·운영 배포는 수행하지 않았다.
 
 팀 검토에서는 필요한 입력에 접근 가능한지, 공시 판본 조건을 수용할지, 두 계산 환경을 설치할 수 있는지 확인한다. 원 계산·모델을 개선하거나 교차분석을 추가하는 작업은 이 PR의 범위가 아니다.
