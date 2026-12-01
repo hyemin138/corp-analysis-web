@@ -1,4 +1,4 @@
-"""Compare independently extracted 42 FY rows × six accounts to the final panel."""
+"""Compare extracted CSVs (42 FY rows × six accounts) to the final panel."""
 import json
 import pandas as pd
 from research.runtime import area_root
@@ -10,6 +10,12 @@ def run():
     legacy = pd.read_csv(root/'legacy_panel/peer_panel.csv')
     new = pd.read_csv(root/'results/dart_extracted.csv')
     raw = pd.concat([legacy[legacy.period_type.eq('FY')], new], ignore_index=True)
+    expected_keys = {(company, year, 'consolidated') for company in
+                     ['taewoong','hansol','intergis','kctc','hanjin','hanex','cj']
+                     for year in range(2020,2026)}
+    keys = list(zip(raw.company_id,raw.year,raw.scope))
+    if len(keys) != len(set(keys)) or set(keys) != expected_keys:
+        raise ValueError('Source comparison requires each of the frozen 42 consolidated FY keys exactly once')
     checks = []
     for r in raw.to_dict('records'):
         expected = final[(final.company_id == r['company_id']) & (final.year == r['year']) &

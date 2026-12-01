@@ -112,7 +112,7 @@
     "symbols": [
       "module"
     ],
-    "adaptation": "Package import only. Final original CFO reconciliation and source-row checks retained. LF checkout enforced for portable hash verification."
+    "adaptation": "Package import only. Final original CFO reconciliation and source-row checks retained. LF checkout enforced for portable hash verification. Runner now performs bounded labelled CFO checks before this original validator; this file arithmetic unchanged."
   },
   {
     "source": "taewoong_ac_cluster_v2/code/w3_core.py",
@@ -230,10 +230,10 @@
     "source": "taewoong_ac_extended_analysis/src/a_build.py",
     "source_sha256": "d702f2b3f4c79ca257b0f9a1f7dbc9bfc5450570d7e8f5d349266acc99727359",
     "destination": "research/a_company/preprocessing/legacy_panel.py",
-    "destination_sha256": "21470c806f0ec85d8c7df28248450b8b1847df1f69b26c58ed72832a66b5bf7c",
+    "destination_sha256": "b222f01c95d442d9dacea41c2902058ffc77d511cc27fa240d001e06d01d9138",
     "symbols": [
       "offline financial extraction"
     ],
-    "adaptation": "Original four-firm FY2020–25/M9 explicit account/table/period/edition mappings and bridges. Stop before downstream predecessor/global report checks; source paths confined to workspace; no calculation edits. LF checkout enforced for portable hash verification."
+    "adaptation": "Original four-firm FY2020–25/M9 explicit account/table/period/edition mappings and bridges. Stop before downstream predecessor/global report checks; source paths confined to workspace; no calculation edits. LF checkout enforced for portable hash verification. Public QA: reject changed recorded source hashes; preserve original retrieved_utc and record copy mtime separately. No numeric expression changed."
   }
 ]

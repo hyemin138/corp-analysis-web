@@ -6,7 +6,11 @@
 
 수정 범위는 작업 루트·패키지 import, 원 함수의 추출, 불필요한 보고/그림 호출 제거다. A의 최종 비교기업 주석 변경만 별도 함수로 보존했다. C 상태의 과거 군집 라벨/거리 주석은 제거했지만 상태 계산·임계값·구간·전환·통항·민감도는 유지했다. 출력 market_states의 빠진 열은 이 과거 실험 주석이고 수치 계산 열은 일치한다. 예측 설계 잠금은 코드 이관 해시를 추가 검증하며 입력/모델 사양 변화는 허용하지 않는다.
 
+공개 코드 QA 후 `guards.py`에 잘못된 입력의 중단 조건을 추가했다(M9 범위·중복·비용부호·CFO 반올림·예측 양수/유한/유일키/단계 일치). 원 수치식·모델 사양은 바꾸지 않았다. legacy_panel.py는 취득 해시 불일치 중단과 원 취득시각 보존/복사 mtime 분리를 보완했다. WC 산출물에는 비가산 표시 열을 추가했다. 변경한 이관 파일은 manifest의 adaptation·destination SHA로 식별한다.
+
 추가한 연결 코드는 `run.py`, `runtime.py`, `prepare_lock.py`, `preprocessing/reports.py`, C `preprocessing/pipeline.py`다. 최종 채택 변수 합집합을 명시적으로 사용하고 특징·모델을 재선택하지 않는다. `source_cells.py`, `validate.py`, `check_package.py`, 합성 테스트는 이번 변경의 경계·실행·원문 대사를 확인한다.
+
+`reproduce.py`와 `REPRODUCTION_MANIFEST.json`은 원자료를 포함하지 않고 입력118파일·기준54CSV의 이름/해시/허용 메타 차이를 명시한다. verify-inputs·compare로 팀원이 같은 대조를 실행한다. A의 원문 추출표→보조기업 포함 채택 FY 입력 자동 조립은 미포함이며, 해당 채택 입력을 별도로 받아 지표 생성부터 재현한다. 이 범위를 README에 명시했다.
 
 `research/`는 원 연구를 묶는 재현 패키지다. 저장소 기존 README의 preprocessing/analysis 담당 구분은 유지하고, 웹·DB와 독립 실행할 수 있게 원 연구 영역별로 묶었다. 원본 파일을 기존 대시보드·팀원 폴더로 복사하거나 기존 코드를 삭제하지 않았다.
 

@@ -7,16 +7,17 @@ import pandas as pd
 from research.runtime import area_root
 
 
-def main():
-    a, c, f = [area_root(x) for x in ['a_company', 'regime', 'forecast']]
+def validate_a(a,check,near):
     from research.a_company.validation.source_cells import run
-    source_cells = run()
-    checks = []
-    def check(name, passed):
-        checks.append({'check': name, 'passed': bool(passed)})
-    def near(name, actual, expected, atol=1e-7):
-        check(name, np.isclose(actual, expected, rtol=0, atol=atol))
-    check('actual cached HTML source cells 252', source_cells == 252)
+    from research.reproduce import compare_frames
+    from research.guards import a_cfo
+    check('extracted CSVs versus final panel 252 cells', run() == 252)
+    compare_frames(pd.read_csv(a/'results/financial_panel.csv'),pd.read_csv(a/'inputs/financial_panel.csv'))
+    check('generated normalized panel versus adopted panel all columns', True)
+    compare_frames(pd.read_csv(a/'legacy_panel/peer_panel.csv'),pd.read_csv(a/'metric_inputs/legacy_peer_panel.csv'))
+    check('generated four-firm panel versus adopted legacy panel all columns', True)
+    a_cfo(a)
+    check('CFO labels, rounding bounds and frozen 511 KRW', True)
     panel = pd.read_csv(a/'inputs/financial_panel.csv')
     check('normalized panel 110 unique company/period/scope rows', len(panel) == 110 and not panel.duplicated(['company_id','period','scope']).any())
     check('analysis panel consolidated only', panel.scope.eq('consolidated').all())
@@ -39,6 +40,9 @@ def main():
     cf = pd.read_csv(a/'logs/financial_cfo_bridge.csv')
     near('same 9m WC contribution KRW', cf[cf.component.str.contains('영업활동관련자산')].delta_krw.iloc[0], -46412173000, atol=.01)
     near('same 9m CFO change KRW including 511 KRW reconciliation', cf.delta_krw.sum(), -24070832740, atol=.01)
+
+
+def validate_c(c,f,check,near):
     s = json.loads((c/'analysis/summary.json').read_text(encoding='utf8'))
     for key, value in [('rows',201),('development_n',151),('primary_n',192),
                        ('explanation_2026_n',41),('runs',62),('transitions',53),('observed_representative_states',9)]:
@@ -55,13 +59,33 @@ def main():
     near('Ridge MAE log-change points', abs(ridge.actual_y-ridge.prediction).mean(),14.349,atol=.001)
     near('Naive MAE log-change points', abs(naive.actual_y-naive.prediction).mean(),16.455,atol=.001)
     near('Ridge direction accuracy', ((ridge.actual_y>0)==(ridge.prediction>0)).mean(), .7375)
+    independent = pd.read_csv(c/'analysis/independent_checks.csv')
+    check('C source-window recalculation errors <= 1e-8', independent.max_abs_error.dropna().abs().le(1e-8).all())
+    check('C stored boolean checks true', independent.passed.dropna().eq(True).all())
+
+
+def main(area='all'):
+    a, c, f = [area_root(x) for x in ['a_company','regime','forecast']]
+    checks = []
+    def check(name, passed):
+        checks.append({'check':name, 'passed':bool(passed)})
+    def near(name, actual, expected, atol=1e-7):
+        check(name, np.isclose(actual,expected,rtol=0,atol=atol))
+    if area in ['a','all']:
+        validate_a(a,check,near)
+    if area in ['c','all']:
+        validate_c(c,f,check,near)
     repo = Path(__file__).resolve().parent.parent
     manifest = json.loads((repo/'research/SOURCE_CODE_MANIFEST.json').read_text(encoding='utf8'))
     for entry in manifest:
-        check('transport hash '+entry['destination'], hashlib.sha256((repo/entry['destination']).read_bytes()).hexdigest() == entry['destination_sha256'])
-    output = {'scope':'A and C independent frozen snapshot only', 'status':'PASS' if all(x['passed'] for x in checks) else 'FAIL', 'checks':checks}
-    (a.parent/'validation.json').write_text(json.dumps(output,indent=2),encoding='utf8')
-    print(output['status'], len(checks), 'checks; failures:', [x['check'] for x in checks if not x['passed']])
+        if area == 'a' and '/a_company/' not in entry['destination']:
+            continue
+        if area == 'c' and '/c_market/' not in entry['destination']:
+            continue
+        check('transported file hash '+entry['destination'], hashlib.sha256((repo/entry['destination']).read_bytes()).hexdigest() == entry['destination_sha256'])
+    output = {'scope':area+' frozen snapshot; author checks, not independent QA', 'status':'PASS' if all(x['passed'] for x in checks) else 'FAIL','checks':checks}
+    (a.parent/('validation_'+area+'.json')).write_text(json.dumps(output,indent=2),encoding='utf8')
+    print(output['status'],len(checks),'checks; failures:',[x['check'] for x in checks if not x['passed']])
     if output['status'] != 'PASS':
         raise SystemExit(1)
 

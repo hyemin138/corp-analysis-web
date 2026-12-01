@@ -20,12 +20,13 @@ _local/forecast-venv/Scripts/python.exe -m pip install -r research/c_market/fore
 [입력 계약](RESEARCH_DATA_REQUIREMENTS.md)에 있는 파일을 연구자료 담당자로부터 별도로 받는다. GitHub에는 원자료나 연구 스냅샷이 없다. 부족한 입력으로 전체 재현이 가능한 것처럼 표시하지 않는다. [A 상세](a_company/README.md)와 [C 상세](c_market/README.md)에 입력·출력 관계가 있다.
 
 ```powershell
-# A: 캐시된 DART 원문 → 추출/전처리 → 지표 → 분해·검산
+# A: 원문 추출과 채택 입력의 지표/분해를 각각 실행 (아래 경계 설명 참고)
 _local/core-venv/Scripts/python.exe -B -m research.run a-legacy
 _local/core-venv/Scripts/python.exe -B -m research.run a-dart
 _local/core-venv/Scripts/python.exe -B -m research.run a-preprocess
 _local/core-venv/Scripts/python.exe -B -m research.run a-metrics
 _local/core-venv/Scripts/python.exe -B -m research.run a-analyze
+_local/core-venv/Scripts/python.exe -B -m research.run validate --area a
 
 # C: 원 XLS·통항 취득행 대사 → 고정 상태 → 예측 특징 → 기존 모델 재실행 → 평가
 _local/core-venv/Scripts/python.exe -B -m research.run c-preprocess
@@ -35,15 +36,21 @@ _local/forecast-venv/Scripts/python.exe -B -m research.run c-features
 _local/forecast-venv/Scripts/python.exe -B -m research.prepare_lock
 _local/forecast-venv/Scripts/python.exe -B -m research.run c-fit
 _local/forecast-venv/Scripts/python.exe -B -m research.run c-evaluate
-_local/core-venv/Scripts/python.exe -B -m research.run validate
+_local/core-venv/Scripts/python.exe -B -m research.run validate --area c
+# 입력 판본과 별도 전달받은 기준 CSV 검증 (A/C 각각 --area 가능)
+_local/core-venv/Scripts/python.exe -B -m research.run verify-inputs
+_local/core-venv/Scripts/python.exe -B -m research.run compare --reference-dir _local/reference
 ```
 
-각 명령에 `--work-dir <별도 폴더>`를 지정할 수 있다. 다른 원 연구 작업 폴더를 출력 경로로 지정하지 않는다. `.env.example`은 설명용이며 자동 로딩하지 않는다. `TAEWOONG_WORKDIR`는 모듈을 직접 호출할 때 사용하고, runner에서는 `--work-dir`가 우선한다. 준비된 동일 스냅샷에 대해 단계별 결과를 다시 생성하므로 출력 사본은 덮어쓴다. 라이브 수집이나 모델 개선은 수행하지 않는다.
+**A 단계 경계:** 원문 추출 코드는 4개사 FY/M9와 직접3개사를 검산한다. 지표 단계는 별도 전달받은 `metric_inputs/financial_panel.csv`(채택 FY 원금액·판본·분류)를 입력으로 쓴다. 원문 추출표를 보조기업까지 포함한 이 채택 FY 파일로 자동 병합하는 코드는 이번 패키지에 없다. `a-analyze`도 전달받은 최종 `inputs/financial_panel.csv`를 읽으며, `validate --area a`가 생성 지표 패널과 이 최종 패널을 전열 대조한다. 원문 추출→110행 자동 조립 전체가 포함됐다는 의미가 아니다. [A 단계·기간·단위](a_company/README.md)를 확인한다.
+
+이 명령 예시는 Windows PowerShell용이다. 각 명령의 `--work-dir <폴더>`는 **입력과 출력의 공통 루트**다. 다른 원 연구 작업 폴더를 지정하지 않는다. `.env.example`은 설명용이며 자동 로딩하지 않는다. `TAEWOONG_WORKDIR`는 모듈 직접 호출에 쓰고, **runner와 prepare_lock은 이를 읽지 않고 --work-dir 또는 기본 _local/work를 사용한다**. 준비된 동일 스냅샷의 단계별 출력 사본은 덮어쓴다. `-O`는 금지한다(원 코드 assert 보존; runner가 -O를 거부). 라이브 수집·모델 개선은 하지 않는다.
 
 ## 테스트와 공개 전 검사
 
 ```powershell
 _local/core-venv/Scripts/python.exe -B -m unittest discover -s research/tests -p test_research.py -v
+_local/core-venv/Scripts/python.exe -B -m unittest discover -s research/tests -p test_guards.py -v
 _local/forecast-venv/Scripts/python.exe -B -m unittest discover -s research/tests -p test_forecast.py -v
 _local/core-venv/Scripts/python.exe -B -m research.check_package
 _local/core-venv/Scripts/python.exe -m pip check
@@ -54,4 +61,4 @@ Fixture는 합성 자료다. 테스트 통과와 실제 연구 결과 재현은 
 
 ## 해석 범위
 
-연구 상태는 **CONDITIONAL_REVIEW**, 팀 공동 확인 전이다. 영업이익·총이익 분해는 회계 항등식이며 가격·물량·관리 실패의 인과분해가 아니다. 현금흐름의 채권 조정은 운전자본 변화의 하위항목이다. C 상태는 설명용이며 전환은 구조적 변화점이 아니다. 예측은 시장 EUMED의 달력 28일 로그변화율을 대상으로 하며 회사 이익 예측이 아니다. 관찰된 개선에도 다중비교 후 모델 우월성은 확증되지 않았다. 실제 과거 공개 시각과 미사용 미래기간 성능은 검증하지 못했다.
+연구 상태는 **CONDITIONAL_REVIEW**, 팀 공동 확인 전이다. 영업이익·총이익 분해는 회계 항등식이며 가격·물량·관리 실패의 인과분해가 아니다. 현금흐름의 채권 조정은 운전자본 변화의 하위항목이다. C 상태는 설명용이며 전환은 구조적 변화점이 아니다. 예측은 시장 EUMED의 달력 28일 로그변화율을 대상으로 하며 회사 이익 예측이 아니다. 관찰된 개선에도 다중비교 후 모델 우월성은 확증되지 않았다. 과거68/62예측행은 미복구다. 실제 과거 공개 시각과 미사용 미래기간 성능은 검증하지 못했다.

@@ -17,7 +17,7 @@ GitHub의 `research/README.md`부터 읽고 원자료 담당자에게 입력 계
 
 ## 검증과 남은 조건
 
-실제 입력으로 A 252셀·110×73 패널·재무 분해를 재생성했고, C201발표일·192완전입력·62구간·53전환 및2660예측행을 재현했다. CSV54개 대조에서 비교한 값은 모두 같았다. 합성9개 테스트와 설치 의존성 검사는 별도다. 자세한 적용 범위는 RESEARCH_REPRODUCIBILITY를 따른다.
+작성자가 실제 입력으로 A 252셀·110×73 패널·재무 분해를 재생성했고, C201발표일·192완전입력·62구간·53전환 및2660예측행을 재현했다. CSV54개 대조에서 비교한 기존 값은 모두 같았다(50개 byte동일, 나머지는 허용 주석/정밀도 차이). 합성15개 테스트와 설치 의존성 검사는 별도다. 공개 verify-inputs·compare가 파일별 해시·대조 목록을 제공한다. A 원문추출표→보조기업 포함 채택FY파일 자동 조립은 미포함이며 그 채택 입력을 별도 전달받아 지표를 생성한다. 자세한 적용 범위는 RESEARCH_REPRODUCIBILITY를 따른다.
 
 자료의 원문 단위·회계범위·판본 조건을 보존했다. 한익스프레스 FY2022 소스 성격, 인터지스 FY2020 첨부 비교열 최종성은 해결된 것으로 표시하지 않았다. 실제 과거 공개시각과 예측 빈티지는 미검증, 과거68/62예측행은 입력 부재다. 모델 우월성/회사 원인/제안 효과를 확증하지 않는다. 연구는 **CONDITIONAL_REVIEW / 팀 공동 확인 전**이다.
 
@@ -25,15 +25,17 @@ GitHub의 `research/README.md`부터 읽고 원자료 담당자에게 입력 계
 
 ## 독립 검수 기록
 
-Vera / Claude: **PENDING** — 이번 패키지 검수 전.
+Vera / Claude Sonnet 5.5: 초기 `4b2e1cc` 공개 코드 QA **CHANGES_REQUIRED**(P1 입력계약2, P2 권고6). 입력 계약·재현 명령·추가 guards를 수정했으며 재검수 대기다. 원자료/원본함수/실제수치 대사는 검수 범위 밖이다.
 
-Research Editor / Claude: **PENDING** — 이번 문서·재현 절차 검수 전.
+Research Editor / Claude Sonnet 5.5: 초기 `4b2e1cc` 공개 코드·문서 QA **CHANGES_REQUIRED**(P1 4). 입력 계약·공개 대조·A 채택입력 경계와 실행 안내를 수정했으며 재검수 대기다.
+
+원자료를 포함한 Claude 검수 요청은 외부모델에 비공개 입력이 전달될 수 있다는 이유로 자동 승인 심사에서 거부됐다. 별도 worktree의 Git tracked 공개 코드·문서만 검수했다. 원자료 독립 QA를 완료로 표시하지 않는다.
 
 검수 원문은 비공개 로컬 `_local/qa`에 보존하며 원자료·개인 경로가 포함될 수 있는 보고서는 자동 커밋하지 않는다. 검수한 SHA·판정·수정 사항은 완료 후 여기에 요약한다.
 
 ## 로컬 체크포인트
 
-새 clone의 `_local/work`는 입력/생성물, `_local/*-venv` 및 `_local/venv`는 격리 환경, `_local/comparison.json`은 기준 CSV 대조, `_local/raw_recheck.json`은 원문252셀 대사, `_local/*.log`는 실행 증빙이다. 원본 연구 폴더에 쓰거나 기존 서버를 종료하지 않았다. 이 작업에는 웹 미리보기 서버가 필요 없다.
+**작성자 로컬 기록(팀원 clone에 없음):** 새 clone의 `_local/work`는 입력/생성물, `_local/core-venv`와 `_local/venv`는 실제 사용 환경(README의 forecast-venv에 해당), `_local/reference`는 비공개 기준54CSV, `_local/raw_recheck.json`과 `_local/*.log`는 실행 증빙이다. 재실행 보고서는 work의 `comparison_all.json`, `input_verification_all.json`, `validation_all.json`이다. 원본 연구 폴더에 쓰거나 기존 서버를 종료하지 않았다. 웹 미리보기 서버는 필요 없다.
 
 ## GitHub 인계 상태
 

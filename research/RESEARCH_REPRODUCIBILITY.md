@@ -8,14 +8,18 @@
 |A 지표 정규화|FULL_REPRODUCED|원 입력→110×73열 최종 패널 전열 일치. FY/M9 구분·원 부호·영업대손 위치·평균 분모·NA 처리|
 |A 영업이익/GP/사업표/비교/CFO|FULL_REPRODUCED|A 독립 CSV4종과 로그5종 대조. 총이익·대손·기타 판관비 연결, Fraction 순차·대칭 분해 잔차0, 직접6 변화량 중앙값, 음수 연결조정, CFO 본표/주석 정밀도 연결|
 |C 원자료 정제|FULL_REPRODUCED|KCCI201×14셀 원 XLS 대사, SCFI/CCFI 각395, PortWatch7,064행 원 취득행 대사·상충키 없음. 가용일·결측·완전7일 창 재생성|
-|C 고정 상태·구간·전환|FULL_REPRODUCED|201발표일/완전192=개발151+설명41, 대표9상태,62연속구간,53유효전환. 분석 CSV23종 대조; 제거한 군집 주석 외 모든 공통 열 일치|
-|C EUMED 특징·11모델·평가|FULL_REPRODUCED|원 설계·입력 잠금 확인,2660예측행·560통계적합·1260Ridge적합, 원래와 같은5건fallback. 특징2종·결과19종 대조; 예측/평가19 CSV 바이트 동일|
+|C 고정 상태·구간·전환|FULL_REPRODUCED|201발표일/완전192=개발151+설명41, 대표9상태,62연속구간,53유효전환. 분석 CSV20종 대조; 제거한 군집 주석 외 모든 공통 열 일치|
+|C EUMED 특징·11모델·평가|FULL_REPRODUCED|원 설계·입력 잠금 확인,2660예측행·560통계적합·1260Ridge적합, 원래와 같은5건fallback. 특징2종·결과22종 대조; 예측/평가22 CSV 바이트 동일|
 |기존 QA의 판본/전수 범위|REUSED_VERIFIED|최신 FINAL_QA_STATUS·검수 release의 범위 조건 재사용. 이번 252셀 밖 보조기업 모든 셀이나 공시 판본의 법적 최종성까지 확장하지 않음|
 |합성 경계·결측·누수|TESTED_WITH_FIXTURE|A 부호/NA/회계범위/전기손실, 상태 경계 동률/간격, 통항0·결측, 역방향 가용시각, 목표 성숙/구간 성숙/훈련 표준화·C 모델 Holm 검사|
 |과거68/62개 예측 원행|BLOCKED_INPUT|원행 미복구. 기존 요약 수치를 재현 성공으로 취급하지 않음|
 |과거 실제 공개시각·새 미래기간·기업효과|NOT_VERIFIED|소급 스냅샷과 가정한 발표지연을 실제 빈티지로 보지 않음. 회사 계약·이익 효과 예측 아님|
 
-대조 합계54 CSV 중51개 바이트 동일, 나머지3개는 표현 정밀도/제외된 과거 실험 주석 차이이며 비교한 모든 값·열은 일치했다. 근거는 로컬 `_local/comparison.json`이다. A 원문 세부 검산은 `_local/raw_recheck.json` 및 `work/a_company/logs/source_cell_validation.json`, 실행 단계별 로그는 `_local/*.log`다. 이 파일에는 연구자료가 들어갈 수 있어 Git에 포함하지 않는다.
+아래 상태는 **작성자 실제 실행 결과**이며 원자료 독립 QA 통과를 뜻하지 않는다. 원문→보조기업 포함 채택 FY 입력의 자동 조립은 미포함이다. 지표 단계는 채택 원금액·판본·분류 입력을 별도로 받아 재현했다. 기존 QA 문서인 FINAL_QA_STATUS/release는 비공개 전달 자료라 GitHub에 없으며, REUSED_VERIFIED의 범위는 팀 내부에서 별도 확인해야 한다.
+
+대조 합계54 CSV는 A4종+정규화패널1종+로그5종=10, C상태20, 예측22, 특징2다. 공개 `REPRODUCTION_MANIFEST.json`의 comparisons가 파일명·기준SHA·제외 주석 열을 전수 열거한다. 초기 대조51개 바이트 동일에서 WC 비가산 표시를 추가한 뒤 **50개 바이트 동일**이다. 나머지4개는 표현 정밀도/제외 군집 주석/새 additivity 메타 열 차이이며 비교한 기존 값·열은 일치했다. `research.run compare`로 재실행할 수 있다. 기준54CSV는 manifest 경로대로 비공개 `_local/reference`에 별도 제공받아야 한다. 입력118파일 SHA 검사도 `verify-inputs`로 실행한다.
+
+작성자 로컬 증빙은 `_local/work/comparison_all.json`, `input_verification_all.json`, `validation_all.json`, `_local/raw_recheck.json` 및 단계별 로그다. 원문 검산은 먼저 a-legacy/a-dart를 재실행한 다음 **추출CSV↔최종패널**252셀을 비교한다. CSV만 읽는 검산을 매번 HTML을 새로 읽는 검사라고 부르지 않는다. 이 증빙에는 연구자료가 들어갈 수 있어 Git에 포함하지 않는다.
 
 ## 핵심 결과와 해석
 
@@ -31,8 +35,8 @@
 
 A 최종 release에는 생성 코드 뒤에 보강된 비교기업 limitation 열이 있었다. 최신 apply_qa의 A 주석만 peer_notes.py에 이관하여 수치 변경 없이 원42행 메타데이터도 일치시켰다. 원 코드를 통째로 복사하지 않았다.
 
-검사 명령과 입력 계약은 README를 따른다. 의존성 pip check 양 환경 통과. 합성 테스트 core6/forecast3 통과. `research.run validate`는 실제 입력의52개 항목(19개 원본 이관 해시 포함)을 검사한다. 검사 개수는 독립 QA나 연구 전체 승인 수준을 뜻하지 않는다.
+검사 명령과 입력 계약은 README를 따른다. 의존성 pip check 양 환경 통과. 합성 테스트 core6/guard6/forecast3 통과. `validate --area a|c`로 각 영역만 검산하며, 인자를 생략하면 모두 검사한다. 생성패널/원 채택패널·원32행·CFO 라벨/정밀도와 C 창 재계산을 확인하고19개 **이관 파일 해시**를 대조한다(원본 파일 해시는 이 명령이 읽지 않음). 검사 개수는 독립 QA나 연구 전체 승인 수준을 뜻하지 않는다. 원 분해 코드의 잔차0 출력 검사는 새 독립 계산이 아니라 원 Fraction assert 통과 결과의 확인이다.
 
 ## 독립 QA
 
-실제 Claude Vera 및 Research Editor의 이번 패키지 검수는 인계 문서에 최종 판정·검수 SHA·범위를 기록한다. 이전 대시보드 검수 결과를 이번 연구 코드 검수로 재사용하지 않는다.
+실제 Claude Vera 및 Research Editor의 이번 **공개 코드·문서** 검수는 인계 문서에 최종 판정·검수 SHA·범위를 기록한다. 원자료 포함 검수는 외부모델 노출 위험으로 자동 승인 심사에서 거부되어 미수행이다. 원자료·실제 결과의 독립 검수로 확대하지 않는다. 이전 대시보드 검수 결과를 이번 연구 코드 검수로 재사용하지 않는다.

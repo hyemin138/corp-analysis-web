@@ -53,19 +53,21 @@ def registry():
   r=dict(r);s=r['source_id']
   if r['status']=='failed':continue
   p=source_path(s);r['recorded_sha256']=r['sha256'];r['sha256']=sha(p)
+  if r['sha256']!=r['recorded_sha256']:raise ValueError('Recorded disclosure SHA differs: '+s)
   if 'kind.krx' in r['url']:
    dt=re.search(r'/external/(\d{4})/(\d{2})/(\d{2})/',r['url']);r['filed']='-'.join(dt.groups())
   else:
    rc=re.search(r'rcpNo=(\d{8})',r['url']).group(1);r['filed']=f'{rc[:4]}-{rc[4:6]}-{rc[6:]}'
   r['edition']='annual_business_report' if '_agm' not in s else 'shareholder_meeting_attachment_preliminary_risk'
   r['path']=str(p.relative_to(ROOT)).replace('\\','/')
-  r['retrieved_utc']=datetime.fromtimestamp(p.stat().st_mtime,timezone.utc).isoformat()
+  r['local_file_mtime_utc']=datetime.fromtimestamp(p.stat().st_mtime,timezone.utc).isoformat()
   r['selection']='candidate'
   if s=='kctc_2022_agm':r['selection']='excluded_wrong_issuer_search_false_positive'
   records[s]=r
  for r in csv.DictReader((OLD/'sources/finance_sources.csv').open(encoding='utf-8-sig')):
   if not r['file'].startswith('finance_') or not r['file'].endswith('.html'):continue
   s=r['file'][8:-5];p=source_path(s)
+  if sha(p)!=r['sha256']:raise ValueError('Recorded finance source SHA differs: '+s)
   records[s]=dict(source_id=s,url=r['url'],filed=r['filed'],retrieved_utc=r['retrieved_utc'],
     path='sources/'+r['file'],sha256=sha(p),recorded_sha256=r['sha256'],bytes=p.stat().st_size,
     edition='annual_business_report' if '_fy' in s else 'quarterly_report',status='reused_predecessor_read_only',selection='candidate')
