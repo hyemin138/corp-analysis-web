@@ -10,7 +10,7 @@ GitHub의 `research/README.md`부터 읽고 원자료 담당자에게 입력 계
 - main 기준 SHA: `d166d2d7ee5866d83b613194e78a97f3457d521f` (2026-12-02 KST 재확인).
 - 새 브랜치: `feat/research-a-c-reproducibility`.
 - 새 clone 폴더명: `corp-analysis-web-research` (캡스톤 루트 하위).
-- 변경은 `research/`, `.gitignore`, `.env.example`뿐. 기존 README·웹·DB·preprocessing·analysis 파일과 PR #2는 유지했다.
+- 변경은 `research/`, `.gitignore`, `.gitattributes`, `.env.example`뿐. LF를 고정해 Windows checkout에서도 이관 해시가 유지된다. 기존 README·웹·DB·preprocessing·analysis 파일과 PR #2는 유지했다.
 - 공개할 내용은 A 전처리/분해/비교/CFO, C 운임·통항/고정 상태/EUMED 예측·평가, 실행환경·테스트·문서다. 데이터·대시보드·B·ABC/BC 코드는 없다.
 
 커밋은 A, C 전처리·상태, C 예측·평가, 환경·검산·문서를 구분한다. 원본/이관 SHA와 선별 함수는 SOURCE_CODE_MANIFEST, 전체 후보는 RESEARCH_CODE_INVENTORY, 제외 이유는 RESEARCH_CODE_SELECTION을 따른다.

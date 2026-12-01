@@ -176,4 +176,3 @@ def check(dataset):
         for y,j in (("25",3),("26",1)):
             assert dataset["태웅로직스",y+"M9"][k]-h[k][j]==dataset["태웅로직스",y+"Q3"][k]
         assert q[k][0]==dataset["태웅로직스","25Q3"][k] and q[k][1]==dataset["태웅로직스","25M9"][k]
-

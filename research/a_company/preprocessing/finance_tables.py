@@ -19,4 +19,3 @@ def tables(source):
     return [[[clean(" ".join(td.itertext())) for td in row.xpath("./td|./th")]
              for row in table.xpath("./tr|./thead/tr|./tbody/tr|./tfoot/tr")]
             for table in doc(source).xpath("//table")]
-

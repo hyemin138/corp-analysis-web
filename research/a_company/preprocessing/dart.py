@@ -54,4 +54,3 @@ def extract(p,rep,fid,company,scope):
    if v is not None:evidence.append(dict(company_id=fid,company=company,year=year,metric=m,value_krw=v*mult,scope=scope,source_id=p.stem,source_path=str(p.relative_to(ROOT)).replace('\\','/'),source_url=rep['sections']['cfs' if scope=='consolidated' else 'separate']['url'],source_sha256=sha(p),filed=rep['rcp'][:8],edition=rep['title'],original_unit=unit,unit_multiplier=mult,table_index_0=ti,row_index_0=ri,cell_index_0=ci,row_label=r[0],raw_amount=r[ci],raw_row=' | '.join(r),column_header=' | '.join(tt[ti][0]),period_header=' | '.join(sum(tt[ti-1],[]))))
   records.append(rec)
  return records,evidence
-

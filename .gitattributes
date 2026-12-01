@@ -1,0 +1,2 @@
+# Portable hashes must survive Windows Git checkout.
+research/** text eol=lf

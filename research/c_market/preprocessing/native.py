@@ -47,4 +47,3 @@ def asof_series(native,dates,series,lag=0):
     for c in [c for c in r if c.startswith(('log_','pct_','vol8'))]: r.loc[r.source_age_days>14,c]=np.nan
     r['actual_verified']=False
     return r
-

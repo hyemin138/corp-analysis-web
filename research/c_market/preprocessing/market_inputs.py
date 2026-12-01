@@ -106,4 +106,3 @@ def build_features(k,d):
     f['release_clock_assumption']='date origin; KCCI scheduled 14:00 KST not individual historical timestamp verified'
     f['scope']='retrospective_explanation_only'
     return f,normalization
-

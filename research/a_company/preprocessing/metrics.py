@@ -137,4 +137,3 @@ def bridges(m):
     bd=-delta('bad_debt');os=-delta('other_sga');ot=delta('other_operating_ex_bad_debt')
     rows.append(dict(company_id=c,company=b.company,role=b.role,period_type=period_type,from_period=a.period,to_period=b.period,year=int(b.year),revenue_change=delta('revenue'),op_change=op,op_margin_change=delta('op_margin'),gp_effect=gp,sga_face_effect=sg,other_operating_effect=other,bad_debt_effect=bd,other_sga_effect=os,other_operating_ex_bad_debt_effect=ot,bridge_residual=op-gp-sg-other,split_bridge_residual=op-gp-bd-os-ot,gp_revenue_scale_effect=delta('revenue')*div(a.gp,a.revenue),gp_margin_effect=b.revenue*(div(b.gp,b.revenue)-div(a.gp,a.revenue)),bad_debt_split_available=bool(pd.notna(bd) and pd.notna(os)),sga_missing=bool(pd.isna(a.sga_expense) or pd.isna(b.sga_expense)),note='Accounting identities, not causes; SGA positive cost; bad debt appears once; NA never zero'))
  return pd.DataFrame(rows)
-

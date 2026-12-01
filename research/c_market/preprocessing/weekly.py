@@ -107,4 +107,3 @@ def divergence(f,devmask):
         f['direction_disagrees_'+s]=(np.sign(f[s+'_logchg4'])!=np.sign(f.change_4_release)).where(f[[s+'_logchg4','change_4_release']].notna().all(axis=1))
     f['spot_contract_gap']=f.z_scfi_logchg1-f.z_ccfi_logchg1
     return f,pars
-

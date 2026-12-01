@@ -3,7 +3,7 @@
     "source": "taewoong_ac_cluster_v2/code/a_data.py",
     "source_sha256": "2c42fb01d70d904c24a032a5301b99dff5e1385455d7237ef60300562341f2a6",
     "destination": "research/a_company/preprocessing/dart.py",
-    "destination_sha256": "4193c478b294ae0a263b0e02101cc7070ef7efac090d69a6612462152b8f5ec9",
+    "destination_sha256": "d9f04403dcdd7eb1a6d5d024b51b545280c72552fce068df40e6429ad892d97e",
     "symbols": [
       "METRICS",
       "PATS",
@@ -12,36 +12,36 @@
       "lab",
       "extract"
     ],
-    "adaptation": "Selected original offline HTML extractor, account map and integer unit handling; acquisition/business selection excluded."
+    "adaptation": "Selected original offline HTML extractor, account map and integer unit handling; acquisition/business selection excluded. LF checkout enforced for portable hash verification."
   },
   {
     "source": "taewoong_ac_cluster_v2/code/a_inspect.py",
     "source_sha256": "883c8146f5dab8d1abfc886093fbf310646f7d5b1fb8dd4b4fbff1e7640f347e",
     "destination": "research/a_company/preprocessing/html_tables.py",
-    "destination_sha256": "29cce3f26416f503bb94c3a20f6baff45281a5efdbe15c5344be75063a67c91f",
+    "destination_sha256": "958d8b1d3dfa418de95eb06d618100e705fe8011b2db533f0af73ebcdae9bf47",
     "symbols": [
       "norm",
       "tables"
     ],
-    "adaptation": "Original cached DART HTML parser; no collection CLI."
+    "adaptation": "Original cached DART HTML parser; no collection CLI. LF checkout enforced for portable hash verification."
   },
   {
     "source": "taewoong_business_market_rootcause/code/finance_tables.py",
     "source_sha256": "a8ef51d32717923b0aaa22542bec60208bbce3ff57691422ee07a3d42b61bc73",
     "destination": "research/a_company/preprocessing/finance_tables.py",
-    "destination_sha256": "4683f3192a41f97e6ee8d8e63d1c87bc9b4aa308ef796b54cd11123578c69539",
+    "destination_sha256": "5fde448dcf696c5fe9a64d845a2e04cc1d445b341ce30f3b2874b5c6cc3b5d81",
     "symbols": [
       "doc",
       "clean",
       "tables"
     ],
-    "adaptation": "Root supplied by isolated workspace; original table/cell extraction unchanged."
+    "adaptation": "Root supplied by isolated workspace; original table/cell extraction unchanged. LF checkout enforced for portable hash verification."
   },
   {
     "source": "taewoong_business_market_rootcause/code/finance_build.py",
     "source_sha256": "33b52d7c3c09b018f70ed5d99a895c7148491d04670416144a04f887ef219403",
     "destination": "research/a_company/preprocessing/statements.py",
-    "destination_sha256": "a1e6186e329c8179bc3c2923c4d3146744185f8095c62529cac9e454fd260ad1",
+    "destination_sha256": "a58d7c6fc99c65b0dd86a3a748dd917fb43af9d5e436b3fbfce3bd68f35ea8d4",
     "symbols": [
       "COMPANIES",
       "patterns",
@@ -58,13 +58,13 @@
       "cash_and_ar",
       "check"
     ],
-    "adaptation": "Original financial preprocessing without Pillow charts or original main. Outputs explicit private inputs."
+    "adaptation": "Original financial preprocessing without Pillow charts or original main. Outputs explicit private inputs. LF checkout enforced for portable hash verification."
   },
   {
     "source": "taewoong_ac_competitor_market_v3/code/a_build.py",
     "source_sha256": "91f4c7b830c3da5377c90fb18fe4d954653ba7c825624af720219214658f535f",
     "destination": "research/a_company/preprocessing/metrics.py",
-    "destination_sha256": "96b9545ac4f0817f493945d029fc0ef8377174e0b4c26eb74123ce0bc314d441",
+    "destination_sha256": "47e92f62a9b050b267182d44edbe7768af14bf58b336602a5936407204a3cb58",
     "symbols": [
       "METRICS",
       "RAW",
@@ -79,46 +79,46 @@
       "build_metrics",
       "bridges"
     ],
-    "adaptation": "Original final ratio/sign/scope/period transformation; report/financial-distance and ranking UI excluded."
+    "adaptation": "Original final ratio/sign/scope/period transformation; report/financial-distance and ranking UI excluded. LF checkout enforced for portable hash verification."
   },
   {
     "source": "TAEWOONG_RESEARCH_FINALIZATION_V2/review_20261124/release/references/deep_code/build.py",
     "source_sha256": "2a7861da74d2600a11823572e3e10d8cff0dd9abc0ceb7577582d64e3f7f6b8a",
     "destination": "research/a_company/analysis/decompose.py",
-    "destination_sha256": "146d0c8d72a3230e6ae3723354fb29f7bfc32b394885352d2a4223d7e10c6404",
+    "destination_sha256": "eb0fc69a3fdf69cab752d86b1d3f54f74cdb95e8562ad4bb50cfec820e1153f6",
     "symbols": [
       "read",
       "save",
       "num",
       "main"
     ],
-    "adaptation": "Latest reviewed A decomposition/segment/peer/cash functions. Unreachable out-of-scope block removed; arithmetic unchanged."
+    "adaptation": "Latest reviewed A decomposition/segment/peer/cash functions. Unreachable out-of-scope block removed; arithmetic unchanged. LF checkout enforced for portable hash verification."
   },
   {
     "source": "TAEWOONG_RESEARCH_FINALIZATION_V2/review_20261124/release/references/deep_code/financial_extra.py",
     "source_sha256": "164d677f7056856025f784bbd118561dc807e1bcbff45b4acdc48adf083253fc",
     "destination": "research/a_company/analysis/financial_extra.py",
-    "destination_sha256": "ce34868b9a73095d3c15eb5549b29cdadfdede508eaee58e7b05f6378a78979c",
+    "destination_sha256": "780cb751d7dfcf4e1f9356ae3db49447edb0e2b4cf479166555bd25134d5c9f7",
     "symbols": [
       "module"
     ],
-    "adaptation": "Relative import only; final A peer median, negative-weight segment mix and HTML CFO extraction unchanged."
+    "adaptation": "Relative import only; final A peer median, negative-weight segment mix and HTML CFO extraction unchanged. LF checkout enforced for portable hash verification."
   },
   {
     "source": "TAEWOONG_RESEARCH_FINALIZATION_V2/review_20261124/release/references/deep_code/financial_validate.py",
     "source_sha256": "9dde2d94ecdaad88660fe1d23f3b1b17da6d628026469756b04a33cb9e8aee6e",
     "destination": "research/a_company/validation/financial_validate.py",
-    "destination_sha256": "9415d83958ea4a8fbe30f871497f43bf925583596f1fe38c7e6c1c84b3153ae3",
+    "destination_sha256": "baf18957af99e9cd94294379868e3aa05afac9259d8f57562183de65bbe57132",
     "symbols": [
       "module"
     ],
-    "adaptation": "Package import only. Final original CFO reconciliation and source-row checks retained."
+    "adaptation": "Package import only. Final original CFO reconciliation and source-row checks retained. LF checkout enforced for portable hash verification."
   },
   {
     "source": "taewoong_ac_cluster_v2/code/w3_core.py",
     "source_sha256": "2697be6aa7fa6f724b68e828fdca21729179287c31f2c25dc5a08b99729fcbb7",
     "destination": "research/c_market/preprocessing/weekly.py",
-    "destination_sha256": "ccfe1c52148ee65dc9acc8eeca55e34706fe09cf607371c90c6d7794cbbb63ac",
+    "destination_sha256": "d348278b8a1d91f4d6dfbb685d9d0a299918b90babecc8d99c1b86ee29a647c2",
     "symbols": [
       "sha",
       "clean",
@@ -129,13 +129,13 @@
       "align",
       "divergence"
     ],
-    "adaptation": "Only final supplied-index BIFF parser, native features and backward alignment; no clustering/feature-search code."
+    "adaptation": "Only final supplied-index BIFF parser, native features and backward alignment; no clustering/feature-search code. LF checkout enforced for portable hash verification."
   },
   {
     "source": "taewoong_ac_extended_analysis/src/c_market_regime.py",
     "source_sha256": "4ab4e96f3b36404321ef612a30e4a09fcf6215f0953a2d716fe15325d19226b7",
     "destination": "research/c_market/preprocessing/market_inputs.py",
-    "destination_sha256": "9e622b382d6345b3eb8830c67df3f74a96775e6797166137f963dead9c3ba656",
+    "destination_sha256": "fcc82e8afd0c79357078be0f8d9b2a922c07c72cbd0b93f6fc524c958c6ec1f6",
     "symbols": [
       "ROUTES",
       "PORTS",
@@ -143,68 +143,68 @@
       "weekly_flows",
       "build_features"
     ],
-    "adaptation": "Original KCCI BIFF/PortWatch raw reconciliation, conflict rejection and complete-seven-day features. No fitting or monthly supplement."
+    "adaptation": "Original KCCI BIFF/PortWatch raw reconciliation, conflict rejection and complete-seven-day features. No fitting or monthly supplement. LF checkout enforced for portable hash verification."
   },
   {
     "source": "taewoong_ac_competitor_market_v3/code/c_build.py",
     "source_sha256": "499183c6f7b73a88e8f26a54e49bb3f047d45a52aa870b95f31275475ac43e51",
     "destination": "research/c_market/preprocessing/native.py",
-    "destination_sha256": "290ed3663e96747e8b48701f96c840b97cabbea7abcb3f5383215cbf56596ce5",
+    "destination_sha256": "bf988daf939792a41fabb6bb06841e6e3d96e0a3dca91353b3f01a8c7089f945",
     "symbols": [
       "native_features",
       "asof_series"
     ],
-    "adaptation": "Original independent observation/calendar features; unrelated case/report/clustering context excluded."
+    "adaptation": "Original independent observation/calendar features; unrelated case/report/clustering context excluded. LF checkout enforced for portable hash verification."
   },
   {
     "source": "taewoong_c_regime_v4/code/engine_analysis.py",
     "source_sha256": "818b6b211c9193323e1f47d28929534ec767a8a434cdb069590f9e95953bfd0d",
     "destination": "research/c_market/regime/engine.py",
-    "destination_sha256": "4bd6d09d3c5f537287578c9466e202832122829c6dbd20b76ccb115058a3589e",
+    "destination_sha256": "efe1620c20fa7774a2be0ab59f0538e6fd9c2436f73e1899c45ba3923c049283",
     "symbols": [
       "module"
     ],
-    "adaptation": "Final v4.1 calculation module unchanged except legacy cluster-label annotation and charts/report calls removed. Fixed thresholds/state/flow/transition math retained."
+    "adaptation": "Final v4.1 calculation module unchanged except legacy cluster-label annotation and charts/report calls removed. Fixed thresholds/state/flow/transition math retained. LF checkout enforced for portable hash verification."
   },
   {
     "source": "taewoong_c_forecast_v5/code/forecast_data.py",
     "source_sha256": "aacb28265691d9f1ccd8f3dbd12329cb65273a90ace2438e0f4e87aeb428e5c0",
     "destination": "research/c_market/forecast/forecast_data.py",
-    "destination_sha256": "7e9ddc141c83675d2315453859f95b459b5a211494db960aae5954f353afa13e",
+    "destination_sha256": "6a73386b99ae82165e5993f7628290c0e0cb409ed98f5ec8c7d4ca66eaa29460",
     "symbols": [
       "module"
     ],
-    "adaptation": "Original v5.1/R1 forecasting/evaluation functions. Root/imports portable; code-only lock amendment explicitly validated; statistical model family/parameters/tests unchanged."
+    "adaptation": "Original v5.1/R1 forecasting/evaluation functions. Root/imports portable; code-only lock amendment explicitly validated; statistical model family/parameters/tests unchanged. LF checkout enforced for portable hash verification."
   },
   {
     "source": "taewoong_c_forecast_v5/code/forecast_models.py",
     "source_sha256": "343e752cd5cbc4ff6881b31a8788b6d1f3b8deb5e935260d30b83e6e0909265b",
     "destination": "research/c_market/forecast/forecast_models.py",
-    "destination_sha256": "ae1113588e727c03da41b80c22946d407825050730b419446f9c03618327be19",
+    "destination_sha256": "88a54c3c6d0056b2d853e6427d0b7d8abb0b7b1b5fc5f75fc0a1ebdfe5c269f9",
     "symbols": [
       "module"
     ],
-    "adaptation": "Original v5.1/R1 forecasting/evaluation functions. Root/imports portable; code-only lock amendment explicitly validated; statistical model family/parameters/tests unchanged."
+    "adaptation": "Original v5.1/R1 forecasting/evaluation functions. Root/imports portable; code-only lock amendment explicitly validated; statistical model family/parameters/tests unchanged. LF checkout enforced for portable hash verification."
   },
   {
     "source": "taewoong_c_forecast_v5/code/analyze_forecasts.py",
     "source_sha256": "16edfb958f1ed4a8390f13f16852558cc7ece6b400d9316963c9f5d0abfcb0aa",
     "destination": "research/c_market/forecast/analyze_forecasts.py",
-    "destination_sha256": "0696ccbc444485234c9b3e1b6366bfc3097db4a051a5d9f84c636ce9818d6e0e",
+    "destination_sha256": "7b81e0f94eb1f792d5d07b836e8eac6fdf3f3f346559e815c51bd7f0548c69d0",
     "symbols": [
       "module"
     ],
-    "adaptation": "Original v5.1/R1 forecasting/evaluation functions. Root/imports portable; code-only lock amendment explicitly validated; statistical model family/parameters/tests unchanged."
+    "adaptation": "Original v5.1/R1 forecasting/evaluation functions. Root/imports portable; code-only lock amendment explicitly validated; statistical model family/parameters/tests unchanged. LF checkout enforced for portable hash verification."
   },
   {
     "source": "taewoong_c_forecast_v5/code/asof_fixed_train.py",
     "source_sha256": "e0f5334bf2fef7edee0d8af49a20c368d1babb9be274d59271442f9306d79040",
     "destination": "research/c_market/forecast/asof_fixed_train.py",
-    "destination_sha256": "24e04cff51f3a8c41e0aa2cbe769f45d5216f619ce128a1768180360d37e7431",
+    "destination_sha256": "4838e9ae6a02e43207788d771a978fe333d38dab749b8a3aa2a4f59bc2fe5d64",
     "symbols": [
       "module"
     ],
-    "adaptation": "Original v5.1/R1 forecasting/evaluation functions. Root/imports portable; code-only lock amendment explicitly validated; statistical model family/parameters/tests unchanged."
+    "adaptation": "Original v5.1/R1 forecasting/evaluation functions. Root/imports portable; code-only lock amendment explicitly validated; statistical model family/parameters/tests unchanged. LF checkout enforced for portable hash verification."
   },
   {
     "source": "TAEWOONG_RESEARCH_FINALIZATION_V2/review_20261124/code/apply_qa.py",
@@ -214,26 +214,26 @@
     "symbols": [
       "peer limitation amendment only"
     ],
-    "adaptation": "Only A 42-row metadata amendment extracted into a callable function; no other research sections copied."
+    "adaptation": "Only A 42-row metadata amendment extracted into a callable function; no other research sections copied. LF checkout enforced for portable hash verification."
   },
   {
     "source": "taewoong_ac_extended_analysis/src/a_extract.py",
     "source_sha256": "5226bd6cd67f7010e2482620006bbe881ee0b514c266bc7f491588d0088d39db",
     "destination": "research/a_company/preprocessing/legacy_extract.py",
-    "destination_sha256": "7c9483ce6112d5360294a2b9ce98fa9415c69de29aafded40aa043a26328ad5e",
+    "destination_sha256": "e3c7edc520401c49458d83d2f3d41b710c6ac054b4a023351df6d20f2296b4e6",
     "symbols": [
       "offline financial extraction"
     ],
-    "adaptation": "Original four-firm FY/M9 cached table parser and integer unit helpers; private roots only, CLI inspection omitted."
+    "adaptation": "Original four-firm FY/M9 cached table parser and integer unit helpers; private roots only, CLI inspection omitted. LF checkout enforced for portable hash verification."
   },
   {
     "source": "taewoong_ac_extended_analysis/src/a_build.py",
     "source_sha256": "d702f2b3f4c79ca257b0f9a1f7dbc9bfc5450570d7e8f5d349266acc99727359",
     "destination": "research/a_company/preprocessing/legacy_panel.py",
-    "destination_sha256": "b72158959e0018cd4451fdc2e3f55853f900c4638bfe42c17fc481caeed7f098",
+    "destination_sha256": "21470c806f0ec85d8c7df28248450b8b1847df1f69b26c58ed72832a66b5bf7c",
     "symbols": [
       "offline financial extraction"
     ],
-    "adaptation": "Original four-firm FY2020–25/M9 explicit account/table/period/edition mappings and bridges. Stop before downstream predecessor/global report checks; source paths confined to workspace; no calculation edits."
+    "adaptation": "Original four-firm FY2020–25/M9 explicit account/table/period/edition mappings and bridges. Stop before downstream predecessor/global report checks; source paths confined to workspace; no calculation edits. LF checkout enforced for portable hash verification."
   }
 ]

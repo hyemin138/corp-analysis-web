@@ -53,4 +53,3 @@ def main():
     for r in wc:r.update(scope='consolidated',reuse='existing ROOTCAUSE result',period_type='FY' if r['period'].startswith('FY') else 'interim')
     save('A_BAD_DEBT_WORKING_CAPITAL.csv',wc)
     return
-

@@ -52,4 +52,3 @@ def matches(s,pat):
  for ti,tt in enumerate(tables(s)):
   for ri,r in enumerate(tt):
    if r and re.search(pat,norm(r[0])): yield ti,ri,r
-
