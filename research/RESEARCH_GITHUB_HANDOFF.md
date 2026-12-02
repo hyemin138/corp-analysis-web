@@ -44,3 +44,7 @@ Research Editor / Claude Sonnet 5.5: 같은 **e010d8a**에서 **PASS_IN_SCOPE**,
 **2026-12-02 반영 완료:** 새 브랜치 `feat/research-a-c-reproducibility`를 원격에 push했고, 별도 **[Draft PR #3](https://github.com/hyemin138/corp-analysis-web/pull/3)**을 생성했다. [실행 README](https://github.com/hyemin138/corp-analysis-web/blob/feat/research-a-c-reproducibility/research/README.md)가 팀원의 진입점이다. GitHub 연결 앱의 PR 생성 권한403은 기존 GitHub CLI 인증으로 해결했다. 최종 HEAD는 PR의 head commit 및 `git rev-parse HEAD`로 확인한다. 공개 코드 독립 검수 기준은 e010d8a이며 이후 변경은 인계 문서 기록뿐이다. main 병합·자동 병합·운영 배포는 수행하지 않았다.
 
 팀 검토에서는 필요한 입력에 접근 가능한지, 공시 판본 조건을 수용할지, 두 계산 환경을 설치할 수 있는지 확인한다. 원 계산·모델을 개선하거나 교차분석을 추가하는 작업은 이 PR의 범위가 아니다.
+
+## Ready for review 인계
+
+후속 사용자 지시에 따라 기존 검증을 재사용해 PR #3의 최종 범위·문서·변경 파일·병합 조건을 점검했다. **READY_FOR_MERGE_REVIEW**, 남은 필수 문제 없음이며 상세 증빙과 팀 확인사항은 [PR3_MERGE_REVIEW.md](PR3_MERGE_REVIEW.md)에 있다. 과거의 Draft 유지 지시는 이 후속 Ready 전환 지시로 대체되며, GitHub의 실제 현재 상태는 PR 화면을 따른다. main 병합·자동 병합·배포는 계속 수행하지 않는다. 새 원자료 제공·추가 Claude 검수·연구 재실행도 하지 않았다.
