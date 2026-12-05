@@ -1,10 +1,19 @@
 # preprocessing
-원본 데이터를 분석·DB 적재용으로 가공하는 전처리 코드
+원자료를 분석용 데이터(`data/*/core/` 등)로 정제하는 코드
+- `data/`는 저장소에 없음. 팀 공유 ZIP을 루트 `data/`에 풀어 사용 (루트 README 「데이터 준비」)
 
 ## 폴더 구성
-- `gdelt/` : GDELT 국제뉴스 데이터 전처리 (2022~2026)
-- `gpr/` : 지정학 데이터 전처리
-- `dart/` : DART 분기 재무 데이터 전처리
+| 폴더 | 코드 | 결과 데이터 |
+|---|---|---|
+| `a_company/` | `a_prepare.py`, `a_inspect_inputs.py` | `A/inputs/` (재무패널·공시 원문 복사본) |
+| `b_customer/` | `customs_trade.py`, `clean_trade_b.py`, `build_taewoong_margin.py`, `build_b_quarterly.py`, `build_country_region.py` | `data/02_B_INDUSTRY/core/` |
+| `c_external/` | 없음 (README 참고) | |
 
-## 실행 방법
-각 하위 폴더의 README 참고
+- D 경영전략은 A·B·C 분석 결과를 사용하므로 전처리 폴더 없음
+- 분석 코드가 불러 쓰는 전처리 코드는 분석 폴더에 함께 둠 (`a_build.py`, `forecast_data.py`)
+
+## 주의
+- 코드가 저장하는 파일명과 팀 공유 데이터의 파일명이 다른 경우가 있음 (각 폴더 README의 파일명 대응표 참고)
+- 팀원 PC에서 작성한 원코드를 옮긴 참조용 코드로, 입력·출력 경로가 원래 폴더 구조 기준임
+- 다시 실행하려면 경로를 `data/` 기준으로 수정해야 함
+- 정제 결과는 이미 `data/`에 있으므로 분석만 확인할 때는 다시 실행할 필요 없음

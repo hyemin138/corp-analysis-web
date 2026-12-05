@@ -2,3 +2,10 @@
 .env
 .env.*
 !.env.example
+
+# Python
+__pycache__/
+*.pyc
+
+# 데이터 (팀 공유 ZIP을 로컬 data/에 풀어 사용, 저장소에 올리지 않음)
+data/
