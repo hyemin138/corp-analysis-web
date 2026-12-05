@@ -10,10 +10,10 @@
 ### 분석 관점 (A · B · C · D)
 | 관점 | 질문 | 폴더 |
 |---|---|---|
-| A 회사 | 영업이익 감소는 어디서 생겼나 (재무 진단, 경쟁사 비교, 매출채권) | `analysis/track2/` |
-| B 고객산업 | 주력 화주(석유화학) 수출 변화가 이익률과 연결되나 | `analysis/track2/` |
-| C 외부환경 | 해상운임·지정학 변화가 원인인가, 운임 예측은 쓸 만한가 | `analysis/track1/` |
-| D 경영전략 | A·B·C 근거로 무엇을 할 것인가 (전략·KPI·기대효과) | `analysis/` 결과 종합 |
+| A 회사 | 영업이익 감소는 어디서 생겼나 (재무 진단, 경쟁사 비교, 매출채권) | `analysis/a_company/` |
+| B 고객산업 | 주력 화주(석유화학) 수출 변화가 이익률과 연결되나 | `analysis/b_customer/` |
+| C 외부환경 | 해상운임·지정학 변화가 원인인가, 운임 예측은 쓸 만한가 | `analysis/c_external/` |
+| D 경영전략 | A·B·C 근거로 무엇을 할 것인가 (전략·KPI·기대효과) | `analysis/d_strategy/` |
 
 ## 링크
 - 배포 주소 : (배포 후 작성)
@@ -30,8 +30,8 @@
 ```
 corp-analysis-web/
 ├── web/              # React 웹 브리핑보드
-├── preprocessing/    # 데이터 전처리 (gdelt, gpr, dart)
-├── analysis/         # 분석·가설 검증·모델링 (track1 = C, track2 = A·B)
+├── preprocessing/    # 데이터 전처리
+├── analysis/         # 분석·가설 검증·모델링 (A·B·C·D 관점별 폴더)
 └── db/               # ERD, 테이블 설명, RLS 보안 설정
 ```
 
@@ -42,10 +42,10 @@ corp-analysis-web/
 ## 팀원 및 역할
 | 이름 | 역할 |
 |---|---|
-| 정혜민 (팀장) | Track1 |
-| 김승범 | Track2 |
-| 박수용 | Track1 |
-| 이예진 | Track2 |
+| 정혜민 (팀장) | C 외부환경 |
+| 김승범 | A 회사 · B 고객산업 |
+| 박수용 | C 외부환경 |
+| 이예진 | A 회사 · B 고객산업 |
 
 ## 협업 규칙
 ### 커밋 메시지
