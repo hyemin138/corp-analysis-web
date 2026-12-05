@@ -31,12 +31,24 @@
 ## 폴더 구성
 ```
 corp-analysis-web/
-├── preprocessing/    # 원자료 → 정제 데이터 코드 (a_company, b_customer, c_external)
-├── analysis/         # 분석·모델링 코드 (a_company, b_customer, c_external/forecast, abc_cross, d_strategy)
-├── prototype/        # HTML 시안 (관점별 + 통합본, 배포 안 함)
-├── web/              # 실제 웹 브리핑보드 (React)
-└── db/               # ERD, 테이블 설명, RLS 보안 설정
+├── preprocessing/              # 원자료 → 분석용 데이터 정제
+│   ├── a_company/              # A: DART 공시 재무·사업 원문 수집 정리
+│   ├── b_customer/             # B: 관세청 PE·PP 수출 수집·정제, 종합물류 분기 마진 복원
+│   └── c_external/             # C: 운임·통항 원자료 정제
+├── analysis/                   # 분석·검정·모델링
+│   ├── a_company/              # A: 재무지표, 영업이익 감소 분해, 경쟁사 비교
+│   │   └── deep_reference/     # A: 심층 회계 분석 (총이익 분해, 사업부문, 현금흐름 검증)
+│   ├── b_customer/             # B: 수출 물량·단가와 마진 비교, 목적지·국가 집중도
+│   ├── c_external/             # C: 운임 9개 상태·구간·전환, 항로별 통항 비교
+│   │   └── forecast/           # C: 운임 예측 11개 모델 비교 (경보용)
+│   ├── abc_cross/              # A·B·C 분기 교차분석 (운임–마진 상관, 반례)
+│   └── d_strategy/             # D: 4대 전략·KPI·기대효과 가정 (코드 없음)
+├── prototype/                  # 브리핑보드 HTML 시안 (관점별 + 통합본, 배포 안 함)
+├── web/                        # 실제 웹 브리핑보드 (React, Vercel 배포)
+├── db/                         # Supabase 테이블·RLS 보안 설정
+└── data/                       # 저장소에 없음, 팀 공유 데이터를 풀어 두는 곳 (「데이터 준비」)
 ```
+- 각 폴더의 실행 순서·입출력 파일은 폴더 안 README 참고
 
 ## 데이터 흐름
 원자료 → `preprocessing/` (정제) → `analysis/` (분석·모델링) → Supabase 적재 → `web/` 브리핑보드
