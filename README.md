@@ -22,6 +22,7 @@
 
 ## 기술 스택
 - 분석·전처리 : Python
+- 시안 : HTML
 - 웹 : React
 - DB·인증 : Supabase
 - 배포 : Vercel
@@ -29,7 +30,8 @@
 ## 폴더 구성
 ```
 corp-analysis-web/
-├── web/              # React 웹 브리핑보드
+├── prototype/        # HTML 시안 (관점별 + 통합본, 배포 안 함)
+├── web/              # 실제 웹 브리핑보드 (React)
 ├── preprocessing/    # 데이터 전처리
 ├── analysis/         # 분석·가설 검증·모델링 (A·B·C·D 관점별 폴더)
 └── db/               # ERD, 테이블 설명, RLS 보안 설정
@@ -38,6 +40,7 @@ corp-analysis-web/
 ## 데이터 흐름
 원본 데이터 → `preprocessing/` (정제) → `analysis/` (분석·검증) → Supabase 적재 → `web/` 브리핑보드
 - 보고서·발표·웹의 수치는 모두 `analysis/` 결과 한 곳에서 가져옴 (수치 불일치 방지)
+- `prototype/`의 HTML 시안은 `web/` 화면 구성의 기준
 
 ## 팀원 및 역할
 | 이름 | 역할 |
