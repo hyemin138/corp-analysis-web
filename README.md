@@ -119,6 +119,7 @@ A 출력은 `a_company/results/financial_panel.csv`, `A_GROSS_PROFIT_DECOMPOSITI
 .venv-forecast\Scripts\python -B -m unittest discover -s research/tests -p test_forecast.py -v
 .venv-core\Scripts\python -B -m research.check_package
 # HTML 빌드 의존성 설치 후 판본·출처·덮어쓰기 가드 4개
+.venv-core\Scripts\python -m pip install -r prototype/requirements.txt
 .venv-core\Scripts\python -B -m unittest prototype.test_submission -v
 ```
 
@@ -133,7 +134,7 @@ A 출력은 `a_company/results/financial_panel.csv`, `A_GROSS_PROFIT_DECOMPOSITI
 | 박수용 | C 외부환경 | C | |
 | 이예진 | A 회사 | | React·Supabase |
 
-역할은 최신 main의 팀 기록을 유지했습니다. 분석 방향·데이터 수집·D는 공동 검토이며 기여율·동료평가 점수를 임의 산정하지 않습니다. 이번 코드 경로 정리·실행 검사·HTML 연결 수정에는 Codex, 공개 코드 독립 검수에는 Claude를 사용했습니다. 자동 출력은 실제 실행·해시·결과 대조와 구분해 검증하며, 검수의 원자료 접근 제한을 유지합니다. 기존 연구의 AI 사용 고지는 비공개 v3 PDF 31쪽, 내장 라이브러리 고지는 로컬 HTML에 남아 있습니다. 이 저장소에는 현재 프로젝트 LICENSE/NOTICE가 없으며 새 사용권을 지정하지 않았습니다. 저작권 귀속·공개 라이선스 선택과 외부 자료 이용권은 팀 결정사항입니다. 패키지 자체의 라이선스는 설치된 의존성에 따르며 저작자·연구 이력을 바꾸지 않습니다.
+역할은 최신 main의 팀 기록을 유지했습니다. 분석 방향·데이터 수집·D는 공동 검토이며 기여율·동료평가 점수를 임의 산정하지 않습니다. 이번 코드 경로 정리·실행 검사·HTML 연결 수정에는 Codex, 공개 코드 독립 검수에는 Claude를 사용했습니다. 자동 출력은 실제 실행·해시·결과 대조와 구분해 검증하며, 검수의 원자료 접근 제한을 유지합니다. 기존 연구의 AI 사용 고지는 비공개 v3 PDF 31쪽, 내장 라이브러리 고지는 로컬 HTML에 남아 있습니다. 이 저장소에는 현재 프로젝트 LICENSE/NOTICE가 없으며 새 사용권을 지정하지 않았습니다. 저작권 귀속·공개 라이선스 선택과 외부 자료 이용권은 팀 결정사항입니다. 설치하는 각 의존성 패키지에는 그 패키지의 라이선스가 적용됩니다. 프로젝트의 저작자·연구 이력은 바꾸지 않습니다.
 
 최종 제출 검토는 기존 [PR #3](https://github.com/hyemin138/corp-analysis-web/pull/3) 하나로 모읍니다. 최신 main과 기존 PR3의 채택 A·C 계산을 보존하고 경로·안내·데이터 없는 HTML 빌더를 반영합니다. [PR #2](https://github.com/hyemin138/corp-analysis-web/pull/2)의 과거 `web/c-market` 탐색 앱은 채택 통합 HTML의 C4영역과 구조가 달라 통째로 가져오지 않습니다. 검증된 최종 통합 HTML의 기존 격리 진입점을 빌더 입력으로 재사용하며 TSX를 추론 재작성하지 않습니다. 따라서 PR2를 함께 병합하면 과거 앱이 중복 추가됩니다. PR2를 임의 종료하지 않고 최종 제출에 필요한 웹 통합 범위는 팀이 이 PR에서 확인합니다. 완전한 React·DB 재구축까지 완료했다고 주장하지 않습니다. main 직접 push·병합·운영 배포와 B·DB 소스 임의 수정은 하지 않습니다.
 
@@ -141,7 +142,7 @@ A 출력은 `a_company/results/financial_panel.csv`, `A_GROSS_PROFIT_DECOMPOSITI
 
 최신 main의 원자료 → 전처리 → 분석 → 브리핑보드 흐름과 `preprocessing/<관점>`, `analysis/<관점>`, `prototype`, `web`, `db`, 비공개 `data` 구분을 유지합니다. Supabase 적재·전체 웹 연결은 후속 팀 구현이며 이 제출본의 단일 데이터 공급원으로 확인된 상태는 아닙니다.
 
-- `main` 기준 개인 브랜치에서 작업하고 `분석:`, `수정:`, `문서:`, `설정:` 등 `분류: 한 일` 커밋을 사용합니다. PR은 팀장이 확인 후 병합합니다. 이번 자동 작업은 main을 변경하지 않습니다.
+- `main`은 항상 동작하는 상태를 유지합니다. 팀원은 main 기준 개인 브랜치에서 작업하고 직접 push 대신 PR을 사용합니다. 커밋은 `기능:`, `데이터:`, `분석:`, `수정:`, `문서:`, `설정:` 등 `분류: 한 일` 형식입니다. 팀장이 확인 후 직접 병합할 수 있으며 이번 자동 작업은 main을 변경하지 않습니다.
 - 원자료 정제는 `preprocessing`, 검정·모델링은 `analysis`, HTML 빌드는 `prototype`, React는 `web`, SQL·RLS는 `db`에 둡니다. 관점 이름 `a_company`, `b_customer`, `c_external`, `abc_cross`, `d_strategy`를 사용합니다. 새 파일의 실행·입출력은 관련 README에 반영합니다.
 - 파일·함수의 목적과 입력·출력을 짧게 설명하고 복잡한 단계만 주석을 남깁니다. 불필요한 장문·이모지는 쓰지 않습니다. 서로 import하는 파일의 상대 구조를 보존합니다.
-- 데이터·PDF·엑셀·키는 올리지 않습니다. B 복사 실행의 `output`, `dart_pdfs`, 입력 CSV도 추적 제외 대상입니다. B 설치 예: Python 3.13 환경에서 `python -m pip install pandas matplotlib scipy pdfplumber`(이번 실행은 NumPy 2.2.6/pandas 2.2.3 유지).
+- 데이터·PDF·엑셀·키는 올리지 않습니다. B 복사 실행의 `output`, `dart_pdfs`, 입력 CSV도 추적 제외 대상입니다. B 설치 예: Python 3.13 환경에서 `python -m pip install pandas matplotlib scipy pdfplumber`. 작성자는 NumPy 2.2.6/pandas 2.2.3을 유지한 별도 복사본에서 정제·분기 집계·기본 분석·지역 분석 4단계를 실행했습니다. DART PDF 15개로 마진을 복원하는 단계는 입력 부족으로 미검증입니다.

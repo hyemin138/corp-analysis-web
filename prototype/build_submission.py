@@ -36,7 +36,8 @@ def build(source, pdf, output, b_html=None):
     if digest(source.read_bytes()) != SOURCE_SHA256 or digest(pdf.read_bytes()) != V3_SHA256:
         raise ValueError('승인된 29쪽 내장 원본 HTML·v3 PDF 쌍만 입력하세요. 변환된 HTML 재입력은 금지합니다.')
     targets=[output/'02_ABCD_통합브리핑보드.html']+[output/'03_개별대시보드'/f'{area}_dashboard.html' for area in ['A','B','C']]
-    if any(p.resolve()==t.resolve() for p in [source,pdf]+([b_html] if b_html else []) for t in targets):
+    receipt=output.with_name(output.name+'_build_audit.json')
+    if any(p.resolve()==t.resolve() for p in [source,pdf]+([b_html] if b_html else []) for t in targets+[receipt]):
         raise ValueError('입력 원본과 모든 출력 경로를 분리하세요.')
     if len(PdfReader(pdf).pages) != 31:
         raise ValueError('최종 v3 31쪽 PDF가 필요합니다.')
@@ -76,6 +77,7 @@ def build(source, pdf, output, b_html=None):
     output.mkdir(parents=True, exist_ok=True)
     combined = output/'02_ABCD_통합브리핑보드.html'
     combined.write_text(str(soup), encoding='utf8')
+    written=[combined]
     separate=output/'03_개별대시보드'; separate.mkdir(exist_ok=True)
     # 기존 영역별 템플릿·격리된 실행 진입점과 공통 라우터를 재사용한다.
     for area in ['A','C']:
@@ -99,12 +101,16 @@ def build(source, pdf, output, b_html=None):
                 route="function route(){let h=hash();return ['C',cRoutes.includes(h)?h:'market'];}" if area=='C' else "function route(){let h=hash();return ['A',h.startsWith('A/')?h.slice(2):''];}"
                 script.string=code[:start]+route+code[end:]
         single.title.string=f'태웅로직스 | {area} 개별 브리핑보드'
-        (separate/f'{area}_dashboard.html').write_text(str(single),encoding='utf8')
+        single_path=separate/f'{area}_dashboard.html'
+        single_path.write_text(str(single),encoding='utf8')
+        written.append(single_path)
     if b_html:
         (separate/'B_dashboard.html').write_bytes(b_html.read_bytes())
+        written.append(separate/'B_dashboard.html')
     return {'source_sha256':SOURCE_SHA256,'old_pdf_sha256':OLD_PDF_SHA256,'report_sha256':V3_SHA256,
             'reference_edits':changes,'combined_bytes':combined.stat().st_size,
-            'output_sha256':{p.relative_to(output).as_posix():digest(p.read_bytes()) for p in targets if p.is_file()}}
+            'b_input_sha256':digest(b_html.read_bytes()) if b_html else None,
+            'output_sha256':{p.relative_to(output).as_posix():digest(p.read_bytes()) for p in written}}
 
 
 def main():

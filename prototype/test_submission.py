@@ -26,13 +26,15 @@ class SubmissionGuards(unittest.TestCase):
     def test_all_output_paths_protect_input_bytes(self):
         with tempfile.TemporaryDirectory() as temp:
             root=Path(temp);out=root/'output';folder=out/'03_개별대시보드';folder.mkdir(parents=True)
-            source=folder/'A_dashboard.html';pdf=root/'input.pdf'
-            source.write_bytes(b'guard fixture');pdf.write_bytes(b'guard fixture PDF')
+            pdf=root/'input.pdf';pdf.write_bytes(b'guard fixture PDF')
             sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
-            with patch.object(builder,'SOURCE_SHA256',sha(source)),patch.object(builder,'V3_SHA256',sha(pdf)):
-                with self.assertRaisesRegex(ValueError,'모든 출력'):
-                    builder.build(source,pdf,out)
-            self.assertEqual(source.read_bytes(),b'guard fixture')
+            paths=[out/'02_ABCD_통합브리핑보드.html']+[folder/f'{area}_dashboard.html' for area in 'ABC']+[out.with_name(out.name+'_build_audit.json')]
+            for source in paths:
+                source.write_bytes(b'guard fixture')
+                with patch.object(builder,'SOURCE_SHA256',sha(source)),patch.object(builder,'V3_SHA256',sha(pdf)):
+                    with self.assertRaisesRegex(ValueError,'모든 출력'):
+                        builder.build(source,pdf,out)
+                self.assertEqual(source.read_bytes(),b'guard fixture')
 
 if __name__=='__main__':
     unittest.main()
