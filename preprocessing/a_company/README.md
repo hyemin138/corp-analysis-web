@@ -1,18 +1,10 @@
-# A 회사 전처리
+# A 공시 전처리
 
-> 코드는 담당자가 Pull Request로 추가할 예정 (아래는 추가할 파일과 구성 안내)
+[대표 README](../../README.md)의 입력 계약·두 환경·명령을 사용합니다. `research.run a-legacy → a-dart → a-preprocess → a-metrics` 순서입니다.
 
-이전 작업 폴더의 재무패널·공시 원문을 A 분석용 입력 폴더로 모으는 코드
+- `legacy_extract.py`, `legacy_panel.py`: 기존4사 공시 캐시의 FY/M9 패널.
+- `html_tables.py`, `dart.py`, `reports.py`: 저장된 직접3사 보고서 목록·HTML 표의 계정·원 단위 추출.
+- `finance_tables.py`, `statements.py`: 손익·사업표·비용·채권·현금흐름 원문 정리.
+- `metrics.py`: 채택 FY·M9 입력의 연결·부호·기간·평균 분모를 보존한 지표 계산.
 
-## 코드
-- `a_prepare.py` : 재무패널·비교군 선정 결과·공시 원문 HTML을 `A/inputs`, `A/sources`로 복사하고 복사 기록 저장 (1회 실행)
-- `a_inspect_inputs.py` : 공시 원문에서 사업 내용 문장을 출력해 사업 분류를 눈으로 확인 (결과 파일 없음)
-
-## 다음 단계
-- 재무지표 계산부터는 `analysis/a_company/a_build.py`
-- `a_build.py`는 그림·보고서 코드를 불러 쓰므로 분석 폴더에 둠
-
-## 원자료
-- DART 사업·분기보고서 (태웅로직스 및 비교기업), FY2020~2025, 2026년 3분기
-- 공시 원문 HTML·XLS는 용량 때문에 포함하지 않음 (출처 목록: `data/06_SUPPORT_REFERENCE/source_lineage/A/`)
-- 정리된 재무패널은 `data/01_A_COMPANY/core/financial_panel.csv`
+입력 예: `a_company/metric_inputs/financial_panel.csv`, `legacy_peer_panel.csv`, `dart_reports.json`, 공시 HTML 캐시. 파일명·SHA 전수는 `research/REPRODUCTION_MANIFEST.json`에 있습니다. 원문·입력은 공개 저장소에 없으며 팀 ZIP만으로 모두 충족되지 않습니다. 다음 분석은 `analysis/a_company`입니다.

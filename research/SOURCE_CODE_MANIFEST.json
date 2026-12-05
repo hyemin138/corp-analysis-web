@@ -1,0 +1,239 @@
+[
+  {
+    "source": "taewoong_ac_cluster_v2/code/a_data.py",
+    "source_sha256": "2c42fb01d70d904c24a032a5301b99dff5e1385455d7237ef60300562341f2a6",
+    "destination": "preprocessing/a_company/dart.py",
+    "destination_sha256": "6f0920c6ca2b00be021fe4e7b6376e60328fd217e5ffd6d232694696ecbb40a1",
+    "symbols": [
+      "METRICS",
+      "PATS",
+      "sha",
+      "number",
+      "lab",
+      "extract"
+    ],
+    "adaptation": "기존 계산 보존. 팀 폴더 구조에 맞춘 import·경로 이식 및 반복 주석 정리."
+  },
+  {
+    "source": "taewoong_ac_cluster_v2/code/a_inspect.py",
+    "source_sha256": "883c8146f5dab8d1abfc886093fbf310646f7d5b1fb8dd4b4fbff1e7640f347e",
+    "destination": "preprocessing/a_company/html_tables.py",
+    "destination_sha256": "958d8b1d3dfa418de95eb06d618100e705fe8011b2db533f0af73ebcdae9bf47",
+    "symbols": [
+      "norm",
+      "tables"
+    ],
+    "adaptation": "기존 계산 보존. 팀 폴더 구조에 맞춘 import·경로 이식 및 반복 주석 정리."
+  },
+  {
+    "source": "taewoong_business_market_rootcause/code/finance_tables.py",
+    "source_sha256": "a8ef51d32717923b0aaa22542bec60208bbce3ff57691422ee07a3d42b61bc73",
+    "destination": "preprocessing/a_company/finance_tables.py",
+    "destination_sha256": "5fde448dcf696c5fe9a64d845a2e04cc1d445b341ce30f3b2874b5c6cc3b5d81",
+    "symbols": [
+      "doc",
+      "clean",
+      "tables"
+    ],
+    "adaptation": "기존 계산 보존. 팀 폴더 구조에 맞춘 import·경로 이식 및 반복 주석 정리."
+  },
+  {
+    "source": "taewoong_business_market_rootcause/code/finance_build.py",
+    "source_sha256": "33b52d7c3c09b018f70ed5d99a895c7148491d04670416144a04f887ef219403",
+    "destination": "preprocessing/a_company/statements.py",
+    "destination_sha256": "7f7df0de95b270824095eec15444a85b7927fca35e79317c753dac83f12f2a1f",
+    "symbols": [
+      "COMPANIES",
+      "patterns",
+      "PAIRS",
+      "number",
+      "row",
+      "save",
+      "debt",
+      "get_pl",
+      "financials",
+      "bridges",
+      "segments",
+      "expenses",
+      "cash_and_ar",
+      "check"
+    ],
+    "adaptation": "기존 계산 보존. 팀 폴더 구조에 맞춘 import·경로 이식 및 반복 주석 정리."
+  },
+  {
+    "source": "taewoong_ac_competitor_market_v3/code/a_build.py",
+    "source_sha256": "91f4c7b830c3da5377c90fb18fe4d954653ba7c825624af720219214658f535f",
+    "destination": "preprocessing/a_company/metrics.py",
+    "destination_sha256": "47e92f62a9b050b267182d44edbe7768af14bf58b336602a5936407204a3cb58",
+    "symbols": [
+      "METRICS",
+      "RAW",
+      "read",
+      "sha",
+      "json_safe",
+      "js",
+      "save",
+      "div",
+      "freeze",
+      "peer_table",
+      "build_metrics",
+      "bridges"
+    ],
+    "adaptation": "기존 계산 보존. 팀 폴더 구조에 맞춘 import·경로 이식 및 반복 주석 정리."
+  },
+  {
+    "source": "TAEWOONG_RESEARCH_FINALIZATION_V2/review_20261124/release/references/deep_code/build.py",
+    "source_sha256": "2a7861da74d2600a11823572e3e10d8cff0dd9abc0ceb7577582d64e3f7f6b8a",
+    "destination": "analysis/a_company/decompose.py",
+    "destination_sha256": "eb0fc69a3fdf69cab752d86b1d3f54f74cdb95e8562ad4bb50cfec820e1153f6",
+    "symbols": [
+      "read",
+      "save",
+      "num",
+      "main"
+    ],
+    "adaptation": "기존 계산 보존. 팀 폴더 구조에 맞춘 import·경로 이식 및 반복 주석 정리."
+  },
+  {
+    "source": "TAEWOONG_RESEARCH_FINALIZATION_V2/review_20261124/release/references/deep_code/financial_extra.py",
+    "source_sha256": "164d677f7056856025f784bbd118561dc807e1bcbff45b4acdc48adf083253fc",
+    "destination": "analysis/a_company/financial_extra.py",
+    "destination_sha256": "a81194057c942145c1e4d349d4d95e7c53a10a5bda067b92c7f7543f72ff8dbb",
+    "symbols": [
+      "module"
+    ],
+    "adaptation": "기존 계산 보존. 팀 폴더 구조에 맞춘 import·경로 이식 및 반복 주석 정리."
+  },
+  {
+    "source": "TAEWOONG_RESEARCH_FINALIZATION_V2/review_20261124/release/references/deep_code/financial_validate.py",
+    "source_sha256": "9dde2d94ecdaad88660fe1d23f3b1b17da6d628026469756b04a33cb9e8aee6e",
+    "destination": "analysis/a_company/validation/financial_validate.py",
+    "destination_sha256": "7f3aedfd3ca2f20cd87555e7179a5ed6bb742123114b9bbbfa7d43aafc6d8079",
+    "symbols": [
+      "module"
+    ],
+    "adaptation": "기존 계산 보존. 팀 폴더 구조에 맞춘 import·경로 이식 및 반복 주석 정리."
+  },
+  {
+    "source": "taewoong_ac_cluster_v2/code/w3_core.py",
+    "source_sha256": "2697be6aa7fa6f724b68e828fdca21729179287c31f2c25dc5a08b99729fcbb7",
+    "destination": "preprocessing/c_external/weekly.py",
+    "destination_sha256": "d348278b8a1d91f4d6dfbb685d9d0a299918b90babecc8d99c1b86ee29a647c2",
+    "symbols": [
+      "sha",
+      "clean",
+      "dump",
+      "save",
+      "parse_raw",
+      "native_features",
+      "align",
+      "divergence"
+    ],
+    "adaptation": "기존 계산 보존. 팀 폴더 구조에 맞춘 import·경로 이식 및 반복 주석 정리."
+  },
+  {
+    "source": "taewoong_ac_extended_analysis/src/c_market_regime.py",
+    "source_sha256": "4ab4e96f3b36404321ef612a30e4a09fcf6215f0953a2d716fe15325d19226b7",
+    "destination": "preprocessing/c_external/market_inputs.py",
+    "destination_sha256": "fcc82e8afd0c79357078be0f8d9b2a922c07c72cbd0b93f6fc524c958c6ec1f6",
+    "symbols": [
+      "ROUTES",
+      "PORTS",
+      "audit_inputs",
+      "weekly_flows",
+      "build_features"
+    ],
+    "adaptation": "기존 계산 보존. 팀 폴더 구조에 맞춘 import·경로 이식 및 반복 주석 정리."
+  },
+  {
+    "source": "taewoong_ac_competitor_market_v3/code/c_build.py",
+    "source_sha256": "499183c6f7b73a88e8f26a54e49bb3f047d45a52aa870b95f31275475ac43e51",
+    "destination": "preprocessing/c_external/native.py",
+    "destination_sha256": "bf988daf939792a41fabb6bb06841e6e3d96e0a3dca91353b3f01a8c7089f945",
+    "symbols": [
+      "native_features",
+      "asof_series"
+    ],
+    "adaptation": "기존 계산 보존. 팀 폴더 구조에 맞춘 import·경로 이식 및 반복 주석 정리."
+  },
+  {
+    "source": "taewoong_c_regime_v4/code/engine_analysis.py",
+    "source_sha256": "818b6b211c9193323e1f47d28929534ec767a8a434cdb069590f9e95953bfd0d",
+    "destination": "analysis/c_external/regime/engine.py",
+    "destination_sha256": "efe1620c20fa7774a2be0ab59f0538e6fd9c2436f73e1899c45ba3923c049283",
+    "symbols": [
+      "module"
+    ],
+    "adaptation": "기존 계산 보존. 팀 폴더 구조에 맞춘 import·경로 이식 및 반복 주석 정리."
+  },
+  {
+    "source": "taewoong_c_forecast_v5/code/forecast_data.py",
+    "source_sha256": "aacb28265691d9f1ccd8f3dbd12329cb65273a90ace2438e0f4e87aeb428e5c0",
+    "destination": "analysis/c_external/forecast/forecast_data.py",
+    "destination_sha256": "6a73386b99ae82165e5993f7628290c0e0cb409ed98f5ec8c7d4ca66eaa29460",
+    "symbols": [
+      "module"
+    ],
+    "adaptation": "기존 계산 보존. 팀 폴더 구조에 맞춘 import·경로 이식 및 반복 주석 정리."
+  },
+  {
+    "source": "taewoong_c_forecast_v5/code/forecast_models.py",
+    "source_sha256": "343e752cd5cbc4ff6881b31a8788b6d1f3b8deb5e935260d30b83e6e0909265b",
+    "destination": "analysis/c_external/forecast/forecast_models.py",
+    "destination_sha256": "81390475bce624c21f3bba1e5b05c78fbf2546608de8ec998bc2e935690793bd",
+    "symbols": [
+      "module"
+    ],
+    "adaptation": "기존 계산 보존. 팀 폴더 구조에 맞춘 import·경로 이식 및 반복 주석 정리."
+  },
+  {
+    "source": "taewoong_c_forecast_v5/code/analyze_forecasts.py",
+    "source_sha256": "16edfb958f1ed4a8390f13f16852558cc7ece6b400d9316963c9f5d0abfcb0aa",
+    "destination": "analysis/c_external/forecast/analyze_forecasts.py",
+    "destination_sha256": "87417a31b3ba5830695fdc5ba01868a69ad064079a0f1f64e45ca4472503aad1",
+    "symbols": [
+      "module"
+    ],
+    "adaptation": "기존 계산 보존. 팀 폴더 구조에 맞춘 import·경로 이식 및 반복 주석 정리."
+  },
+  {
+    "source": "taewoong_c_forecast_v5/code/asof_fixed_train.py",
+    "source_sha256": "e0f5334bf2fef7edee0d8af49a20c368d1babb9be274d59271442f9306d79040",
+    "destination": "analysis/c_external/forecast/asof_fixed_train.py",
+    "destination_sha256": "99ebf38eaab9350b1c15c535eb7c85179c1c84e32d24bd25386388b588449b9f",
+    "symbols": [
+      "module"
+    ],
+    "adaptation": "기존 계산 보존. 팀 폴더 구조에 맞춘 import·경로 이식 및 반복 주석 정리."
+  },
+  {
+    "source": "TAEWOONG_RESEARCH_FINALIZATION_V2/review_20261124/code/apply_qa.py",
+    "source_sha256": "1aaa3de596e4df482a3119bf30e58f053a0fab906e373a103ab16f05cd580bab",
+    "destination": "analysis/a_company/peer_notes.py",
+    "destination_sha256": "146273b3c8617d5ce705205a6e3b52085a6f891003f776133572144f760a4b2d",
+    "symbols": [
+      "peer limitation amendment only"
+    ],
+    "adaptation": "기존 계산 보존. 팀 폴더 구조에 맞춘 import·경로 이식 및 반복 주석 정리."
+  },
+  {
+    "source": "taewoong_ac_extended_analysis/src/a_extract.py",
+    "source_sha256": "5226bd6cd67f7010e2482620006bbe881ee0b514c266bc7f491588d0088d39db",
+    "destination": "preprocessing/a_company/legacy_extract.py",
+    "destination_sha256": "e3c7edc520401c49458d83d2f3d41b710c6ac054b4a023351df6d20f2296b4e6",
+    "symbols": [
+      "offline financial extraction"
+    ],
+    "adaptation": "기존 계산 보존. 팀 폴더 구조에 맞춘 import·경로 이식 및 반복 주석 정리."
+  },
+  {
+    "source": "taewoong_ac_extended_analysis/src/a_build.py",
+    "source_sha256": "d702f2b3f4c79ca257b0f9a1f7dbc9bfc5450570d7e8f5d349266acc99727359",
+    "destination": "preprocessing/a_company/legacy_panel.py",
+    "destination_sha256": "07340c31c954b01beef080d3fae38255d5ef8fef44e1c36785192ad418c390a6",
+    "symbols": [
+      "offline financial extraction"
+    ],
+    "adaptation": "기존 계산 보존. 팀 폴더 구조에 맞춘 import·경로 이식 및 반복 주석 정리."
+  }
+]
