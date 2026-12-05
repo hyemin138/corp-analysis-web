@@ -14,7 +14,7 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent
 INPUT_CSV = BASE_DIR / "trade_hs_country_month.csv"   # customs_trade.py로 받은 원본
 OUT_DIR = BASE_DIR / "output"
-DOWNLOADED_AT = "2026-11-23"  # 원본 받은 날짜. 비우면 파일 수정일 사용 (새로 수집하면 그 날짜로 변경)
+DOWNLOADED_AT = "2026-11-23"  # 원본 파일 저장일 (실제 수집일은 확인 필요, README 참고). 비우면 파일 수정일 사용
 PROVIDER_REVISION = "unknown"  # 제공처 자료 기준일·버전 (모르면 unknown)
 SOURCE_URL = "https://www.data.go.kr/data/15100475/openapi.do"
 # ===============================================================
