@@ -25,7 +25,7 @@
   - Windows 명령 프롬프트 : `set DATA_GO_KR_KEY=발급받은키` 후 같은 창에서 `python customs_trade.py`
   - PowerShell : `$env:DATA_GO_KR_KEY="발급받은키"`
   - macOS·Linux : `export DATA_GO_KR_KEY=발급받은키`
-- 새로 수집했다면 `clean_trade_b.py`의 `DOWNLOADED_AT`을 수집한 날짜로 변경 (지금 값 2026-11-23은 기존 원본 수집일)
+- 새로 수집했다면 `clean_trade_b.py`의 `DOWNLOADED_AT`을 수집한 날짜로 변경
 - `build_taewoong_margin.py`는 같은 폴더의 `dart_pdfs/`에 DART 보고서 PDF가 있어야 함 (저장소에는 없음)
   - 태웅로직스 2023.1분기~2026.3분기 분기·반기·사업보고서 15개, DART에서 내려받기
 - B 코드는 모든 파일이 한 폴더에 있다고 가정함 (`analysis/b_customer/` 코드와 같은 폴더에 두고 실행)
