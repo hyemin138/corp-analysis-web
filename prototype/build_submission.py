@@ -2,22 +2,42 @@
 import argparse
 import base64
 import hashlib
+import io
+import json
 import re
 from pathlib import Path
+
+SOURCE_SHA256 = 'a3f69d026d585fe2c429ad5e1df80e9d711eb417287af0ccc45db049244292cd'
+OLD_PDF_SHA256 = '3760ff321b433120062526a8075450dda22cf6b246aa6f67cabf2c6433386f5f'
+V3_SHA256 = '68fb2aa7ecd85ca8243231dd041a8cde0021019bbd81f39d07435eb25a712f86'
 
 
 def page_references(text):
     # 29쪽 판본과 v3 본문·표·그림을 대조한 대응: 기존 6~29쪽은 v3 7~30쪽.
+    continuations = [' · 12쪽 B 고객산업, 15~16쪽 종합, 25쪽 결론',
+                     ' · 2026.12, 17~23쪽 및 29쪽.',
+                     ' (가정·목표·실행 일정은 팀 제안). 검증 기록 p.7 및 p.28.']
+    if text.strip().startswith('· 2026.12, 총 29쪽 · A 분석'):
+        continuations.append(text)
+    if not ('BOOST' in text or '보고서' in text or text in continuations):
+        return text
     def shift(match):
-        return re.sub(r'\d+', lambda n: str(int(n[0]) + (int(n[0]) >= 6)), match[0])
+        return re.sub(r'\d+', lambda n: str(int(n[0]) + (6 <= int(n[0]) <= 29)), match[0])
     text = re.sub(r'(?<![\w])pp?\.\s*\d+(?:\s*[~～·,–−-]\s*\d+)*', shift, text)
     text = re.sub(r'(?<!\d)\d+(?:[~～·]\d+)*쪽', shift, text)
+    text = text.replace('총 30쪽','총 31쪽').replace('2026.12, 30쪽','2026.12, 31쪽')
     return text
 
 
 def build(source, pdf, output, b_html=None):
     from bs4 import BeautifulSoup
     from pypdf import PdfReader
+    digest=lambda data: hashlib.sha256(data).hexdigest()
+    if digest(source.read_bytes()) != SOURCE_SHA256 or digest(pdf.read_bytes()) != V3_SHA256:
+        raise ValueError('승인된 29쪽 내장 원본 HTML·v3 PDF 쌍만 입력하세요. 변환된 HTML 재입력은 금지합니다.')
+    targets=[output/'02_ABCD_통합브리핑보드.html']+[output/'03_개별대시보드'/f'{area}_dashboard.html' for area in ['A','B','C']]
+    if any(p.resolve()==t.resolve() for p in [source,pdf]+([b_html] if b_html else []) for t in targets):
+        raise ValueError('입력 원본과 모든 출력 경로를 분리하세요.')
     if len(PdfReader(pdf).pages) != 31:
         raise ValueError('최종 v3 31쪽 PDF가 필요합니다.')
     original = source.read_text(encoding='utf-8-sig')
@@ -25,17 +45,31 @@ def build(source, pdf, output, b_html=None):
     old_pdf = soup.find('script', id='tgl-research-pdf')
     if old_pdf is None:
         raise ValueError('기존 PDF 내장 영역이 없습니다.')
+    old_bytes=base64.b64decode(old_pdf.string,validate=True)
+    if digest(old_bytes)!=OLD_PDF_SHA256 or len(PdfReader(io.BytesIO(old_bytes)).pages)!=29:
+        raise ValueError('기존 내장 PDF 판본이 다릅니다.')
+    for area in 'ABCD':
+        if not all(soup.find(id=prefix+area) for prefix in ['tgl-page-','tgl-style-','tgl-code-']):
+            raise ValueError('기존 영역별 템플릿·진입점이 없습니다: '+area)
+    if sum("const keys=['A','B','C','D']" in (script.string or '') for script in soup.find_all('script'))!=1:
+        raise ValueError('검토한 공통 라우터가 없습니다.')
     old_pdf.string = base64.b64encode(pdf.read_bytes()).decode('ascii')
     changes = []
     for node in list(soup.find_all(string=True)):
-        if node.parent.name in ['style'] or node.parent.get('id') in ['tgl-research-pdf','taewoong-offline-data']:
+        if node.parent.name=='style' or (node.parent.name=='script' and node.parent.get('id') not in ['tgl-code-B','tgl-code-C']):
             continue
         value = str(node)
-        revised = page_references(value)
-        revised = revised.replace('2026.12, 30쪽', '2026.12, 31쪽')
-        revised = revised.replace('최종_압축본.pdf', '최종_v3.pdf')
+        if node.parent.name=='script':
+            revised=re.sub(r'BOOST 최종 보고서[^`"\n]*',lambda m:page_references(m[0]),value)
+        else:
+            revised=page_references(value)
         if revised != value:
-            changes.append({'before':value if len(value)<500 else '[기존 실행 스크립트 내 출처 문구]', 'after':revised if len(revised)<500 else '[페이지 대응표에 따른 출처 문구 수정]'})
+            if node.parent.name=='script':
+                before=re.findall(r'BOOST 최종 보고서[^`"\n]*',value)
+                after=re.findall(r'BOOST 최종 보고서[^`"\n]*',revised)
+                changes.extend({'script':node.parent.get('id'),'before':x,'after':y} for x,y in zip(before,after) if x!=y)
+            else:
+                changes.append({'before':value,'after':revised})
             node.replace_with(revised)
     for a in soup.select('[data-tgl-report="download"]'):
         a['download'] = '태웅로직스_기말연구보고서_BOOST_최종_v3.pdf'
@@ -68,7 +102,9 @@ def build(source, pdf, output, b_html=None):
         (separate/f'{area}_dashboard.html').write_text(str(single),encoding='utf8')
     if b_html:
         (separate/'B_dashboard.html').write_bytes(b_html.read_bytes())
-    return {'report_sha256':hashlib.sha256(pdf.read_bytes()).hexdigest(),'reference_edits':changes,'combined_bytes':combined.stat().st_size}
+    return {'source_sha256':SOURCE_SHA256,'old_pdf_sha256':OLD_PDF_SHA256,'report_sha256':V3_SHA256,
+            'reference_edits':changes,'combined_bytes':combined.stat().st_size,
+            'output_sha256':{p.relative_to(output).as_posix():digest(p.read_bytes()) for p in targets if p.is_file()}}
 
 
 def main():
@@ -81,6 +117,8 @@ def main():
     if a.source.resolve()==(a.output/'02_ABCD_통합브리핑보드.html').resolve():
         raise ValueError('원본 HTML과 출력 경로를 분리하세요.')
     result=build(a.source,a.pdf,a.output,a.b_html)
+    receipt=a.output.with_name(a.output.name+'_build_audit.json')
+    receipt.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
     print('완료:',result['combined_bytes'],'bytes; PDF SHA-256:',result['report_sha256'])
 
 

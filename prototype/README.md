@@ -1,25 +1,8 @@
-# prototype
+# 브리핑보드 소스·로컬 빌드
 
-웹 브리핑보드 HTML 시안 (참고용, 배포하지 않음)
+실행 방법·자료 이용조건은 [대표 README](../README.md)를 따릅니다.
 
-## 파일 구성
-| 파일 | 내용 |
-|---|---|
-| `a_company.html` (추가 예정) | A 회사 화면 |
-| `b_customer.html` | B 고객산업 화면 (통합본에서 B만 분리, 단독 실행) |
-| `c_external.html` (추가 예정) | C 외부환경 화면 |
-| `integrated.html` (추가 예정) | A·B·C·D 통합본 (D 경영전략 화면은 통합본에만 있음) |
+- `b_customer.html`: 기존 팀원 B 개별 HTML. A·C·D 탭은 비활성 표시이고 보고서 PDF는 내장하지 않은 원래 구성입니다. 내용·디자인을 이번에 변경하지 않습니다.
+- `build_submission.py`, `requirements.txt`: 승인된 비공개 통합 HTML과 정확한 v3 PDF를 받아 로컬 통합/A/C 파일을 제작합니다. 기존 격리 실행 코드·템플릿·라우터를 재사용합니다. 미확인 React/TSX를 추론 재작성하지 않습니다.
 
-## 용도
-- 담당자별로 A·B·C·D 화면을 HTML로 먼저 만들고 하나로 통합한 시안
-- `web/`(React)을 만들 때 화면 구성·문구·그래프의 기준으로 사용
-
-## 화면으로 보기
-- GitHub에서는 HTML이 코드로 보임 (정상)
-- 파일을 열고 오른쪽 위 다운로드(Download raw file) → 받은 파일을 더블클릭하면 브라우저에서 열림 (인터넷 연결 불필요)
-- 바로 보기 : https://raw.githack.com/hyemin138/corp-analysis-web/main/prototype/b_customer.html
-
-## b_customer.html
-- 화면에 쓰는 데이터는 파일 안에 들어 있음 (`analysis/b_customer/` 결과와 같은 값)
-- 상단 메뉴의 A·C·D 탭은 흐리게 표시만 하고 눌러도 이동하지 않음, 하단 이동 버튼은 뺌
-- 출처와 검산의 연구보고서는 파일에 넣지 않고 이름만 표기
+이 폴더에는 실제 데이터가 내장된 새 A/C/통합 HTML·PDF를 커밋하지 않습니다. 로컬 빌드 후 Chrome/Edge에서 파일로 엽니다. 이미 변환한 출력을 빌더 입력으로 재사용하지 마세요. 단순 링크가 열린다는 이유로 자료 공개·재배포 권한이 있다고 보지 않습니다. 웹·DB 정식 통합은 후속 팀 구현입니다.

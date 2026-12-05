@@ -12,3 +12,9 @@ __pycache__/
 *.egg-info/
 # 데이터 (팀 공유 ZIP을 로컬 data/에 풀어 사용, 저장소에 올리지 않음)
 data/
+preprocessing/b_customer/output/
+preprocessing/b_customer/dart_pdfs/
+preprocessing/b_customer/*.csv
+analysis/b_customer/output/
+analysis/b_customer/dart_pdfs/
+analysis/b_customer/*.csv

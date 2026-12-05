@@ -6,3 +6,4 @@ preprocessing/a_company/** text eol=lf
 preprocessing/c_external/** text eol=lf
 prototype/build_submission.py text eol=lf
 prototype/requirements.txt text eol=lf
+prototype/b_customer.html -text

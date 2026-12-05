@@ -11,9 +11,9 @@ def main():
     files = [p for p in root.rglob('*') if p.is_file() and '__pycache__' not in p.parts]
     for relative in ['preprocessing/a_company','preprocessing/c_external','analysis/a_company','analysis/c_external']:
         files += [p for p in (root.parent/relative).rglob('*') if p.is_file() and '__pycache__' not in p.parts]
-    files += [root.parent/'prototype/build_submission.py',root.parent/'prototype/requirements.txt']
+    files += [root.parent/'prototype/build_submission.py',root.parent/'prototype/requirements.txt',root.parent/'prototype/test_submission.py']
     files += [root.parent/name for name in ['.env.example','.gitignore','.gitattributes','README.md'] if (root.parent/name).is_file()]
-    forbidden_suffixes = {'.csv','.xls','.xlsx','.parquet','.pkl','.pickle','.joblib','.zip','.html'}
+    forbidden_suffixes = {'.csv','.xls','.xlsx','.parquet','.pkl','.pickle','.joblib','.zip','.html','.pdf'}
     forbidden_names = ('abc_', 'bc_', 'margin_corr_', 'volatility_outlier_sensitivity')
     for p in files:
         relative = str(p.relative_to(root.parent))
@@ -24,6 +24,8 @@ def main():
         if p.suffix not in {'.py','.md','.txt','.json'}:
             continue
         text = p.read_text(encoding='utf-8-sig')
+        if re.search(r'[A-Za-z0-9+/]{500,}={0,2}',text):
+            failures.append(relative+': unexpected long encoded payload')
         sensitive = r'[A-Za-z]:[/\\]Users[/\\]|' + '/' + r'home/[^/]+/|' + '/' + r'Users/[^/]+/|github_pat_[A-Za-z0-9_]{25,}|gh[pousr]_[A-Za-z0-9]{30,}'
         if re.search(sensitive, text):
             failures.append(relative+': personal path or credential token')

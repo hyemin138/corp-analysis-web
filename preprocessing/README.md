@@ -1,19 +1,9 @@
-# preprocessing
-원자료를 분석용 데이터(`data/*/core/` 등)로 정제하는 코드
-- `data/`는 저장소에 없음. 팀 공유 ZIP을 루트 `data/`에 풀어 사용 (루트 README 「데이터 준비」)
+# 전처리 코드
 
-## 폴더 구성
-| 폴더 | 코드 | 결과 데이터 | 상태 |
-|---|---|---|---|
-| `a_company/` | `a_prepare.py`, `a_inspect_inputs.py` | `A/inputs/` (재무패널·공시 원문 복사본) | 추가 예정 |
-| `b_customer/` | `customs_trade.py`, `clean_trade_b.py`, `build_taewoong_margin.py`, `build_b_quarterly.py`, `build_country_region.py` | `data/02_B_INDUSTRY/core/` | 있음 |
-| `c_external/` | 없음 (README 참고) | | 추가 예정 |
+[대표 README의 데이터 준비·실행 순서](../README.md)를 따릅니다. A·C는 저장소 루트에서 `research.run`과 `--work-dir`로 실행하며 코드의 개인 경로를 직접 고치지 않습니다.
 
-- D 경영전략은 A·B·C 분석 결과를 사용하므로 전처리 폴더 없음
-- 분석 코드가 불러 쓰는 전처리 코드는 분석 폴더에 함께 둠 (`a_build.py`, `forecast_data.py`)
+- `a_company`: `legacy_panel.py`, `reports.py`, `statements.py`, `metrics.py`와 원문 표·계정 처리 모듈.
+- `b_customer`: 기존 `customs_trade.py`, `clean_trade_b.py`, `build_taewoong_margin.py`, `build_b_quarterly.py`, `build_country_region.py` 및 B README 보존.
+- `c_external`: `pipeline.py`, `weekly.py`, `market_inputs.py`, `native.py`. 저장된 KCCI·중국 운임·PortWatch 원자료 정제와 시점별 특징 연결.
 
-## 주의
-- 코드가 저장하는 파일명과 팀 공유 데이터의 파일명이 다른 경우가 있음 (각 폴더 README의 파일명 대응표 참고)
-- 팀원 PC에서 작성한 원코드를 옮긴 참조용 코드로, 입력·출력 경로가 원래 폴더 구조 기준임
-- 다시 실행하려면 경로를 `data/` 기준으로 수정해야 함
-- 정제 결과는 이미 `data/`에 있으므로 분석만 확인할 때는 다시 실행할 필요 없음
+팀 ZIP은 표준 결과이고 원문 캐시 전체가 아닙니다. 기존 채택 입력의 판본·부호·가용시점·결측을 유지합니다. 코드 출력 이름과 팀 ZIP의 표준 파일 이름은 다를 수 있으므로 입력 SHA 계약을 사용합니다.
