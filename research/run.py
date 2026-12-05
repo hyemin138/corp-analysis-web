@@ -22,33 +22,33 @@ def main():
     for area in ['a_company', 'regime', 'forecast']:
         prepare(area)
     if args.stage == 'a-dart':
-        from research.a_company.preprocessing.reports import main as extract
+        from preprocessing.a_company.reports import main as extract
         extract()
     elif args.stage == 'a-legacy':
-        from research.a_company.preprocessing.legacy_panel import build
+        from preprocessing.a_company.legacy_panel import build
         build()
     elif args.stage == 'a-preprocess':
-        from research.a_company.preprocessing import statements as s
+        from preprocessing.a_company import statements as s
         data = s.financials()
         s.bridges(data); s.segments(data); s.expenses(); s.cash_and_ar(); s.check(data)
     elif args.stage == 'a-metrics':
-        from research.a_company.preprocessing import metrics as m
+        from preprocessing.a_company import metrics as m
         from research.guards import a_metrics
         a_metrics(m)
         data = m.build_metrics()
         m.save(m.ROOT/'results/financial_panel.csv', data)
         m.save(m.ROOT/'results/financial_bridges.csv', m.bridges(data))
     elif args.stage == 'a-analyze':
-        from research.a_company.analysis import decompose, financial_extra, peer_notes
-        from research.a_company.validation import financial_validate
+        from analysis.a_company import decompose, financial_extra, peer_notes
+        from analysis.a_company.validation import financial_validate
         from research.guards import a_cfo, a_annotations
         decompose.main(); financial_extra.run(); peer_notes.run()
         a_cfo(decompose.ROOT); financial_validate.run(); a_annotations(decompose.ROOT)
     elif args.stage == 'c-preprocess':
-        from research.c_market.preprocessing.pipeline import main as preprocess
+        from preprocessing.c_external.pipeline import main as preprocess
         preprocess()
     elif args.stage == 'c-regime':
-        from research.c_market.regime.engine import analyze
+        from analysis.c_external.regime.engine import analyze
         from research.runtime import area_root
         analyze(area_root('regime'))
     elif args.stage == 'validate':
@@ -69,9 +69,9 @@ def main():
             forecast_features(area_root('forecast'))
         module = {'c-features': 'forecast_data', 'c-fit': 'forecast_models',
                   'c-evaluate': 'analyze_forecasts'}[args.stage]
-        importlib.import_module('research.c_market.forecast.'+module).main()
+        importlib.import_module('analysis.c_external.forecast.'+module).main()
         if args.stage == 'c-evaluate':
-            from research.c_market.forecast.asof_fixed_train import main as asof
+            from analysis.c_external.forecast.asof_fixed_train import main as asof
             asof()
 
 

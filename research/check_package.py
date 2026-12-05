@@ -9,6 +9,9 @@ def main():
     root = Path(__file__).resolve().parent
     failures = []
     files = [p for p in root.rglob('*') if p.is_file() and '__pycache__' not in p.parts]
+    for relative in ['preprocessing/a_company','preprocessing/c_external','analysis/a_company','analysis/c_external']:
+        files += [p for p in (root.parent/relative).rglob('*') if p.is_file() and '__pycache__' not in p.parts]
+    files += [root.parent/'prototype/build_submission.py',root.parent/'prototype/requirements.txt']
     files += [root.parent/name for name in ['.env.example','.gitignore','.gitattributes','README.md'] if (root.parent/name).is_file()]
     forbidden_suffixes = {'.csv','.xls','.xlsx','.parquet','.pkl','.pickle','.joblib','.zip','.html'}
     forbidden_names = ('abc_', 'bc_', 'margin_corr_', 'volatility_outlier_sensitivity')

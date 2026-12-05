@@ -1,132 +1,115 @@
-# corp-analysis-web
+# 태웅로직스 기업분석 · BOOST
 
-태웅로직스 기업분석 리포트 및 웹서비스 (통계컨설팅 기말 프로젝트)
+2025년 매출 성장에도 수익성이 악화된 회계 항목을 확인하고 고객산업·외부시장의 설명 범위를 검토하는 통계컨설팅 기말 프로젝트입니다. A·B·C를 하나의 인과모형으로 보지 않습니다. D의 계약·시장·채권·비용 개선안과 시뮬레이션은 제안이며 실제 효과가 아닙니다. 연구 상태는 `CONDITIONAL_REVIEW`입니다.
 
-## 프로젝트 개요
-- 분석 대상 : 태웅로직스 (국제물류 · 운송 설계 · 주선 · 통관)
-- 핵심 문제 : 2025년 매출은 늘었는데 영업이익은 왜 크게 줄었는가
-- 분석 결과를 경영진용 웹 브리핑보드로 제공
+## 범위
 
-### 분석 관점 (A · B · C · D)
-| 관점 | 질문 | 폴더 |
-|---|---|---|
-| A 회사 | 영업이익 감소는 어디서 생겼나 (재무 진단, 경쟁사 비교, 매출채권) | `analysis/a_company/` |
-| B 고객산업 | 주력 화주(석유화학) 수출 변화가 이익률과 연결되나 | `analysis/b_customer/` |
-| C 외부환경 | 해상운임·통항 변화가 원인인가, 운임 예측은 쓸 만한가 | `analysis/c_external/` |
-| D 경영전략 | A·B·C 근거로 무엇을 할 것인가 (전략·KPI·기대효과) | `analysis/d_strategy/` |
-| A·B·C 교차 | 운임·수출·마진을 같은 기간으로 묶어 관계와 반례 확인 | `analysis/abc_cross/` |
+| 폴더 | 내용 |
+|---|---|
+| `preprocessing/a_company` | 저장된 DART 원문 추출, 단위·계정·연결/FY/M9 정리, 재무지표 |
+| `analysis/a_company` | 이익·사업표·직접 비교기업 6개사·채권·현금흐름과 원문 검증 |
+| `preprocessing/b_customer`, `analysis/b_customer` | 팀원 B 수집·정제·분기·지역 분석. 이번 정리에서 코드 변경 없음 |
+| `preprocessing/c_external` | KCCI·SCFI·CCFI·PortWatch 정제·관측 시점 처리 |
+| `analysis/c_external/regime` | 9개 설명 상태·구간·전환 |
+| `analysis/c_external/forecast` | 기존 28일 목표·11사양 학습·오차·구간·bootstrap/HAC/Holm |
+| `research` | 공통 실행·입력 계약·검증·테스트. 두 JSON은 원자료 값 없는 식별자·해시·대조 규칙 |
+| `prototype/build_submission.py` | 기존 A/C 실행 진입점 재사용, v3 PDF·출처 연결 |
+| `prototype/b_customer.html` | 기존 팀원 B HTML, 바이트 변경 없음 |
+| `analysis/abc_cross`, `analysis/d_strategy`, `web`, `db` | 기존 팀 영역. 이번에 교차·D 신규 모델, DB 구축·운영 배포를 하지 않음 |
 
-## 링크
-- 배포 주소 : (배포 후 작성)
-- 보고서 (Notion) : (링크 작성)
-- 발표자료 : (링크 작성)
+통합 HTML은 A 재무진단 → B 고객산업 → C 외부시장(시장·통항·상태 비교·예측의 4영역) → D 4대 전략입니다. 이전 C 전용 6화면과 구분합니다. 완전 실행형 HTML·PDF·데이터는 로컬 제출물입니다.
 
-## 기술 스택
-- 분석·전처리 : Python
-- 시안 : HTML
-- 웹 : React
-- DB·인증 : Supabase
-- 배포 : Vercel
+## 환경과 데이터
 
-## 폴더 구성
+저장소 루트에서 Python 3.13(A·상태)과 3.12(예측)를 분리합니다. 경계값과 모델을 보존하기 위해 수치 패키지를 임의로 최신화하지 않습니다.
+
+```powershell
+py -3.13 -m venv .venv-core
+.venv-core\Scripts\python -m pip install -r research/requirements.txt
+py -3.12 -m venv .venv-forecast
+.venv-forecast\Scripts\python -m pip install -r analysis/c_external/forecast/requirements.txt
 ```
-corp-analysis-web/
-├── preprocessing/              # 원자료 → 분석용 데이터 정제
-│   ├── a_company/              # A: DART 공시 재무·사업 원문 수집 정리
-│   ├── b_customer/             # B: 관세청 PE·PP 수출 수집·정제, 종합물류 분기 마진 복원
-│   └── c_external/             # C: 운임·통항 원자료 정제
-├── analysis/                   # 분석·검정·모델링
-│   ├── a_company/              # A: 재무지표, 영업이익 감소 분해, 경쟁사 비교
-│   │   └── deep_reference/     # A: 심층 회계 분석 (총이익 분해, 사업부문, 현금흐름 검증)
-│   ├── b_customer/             # B: 수출 물량·단가와 마진 비교, 목적지·국가 집중도
-│   ├── c_external/             # C: 운임 9개 상태·구간·전환, 항로별 통항 비교
-│   │   └── forecast/           # C: 운임 예측 11개 모델 비교 (경보용)
-│   ├── abc_cross/              # A·B·C 분기 교차분석 (운임–마진 상관, 반례)
-│   └── d_strategy/             # D: 4대 전략·KPI·기대효과 가정 (코드 없음)
-├── prototype/                  # 브리핑보드 HTML 시안 (관점별 + 통합본, 배포 안 함)
-├── web/                        # 실제 웹 브리핑보드 (React, Vercel 배포)
-├── db/                         # Supabase 테이블·RLS 보안 설정
-└── data/                       # 저장소에 없음, 팀 공유 데이터를 풀어 두는 곳 (「데이터 준비」)
+
+핵심은 NumPy 2.2.6 / pandas 2.2.3, 예측은 NumPy 2.3.5 / pandas 3.0.1의 기존 환경입니다. B에는 pandas·matplotlib·**SciPy**가 필요하고 PDF 마진 추출에는 pdfplumber도 필요합니다. 실행 순서는 기존 B README를 따릅니다. API 재수집은 개인 인증키가 필요하며 키를 커밋하지 않습니다.
+
+실제 원자료·정제 CSV·예측 관측행·연구 JSON·캐시·PDF·ZIP·내장 데이터 HTML은 새 커밋에 넣지 않습니다. `.env`, `data/`, `_local/`, 가상환경도 제외합니다. GitHub 공개와 팀 내부 전달은 별도 권한입니다. SCFI·CCFI 및 파생 예측 결과 등 이용조건 확인 전 실행형 HTML을 공개 배포하지 마세요. 기존 팀원 B HTML의 내장 데이터 공개 조건도 팀 확인 대상으로, 이번 정리가 재배포 허가를 인증하지 않습니다.
+
+팀 ZIP은 160항목, 카탈로그 66항목(물리 CSV 65개)의 표준 분석자료입니다. `00_START_HERE` 정의서·출처·품질 기록을 먼저 읽습니다. CSV는 국가코드 `NA`(나미비아)를 보존하도록 `dtype=str, keep_default_na=False, encoding='utf-8-sig'`로 읽고 필요한 열만 수치화합니다.
+
+```powershell
+.venv-core\Scripts\python -B -m research.import_team_data data/TAEWOONG_TEAM_DATA_FINAL.zip --work-dir _local/work
 ```
-- 각 폴더의 실행 순서·입출력 파일은 폴더 안 README 참고
 
-## 데이터 흐름
-원자료 → `preprocessing/` (정제) → `analysis/` (분석·모델링) → Supabase 적재 → `web/` 브리핑보드
-- 보고서·발표·웹의 수치는 모두 분석 결과 한 곳(Supabase)에서 가져옴 (수치 불일치 방지)
-- `prototype/`의 HTML 시안은 `web/` 화면 구성의 기준
+이 명령은 입력 계약과 **SHA가 같은 파일만** 배치하고 부족한 경로를 출력합니다. 현재 직접 일치 입력 2개 외에 추가 비공개 입력 91개가 필요합니다. 원 설계 잠금 관련 파일은 별도입니다. ZIP만으로 원문부터 전체 모델까지 재현 완료가 되지는 않으며 비슷한 판본으로 대체하지 않습니다.
 
-## 데이터 준비
-- 데이터는 저장소에 올리지 않음 (공공 데이터 재배포 권한 미확인, 팀 내부 연구용)
-- 팀 공유 ZIP(`TAEWOONG_TEAM_DATA_FINAL.zip`)의 내용을 저장소 루트의 `data/`에 풀면 코드 README의 경로와 맞음 (`data/`는 `.gitignore`에 등록)
-- 먼저 읽을 문서 : `data/00_START_HERE/README.md` (데이터 사전·카탈로그)
-- 데이터 검증 : `cd data && python -B 06_SUPPORT_REFERENCE/code/verify_team_data.py`
-- CSV는 문자열로 읽기 : `pd.read_csv(path, dtype=str, keep_default_na=False, encoding='utf-8-sig')` (국가코드 `NA` = 나미비아, 결측 아님)
+전체 재현에는 승인된 입력 스냅숏을 `_local/work/{a_company,regime,forecast}`에 둡니다. 정확한 상대경로·SHA·생성 단계는 `research/REPRODUCTION_MANIFEST.json`의 `inputs`입니다(전달 108개·생성 10개). 보관 비교 결과는 `_local/reference`에 같은 상대경로로 둡니다. 원문과 값은 저장소에 없습니다.
 
-## 팀원 및 역할
-| 이름 | 분석 (주 담당) | 브리핑보드 시안(HTML) | 웹·DB |
+## 실행 순서
+
+```powershell
+.venv-core\Scripts\python -B -m research.run verify-inputs
+.venv-core\Scripts\python -B -m research.run a-legacy
+.venv-core\Scripts\python -B -m research.run a-dart
+.venv-core\Scripts\python -B -m research.run a-preprocess
+.venv-core\Scripts\python -B -m research.run a-metrics
+.venv-core\Scripts\python -B -m research.run a-analyze
+.venv-core\Scripts\python -B -m research.run validate --area a
+.venv-core\Scripts\python -B -m research.run c-preprocess
+.venv-core\Scripts\python -B -m research.run c-regime
+.venv-forecast\Scripts\python -B -m research.run c-features
+.venv-forecast\Scripts\python -B -m research.prepare_lock
+.venv-forecast\Scripts\python -B -m research.run c-fit
+.venv-forecast\Scripts\python -B -m research.run c-evaluate
+.venv-core\Scripts\python -B -m research.run validate --area c
+.venv-core\Scripts\python -B -m research.run verify-inputs --phase generated
+.venv-core\Scripts\python -B -m research.run compare
+```
+
+`--work-dir`로 입력·출력 루트를, `compare --reference-dir`로 비교 결과 위치를 변경합니다. 원 설계 잠금 쌍을 받았다면 `prepare_lock`은 원 코드→현재 경로 이식의 해시 연결만 기록하며 설계·학습 조건은 바꾸지 않습니다. 원 쌍 없이 생성한 잠금은 `NEW_LOCAL_LOCK`으로 구분합니다. 검증을 없애는 `-O`는 금지합니다.
+
+A 출력은 `a_company/results/financial_panel.csv`, `A_GROSS_PROFIT_DECOMPOSITION.csv`, `A_SEGMENT_PROFITABILITY.csv`, `A_PEER_COST_MARGIN_COMPARISON.csv`, `A_BAD_DEBT_WORKING_CAPITAL.csv`, `logs/financial_cfo_bridge.csv`입니다. C는 `regime/analysis`에 상태·구간·전환, `forecast/results/predictions_all.csv`와 `forecast/analysis`에 성능·대응손실·구간·민감도를 생성합니다. `compare`는 보관된 54개 CSV와 대조합니다.
+
+## 확인값과 재현 한계
+
+- FY2024→2025 연결 매출 +7.04%, 원가 +9.41%, 영업이익률 3.91→0.20%. 영업이익 감소 385.73억은 총이익 감소 139.60억·대손 관련 비용 증가 114.92억·기타 판관비 증가 131.20억의 회계 분해입니다(표시 반올림). 종합물류 사업표 총이익 감소 135.01억은 연결조정 전으로 별도 합산하지 않습니다.
+- 직접 6개사의 회사별 영업이익률 변화 중앙값 약 −0.364805%p(태웅 제외). 동일 9개월 CFO 2025년 +79.03억 → 2026년 −161.68억과 FY2025 연간 +302.65억을 구분합니다.
+- C 완전입력 192개·9상태·62구간·53전환. 규칙 상태는 위험등급·자연 군집이 아닙니다. EUMED는 `(2×유럽+지중해)/3`, 목표는 달력 28일 후 `100×로그변화`입니다.
+- 80원점·11사양: Ridge MAE 약 14.349·방향 정확도 73.75%, Ridge+SCFI MAE 약 14.253, Naive 약 16.455. Ridge 약 12.8% MAE 감소는 관찰값이며 다중비교 보정 후 우월성 미확증입니다. 후향 평가와 미래 성능은 다릅니다.
+- 기존 교차는 분기 15개·연간 6개·월별 46개를 구분합니다. 수준–사업표 마진 Pearson r≈0.040783, p≈0.885258; 변동성 Spearman ρ≈−0.621429, 원 p≈0.013402, 9검정 Holm p=0.120618입니다. 예측 Holm과 다른 검정군이며 인과 근거가 아닙니다. 교차 구현은 A·C 재현 업로드 범위에서 제외합니다.
+- 최초 A 원문 추출에서 확대기업 전체 110행 채택 입력을 자동 조립하는 코드는 현재 없습니다. 채택 입력 사용과 252셀 원문 대조를 구분합니다. 보고서 추가 TEU·채권 경과기간·차입/이자·한솔 비교는 기존 코드·원문이 확인되는 범위만 검증하고 누락 파이프라인을 새로 만들지 않습니다.
+- 과거 68·62원점 원예측행이 없는 비교는 재현 완료가 아닙니다. 2026.9 차입·채권·LTM 외부 집계 참고값은 원공시 대조 전 핵심 확정 근거가 아닙니다. 발표자료는 미제공으로 별도 검증 대상입니다.
+
+## HTML 제작·실행
+
+```powershell
+.venv-core\Scripts\python -m pip install -r prototype/requirements.txt
+.venv-core\Scripts\python prototype/build_submission.py --source data/ABCD_original.html --pdf data/report_v3.pdf --b-html prototype/b_customer.html --output _local/submission
+```
+
+원본을 덮어쓰지 않습니다. 기존 29쪽 PDF를 받은 v3 31쪽 동일 바이트로 교체하고 본문·표·그림 대조에 따른 출처·다운로드 연결을 갱신합니다. v3 31쪽은 AI 사용 기록입니다. A/C는 기존 영역별 템플릿·실행 코드·라우터를 재사용하며 통계·디자인을 다시 만들지 않습니다. B는 지정한 팀원 파일을 바이트 그대로 사용합니다.
+
+생성된 통합 HTML 또는 `03_개별대시보드/*_dashboard.html`은 Chrome/Edge에서 더블클릭합니다. 로컬 전달물에는 서버·설치가 필요 없지만 외부 참고문헌은 인터넷이 필요합니다. 받은 사람이 내장 데이터·PDF를 추출할 수 있습니다. 권한 범위를 넘어 전달·업로드하지 마세요. 승인된 비공개 HTML/PDF가 필요한 빌더이며 공개 저장소만으로 즉시 데이터 화면이 나오는 버전은 아닙니다.
+
+## 검증
+
+```powershell
+.venv-core\Scripts\python -B -m unittest discover -s research/tests -p test_research.py -v
+.venv-core\Scripts\python -B -m unittest discover -s research/tests -p test_guards.py -v
+.venv-forecast\Scripts\python -B -m unittest discover -s research/tests -p test_forecast.py -v
+.venv-core\Scripts\python -B -m research.check_package
+```
+
+20개 단위 테스트는 결측·경계·누수·보정·실패 시 이전 PASS 제거를 검사합니다. 실제 재현은 `validate`·`compare`를 별도로 실행합니다. 코드 이식은 계산 AST를 대조하며 실제 입력·출력·브라우저 증빙은 비공개 로컬 검증 폴더에 보존합니다. 단위 테스트만으로 재학습·독립 검수 완료를 주장하지 않습니다.
+
+## 팀과 협업
+
+| 이름 | 주 담당 분석 | HTML | 웹·DB |
 |---|---|---|---|
-| 정혜민 (팀장) | B 고객산업 | B 화면 | |
-| 김승범 | A 회사 | A 화면, A·B·C·D 통합 | |
-| 박수용 | C 외부환경 | C 화면 | |
-| 이예진 | A 회사 | | 웹 구현(React), DB(Supabase) |
+| 정혜민 | B 고객산업 | B | |
+| 김승범 | A 회사 | A, ABCD 통합 | |
+| 박수용 | C 외부환경 | C | |
+| 이예진 | A 회사 | | React·Supabase |
 
-- 관점별로 주 담당을 나눴지만, 분석 방향과 결과는 팀 회의에서 함께 검토하고 정함
-- 데이터 수집과 D 경영전략(결론)은 팀 전체가 함께 진행
+역할은 최신 main의 팀 기록을 유지했습니다. 분석 방향·데이터 수집·D는 공동 검토이며 기여율·동료평가 점수를 임의 산정하지 않습니다. 원 연구·기존 AI 보조 사용·라이선스 고지는 보존합니다. 이번 정리는 경로·검증·연결 수정에 한정하며 저작자나 연구 이력을 바꾸지 않습니다.
 
-## 협업 규칙
-### 커밋 메시지
-`분류: 한 일` 형식으로 작성
-- `기능:` 새 기능 추가
-- `수정:` 버그 수정
-- `데이터:` 전처리 코드·데이터 추가·변경
-- `분석:` 통계 분석 추가·변경
-- `문서:` README 등 문서
-- `설정:` .gitignore, 패키지, 배포 설정
-
-### 작업 방식
-- `main`은 항상 동작하는 상태로 유지
-- 팀원은 각자 브랜치에서 작업 후 Pull Request로 병합 (`main` 직접 푸시 불가)
-- 팀장은 `main`에 직접 병합 가능
-- `.env`(Supabase 키 등)는 절대 커밋하지 않음
-
-## 파일 추가 방법
-
-### 어디에 넣나
-| 파일 종류 | 위치 | 예 |
-|---|---|---|
-| 원자료 수집·정제 코드 | `preprocessing/<관점>/` | `preprocessing/c_external/build_market_features.py` |
-| 분석·검정·모델링 코드 | `analysis/<관점>/` | `analysis/c_external/forecast/forecast_models.py` |
-| HTML 시안 | `prototype/` | `prototype/c_external.html` |
-| React 웹 | `web/` | |
-| 테이블 SQL·RLS | `db/` | |
-| 데이터(CSV·PDF·엑셀) | 올리지 않음 | 팀 공유 ZIP으로 전달 |
-
-- 관점 폴더 이름 : `a_company`, `b_customer`, `c_external`, `abc_cross`, `d_strategy`
-- 서로 불러 쓰는(`import`) 코드는 같은 폴더에 둠
-- 새 파일을 넣으면 그 폴더 README의 파일 구성(실행 순서)에 한 줄 추가
-
-### 순서 (팀원)
-1. GitHub 저장소에서 `main` 기준으로 브랜치 만들기 (예: `c-external-features`)
-2. 그 브랜치에서 위 표의 위치에 파일 추가 (Add file → Upload files)
-3. 커밋 메시지 `분류: 한 일` 형식 (예: `데이터: C 주간 특징표 생성 코드 추가`)
-4. Pull Request 만들기 → 팀장이 확인 후 병합
-
-### 코드 주석 규칙
-- 파일 맨 위 : 무엇을 하는지 한 줄, 입력·출력 파일, 주의할 점
-- 함수마다 : 무엇을 하는지 한 줄 (필요하면 두 줄)
-- 긴 함수 안 : 단계 구분 주석 (`# 1. ...`, `# 2. ...`)
-- 짧고 핵심만, 이모지 쓰지 않음
-
-```python
-"""C 운임 예측용 특징·정답 생성 (모델 학습 없음)
-
-입력: inputs/routes.csv
-출력: inputs/forecast_features.csv
-주의: forecast_models.py가 이 파일을 불러 쓰므로 같은 폴더에 둠
-"""
-
-def build(delay=1):
-    """예측 시점별 특징과 28일 뒤 정답을 만든다."""
-    # 1. 노선 운임으로 EUMED 계산
-    ...
-```
+[PR #2](https://github.com/hyemin138/corp-analysis-web/pull/2)는 C 대시보드, [PR #3](https://github.com/hyemin138/corp-analysis-web/pull/3)는 A·C 재현 코드입니다. main 직접 push·병합·운영 배포를 하지 않습니다. 전체 React·DB 연결이 완료된 것처럼 표시하지 않습니다. B·DB 담당자 소스는 임의 수정하지 않습니다.

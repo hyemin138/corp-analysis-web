@@ -2,7 +2,7 @@
 import csv
 import json
 from research.runtime import area_root
-from research.a_company.preprocessing.dart import extract
+from preprocessing.a_company.dart import extract
 
 
 def main():

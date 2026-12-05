@@ -3,7 +3,7 @@
 Source: TAEWOONG_RESEARCH_FINALIZATION_V2/review_20261124/code/apply_qa.py,
 the 42-row peer limitation amendment (not its other research sections).
 """
-from research.a_company.analysis.decompose import ROOT, read, save
+from analysis.a_company.decompose import ROOT, read, save
 
 
 def run():

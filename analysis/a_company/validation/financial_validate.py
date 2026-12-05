@@ -1,4 +1,4 @@
-from research.a_company.analysis.financial_extra import ROOT,read,save,tables,n
+from analysis.a_company.financial_extra import ROOT,read,save,tables,n
 from pathlib import Path
 from fractions import Fraction as F
 import hashlib,json,shutil,subprocess,sys,re

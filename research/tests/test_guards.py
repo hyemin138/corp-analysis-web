@@ -117,7 +117,7 @@ class GuardTests(unittest.TestCase):
             with self.assertRaises(ValueError): guards.forecast_lock(root)
             amendment.unlink();lock.write_text('{"code_hash":"old-original"}')
             with self.assertRaises(ValueError): guards.forecast_lock(root)
-            model=Path(guards.__file__).parent/'c_market/forecast/forecast_models.py'
+            model=Path(guards.__file__).parent.parent/'analysis/c_external/forecast/forecast_models.py'
             lock.write_text(json.dumps({'code_hash':hashlib.sha256(model.read_bytes()).hexdigest()}))
             self.assertEqual(guards.forecast_lock(root),'NEW_LOCAL_LOCK')
             spec={'inputs':[{'area':'c','path':'forecast/inputs/unused.txt','sha256':'0'*64,'lock_only':True,'generated_by':None}]}

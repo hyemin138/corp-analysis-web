@@ -1,4 +1,4 @@
-from research.a_company.analysis.decompose import ROOT,read,save
+from analysis.a_company.decompose import ROOT,read,save
 from fractions import Fraction as F
 from statistics import median
 from lxml import html

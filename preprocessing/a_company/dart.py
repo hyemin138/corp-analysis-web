@@ -4,7 +4,7 @@ from functools import lru_cache
 from fractions import Fraction as F
 from research.runtime import area_root
 ROOT=area_root("a_company")
-from research.a_company.preprocessing.html_tables import norm,tables
+from preprocessing.a_company.html_tables import norm,tables
 METRICS=['revenue','cogs','gp','sga_face','op','net_income','assets','liabilities','equity','current_assets','current_liabilities','cfo','ar_statement','ppe','cash','bad_debt']
 
 

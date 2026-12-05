@@ -1,4 +1,4 @@
-from research.a_company.preprocessing.legacy_extract import ROOT, OUT, OLD, source_path, tables, norm, number, amounts, decode
+from preprocessing.a_company.legacy_extract import ROOT, OUT, OLD, source_path, tables, norm, number, amounts, decode
 from pathlib import Path
 import csv, json, re, hashlib, platform, sys
 from datetime import datetime, timezone

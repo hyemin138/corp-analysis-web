@@ -2,7 +2,7 @@
 import numpy as np
 import pandas as pd
 from research.runtime import area_root
-from research.c_market.preprocessing import weekly, market_inputs, native
+from preprocessing.c_external import weekly, market_inputs, native
 
 # Final adopted qualification union, not selected again on new data.
 BASE = ['log_kcci', 'change_4_release', 'volatility_8_release',

@@ -1,7 +1,7 @@
 """Post-analysis timing diagnostic: hold BOTH train and test dates identical."""
 import pandas as pd
-from research.c_market.forecast.forecast_models import ROOT,mature,ridge_fit_predict
-from research.c_market.forecast.forecast_data import FEATURES,savecsv,savejson
+from analysis.c_external.forecast.forecast_models import ROOT,mature,ridge_fit_predict
+from analysis.c_external.forecast.forecast_data import FEATURES,savecsv,savejson
 def main():
     a=pd.read_csv(ROOT/'inputs/forecast_features.csv',parse_dates=['date','target_date']);b=pd.read_csv(ROOT/'inputs/forecast_features_lag8.csv',parse_dates=['date','target_date'])
     common=a.features_complete & b.features_complete;rows=[]

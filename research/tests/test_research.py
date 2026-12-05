@@ -2,10 +2,10 @@ import unittest
 from unittest.mock import patch
 import numpy as np
 import pandas as pd
-from research.a_company.preprocessing import dart, metrics
-from research.c_market.regime.engine import label, continuity
-from research.c_market.preprocessing.market_inputs import weekly_flows, PORTS
-from research.c_market.preprocessing.weekly import align, native_features
+from preprocessing.a_company import dart, metrics
+from analysis.c_external.regime.engine import label, continuity
+from preprocessing.c_external.market_inputs import weekly_flows, PORTS
+from preprocessing.c_external.weekly import align, native_features
 
 
 class FinancialTests(unittest.TestCase):

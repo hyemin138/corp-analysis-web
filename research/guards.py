@@ -73,7 +73,7 @@ def a_cfo(root):
 
 
 def a_annotations(root):
-    from research.a_company.analysis.decompose import read, save
+    from analysis.a_company.decompose import read, save
     name = 'A_BAD_DEBT_WORKING_CAPITAL.csv'
     rows = read(root/name)
     for row in rows:
@@ -117,7 +117,7 @@ def forecast_lock(root):
     if amendment.exists() and not lock.exists():
         raise ValueError('Partial original lock: design_lock.json is missing')
     if lock.exists() and not amendment.exists():
-        current = Path(__file__).parent/'c_market/forecast/forecast_models.py'
+        current = Path(__file__).parent.parent/'analysis/c_external/forecast/forecast_models.py'
         code_hash = hashlib.sha256(current.read_bytes()).hexdigest()
         config = json.loads(lock.read_text(encoding='utf8'))
         if config.get('code_hash') != code_hash:
@@ -143,7 +143,7 @@ def window_checks(frame):
 
 
 def forecast_features(root):
-    from research.c_market.forecast.forecast_data import FEATURES
+    from analysis.c_external.forecast.forecast_data import FEATURES
     f = pd.read_csv(root/'inputs/forecast_features.csv',parse_dates=['date'])
     unique(f,['date'])
     cols = sorted(set(sum(FEATURES.values(),[])))

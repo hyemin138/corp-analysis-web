@@ -4,7 +4,7 @@ from functools import lru_cache
 from fractions import Fraction as F
 from research.runtime import area_root
 ROOT=area_root("a_company")
-from research.a_company.preprocessing.finance_tables import tables
+from preprocessing.a_company.finance_tables import tables
 RESULT=ROOT/"inputs"
 COMPANIES=dict(taewoong="태웅로직스",hansol="한솔로지스틱스",intergis="인터지스",kctc="KCTC")
 

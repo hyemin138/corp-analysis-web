@@ -5,6 +5,7 @@
 _local/
 _artifacts/
 .venv/
+.venv-*/
 __pycache__/
 *.py[cod]
 .pytest_cache/

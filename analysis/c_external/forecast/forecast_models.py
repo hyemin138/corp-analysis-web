@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 from statsmodels.tsa.arima.model import ARIMA
 from statsmodels.tsa.holtwinters import ExponentialSmoothing
-from research.c_market.forecast.forecast_data import FEATURES,savecsv,savejson,sha
+from analysis.c_external.forecast.forecast_data import FEATURES,savecsv,savejson,sha
 ARIMA_CANDIDATES=[(0,1,0),(1,1,0),(0,1,1),(1,1,1)]
 ETS_CANDIDATES=['none','damped_add']
 def load():

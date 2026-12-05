@@ -7,7 +7,7 @@ import json,math
 import numpy as np
 import pandas as pd
 from statsmodels.regression.linear_model import OLS
-from research.c_market.forecast.forecast_data import savecsv,savejson
+from analysis.c_external.forecast.forecast_data import savecsv,savejson
 def metrics(g):
     y=g.actual_y.to_numpy();p=g.prediction.to_numpy();e=y-p;keep=y!=0;up=y[keep]>0;pu=p[keep]>0
     tp=int(np.sum(up&pu));tn=int(np.sum(~up&~pu));fp=int(np.sum(~up&pu));fn=int(np.sum(up&~pu));nr=tp+fn;nd=tn+fp

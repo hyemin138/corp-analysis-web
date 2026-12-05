@@ -8,7 +8,7 @@ from research.runtime import area_root
 
 
 def validate_a(a,check,near):
-    from research.a_company.validation.source_cells import run
+    from analysis.a_company.validation.source_cells import run
     from research.reproduce import compare_frames
     from research.guards import a_cfo
     check('extracted CSVs versus final panel 252 cells', run() == 252)
@@ -80,7 +80,7 @@ def _run(area):
     for entry in manifest:
         if area == 'a' and '/a_company/' not in entry['destination']:
             continue
-        if area == 'c' and '/c_market/' not in entry['destination']:
+        if area == 'c' and '/c_external/' not in entry['destination']:
             continue
         check('transported file hash '+entry['destination'], hashlib.sha256((repo/entry['destination']).read_bytes()).hexdigest() == entry['destination_sha256'])
     output = {'scope':area+' frozen snapshot; author checks, not independent QA', 'status':'PASS' if all(x['passed'] for x in checks) else 'FAIL','checks':checks}
