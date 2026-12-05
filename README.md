@@ -49,6 +49,8 @@ Pop-Location
 
 아래 SHA 입력 이식 명령은 ZIP을 직접 읽으므로 미리 풀 필요가 없습니다. `data/`의 표준 데이터와 실행용 `_local/work` 스냅숏은 역할이 다릅니다. B 원코드는 B README에 적힌 같은 폴더 입력 배치 방식을 유지합니다.
 
+B는 ZIP의 `trade_raw.csv`·분기 마진·국가 매핑을 B README의 입력 이름으로 복사하면 API 재조회 없이 정제·분기 집계·기본/지역 분석을 실행할 수 있습니다. 이번에 사용한 로컬 원응답과 ZIP의 `trade_raw.csv`는 SHA가 같습니다. DART PDF 15개로 마진 자체를 다시 복원하는 단계는 별도 입력이 필요합니다.
+
 ```powershell
 .venv-core\Scripts\python -B -m research.import_team_data data/TAEWOONG_TEAM_DATA_FINAL.zip --work-dir _local/work
 ```
@@ -74,7 +76,9 @@ A 채택 입력의 예는 `a_company/metric_inputs/financial_panel.csv`, `legacy
 .venv-forecast\Scripts\python -B -m research.run c-features
 # audit/design_lock.json과 implementation_amendment.json을 함께 받은 경우에만 실행.
 # 둘 다 없는 새 로컬 실행은 아래 prepare_lock을 건너뛰고 c-fit으로 진행.
-.venv-forecast\Scripts\python -B -m research.prepare_lock
+if ((Test-Path _local/work/forecast/audit/design_lock.json) -and (Test-Path _local/work/forecast/audit/implementation_amendment.json)) {
+    .venv-forecast\Scripts\python -B -m research.prepare_lock
+}
 .venv-forecast\Scripts\python -B -m research.run c-fit
 .venv-forecast\Scripts\python -B -m research.run c-evaluate
 .venv-core\Scripts\python -B -m research.run validate --area c
