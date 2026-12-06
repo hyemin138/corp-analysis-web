@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+
+<html data-theme="light" lang="ko"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>태웅로직스 | A. 재무진단</title><style id="tgl-style-A" media="all">
+:root {
+  color-scheme: light;
+  --ink: #172b49;
+  --muted: #526174;
+  --line: #dce2e9;
+  --paper: #ffffff;
+  --blue: #172b49;
+  --soft-blue: #f2f5f8;
+  --accent: #c82132;
+  --bar: #c82132;
+  font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+  font-synthesis: none;
+}
+* { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: var(--paper); line-height: 1.55; }
+a { color: var(--blue); text-underline-offset: 3px; }
+a:focus-visible, summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+.wrap { width: min(1160px, calc(100% - 64px)); margin-inline: auto; }
+.topbar { background: #ffffff; border-bottom: 1px solid var(--line); }
+.top-inner { min-height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { display: flex; align-items: center; gap: 9px; color: var(--ink); text-decoration: none; font-weight: 780; white-space: nowrap; }
+.brand-meta, .source-link { font-size: .875rem; color: var(--muted); font-weight: 550; }
+.brand-meta { border-left: 1px solid var(--line); padding-left: 10px; }
+.mark { display: inline-flex; align-items: flex-end; gap: 2px; background: var(--blue); border-radius: 8px; padding: 8px; height: 30px; }
+.mark i { display: block; background: #ffffff; border-radius: 1px; width: 3px; height: 6px; }
+.mark i:nth-child(2) { height: 9px; }
+.mark i:nth-child(3) { height: 13px; }
+.hero { padding-top: clamp(25px, 4vw, 42px); }
+.page-name { margin: 0 0 8px; color: var(--blue); font-size: .9rem; font-weight: 750; }
+h1 { margin: 0; font-size: clamp(1.75rem, 4.5vw, 2.7rem); line-height: 1.22; letter-spacing: -.042em; text-wrap: pretty; }
+.hero > p:not(.page-name) { margin: 10px 0 20px; color: var(--muted); }
+nav { display: flex; flex-wrap: wrap; gap: 4px 8px; border-bottom: 1px solid var(--line); padding-bottom: 12px; }
+nav a { padding: 5px 12px; border: 1px solid var(--line); border-radius: 6px; color: var(--ink); text-decoration: none; font-size: .875rem; }
+nav a:hover { background: var(--soft-blue); border-color: #9eacbd; color: var(--blue); }
+.scope { margin: 3px 0 16px; color: var(--muted); font-size: .875rem; }
+.summary-scope { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; margin: 20px 0 8px; }
+.kpis, .pair { display: grid; gap: 14px; }
+.kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pair { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 14px; }
+.card { border-radius: 10px; background: #f8fafc; border: 1px solid var(--line); }
+.kpi { padding: 16px 20px; }
+.kpi h2, .kpi p { margin: 0; font-size: .9rem; color: var(--muted); }
+.kpi strong { display: block; font-size: clamp(2rem, 3.2vw, 3rem); line-height: 1.1; margin: 8px 0; letter-spacing: -.045em; }
+.kpi strong span { font-size: .64em; margin-left: 2px; }
+.kpi p b { margin-left: 4px; }
+.panel { padding: clamp(16px, 2.5vw, 26px); scroll-margin-top: 12px; }
+#profit, #cash { margin-top: 14px; }
+.panel h2, .sources h2 { margin: 0; font-size: clamp(1.22rem, 2.4vw, 1.55rem); letter-spacing: -.035em; }
+.panel h3 { margin: 0 0 8px; font-size: .925rem; }
+.panel-head { display: flex; align-items: flex-start; gap: 10px 22px; justify-content: space-between; flex-wrap: wrap; }
+.panel-head .scope { margin-bottom: 10px; }
+.total { padding: 0 0 4px; }
+.total > span { display: block; color: var(--muted); font-size: .875rem; }
+.total strong { font-size: 1.9rem; letter-spacing: -.035em; }
+.total strong span { font-size: .9rem; margin-left: 5px; }
+.down { color: var(--accent); }
+.up { color: var(--blue); }
+.chart-caption { font-size: .875rem; font-weight: 700; margin: 8px 0; }
+.chart-caption span { margin-left: 8px; font-size: .8rem; color: var(--muted); font-weight: 450; }
+.drivers { display: grid; gap: 6px; }
+.drivers details { border-radius: 8px; border: 1px solid var(--line); }
+summary { cursor: pointer; }
+.drivers summary { display: grid; grid-template-columns: 10rem minmax(0, 1fr) 10rem 10px; gap: 10px; align-items: center; list-style: none; padding: 10px 13px; }
+.drivers summary::-webkit-details-marker { display: none; }
+.drivers summary::after { content: "+"; color: var(--blue); font-weight: 700; }
+.drivers details[open] summary::after { content: "−"; }
+.drivers summary:hover, .drivers details[open] summary { background: #f2f5f8; border-radius: 8px; }
+.drivers summary b { text-align: right; white-space: nowrap; }
+.drivers summary small { display: inline-block; min-width: 45px; font-size: .8rem; color: var(--muted); }
+.track { display: block; background: #e7ebf0; border-radius: 3px; height: 10px; }
+.track i { display: block; width: var(--size); height: 100%; border-radius: inherit; background: var(--bar); }
+.detail { padding: 9px 13px 11px; }
+.detail p { margin: 3px 0 7px; font-size: .9rem; }
+.effect { display: flex; flex-wrap: wrap; gap: 6px 26px; margin: 8px 0; }
+.effect dt { color: var(--muted); font-size: .8rem; }
+.effect dd { margin: 0; font-weight: 750; }
+.note { color: var(--muted); font-size: .8125rem; margin: 10px 0 4px; }
+.cite { display: inline-block; font-size: .8rem; margin-top: 8px; }
+.summary-scope .cite { margin-top: 0; }
+.business-callout { margin: 12px 0 16px; background: var(--soft-blue); padding: 13px 15px; border-radius: 8px; }
+.business-callout > span { font-size: .875rem; color: var(--muted); }
+.business-callout strong { display: block; font-size: 1.7rem; line-height: 1.3; }
+.business-callout strong span { color: var(--muted); }
+.business-callout em { font-style: normal; color: var(--accent); }
+.business-callout p { font-size: .875rem; margin: 5px 0 0; }
+.diverging { display: grid; }
+.chart-row { display: grid; grid-template-columns: 7.7rem minmax(0, 1fr) 6rem; gap: 8px; align-items: center; min-height: 32px; font-size: .875rem; }
+.chart-row strong { text-align: right; white-space: nowrap; }
+.chart-row.highlight { font-weight: 750; }
+.plot { position: relative; height: 100%; min-height: 26px; background: #f2f5f8; }
+.plot i { position: absolute; display: block; }
+.plot .zero { z-index: 2; height: 100%; border-left: 1px solid #718096; }
+.plot .median { z-index: 3; height: 100%; border-left: 1px dashed #8c98a7; }
+.plot .bar { top: 28%; height: 44%; background: #8695aa; border-radius: 2px; }
+.plot .bar.teal { background: var(--blue); }
+.plot .bar.accent { background: var(--bar); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 15px; margin: 10px 0; color: var(--muted); font-size: .85rem; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.key { width: 10px; height: 10px; border-radius: 2px; background: var(--bar); }
+.key.teal { background: var(--blue); }
+.key.dash { width: 15px; height: 0; border-top: 1px dashed #8c98a7; background: none; }
+.cash-chart { position: relative; padding: 0 0 0 34px; display: grid; grid-template-columns: 1fr 1fr; gap: 1px; }
+.cash-axis { position: absolute; top: 0; left: 34px; right: 0; height: 240px; pointer-events: none; }
+.cash-axis i { position: absolute; width: 100%; border-top: 1px solid var(--line); }
+.cash-axis i.zero { border-color: #718096; }
+.cash-axis span { position: absolute; inset: -9px auto auto -33px; width: 27px; text-align: right; font: normal .75rem/1.5 system-ui; color: var(--muted); }
+.cash-group { text-align: center; color: var(--muted); font-size: .875rem; }
+.cash-area { position: relative; height: 240px; }
+.cash-bar { position: absolute; width: min(28%, 90px); background: var(--blue); border-radius: 4px 4px 0 0; }
+.cash-bar:nth-child(2) { background: var(--bar); }
+.cash-bar.negative { border-radius: 0 0 4px 4px; }
+.cash-bar b { position: absolute; left: 50%; transform: translateX(-50%); top: -20px; color: var(--ink); font-size: .8rem; white-space: nowrap; }
+.cash-bar.negative b { top: auto; bottom: -20px; }
+.cash-detail { border-top: 1px solid var(--line); margin-top: 15px; padding-top: 9px; }
+.cash-detail summary { color: var(--blue); font-weight: 700; }
+.nested { margin-left: 9px !important; padding-left: 13px; border-left: 2px solid var(--line); }
+.sources { border-top: 1px solid var(--line); margin: 26px 0 42px; padding-top: 18px; color: var(--muted); font-size: .875rem; }
+.sources h2 { color: var(--ink); }
+.sources ul { padding-left: 20px; }
+.sources li { margin-bottom: 4px; }
+.sources li:target { background: var(--soft-blue); }
+strong, b, dd { font-variant-numeric: tabular-nums; }
+@media (max-width: 780px) {
+  .pair { grid-template-columns: 1fr; }
+  .wrap { width: calc(100% - 32px); }
+  .kpi { padding: 13px; }
+}
+@media (max-width: 525px) {
+  .brand-meta { display: none; }
+  .wrap { width: calc(100% - 24px); }
+  .kpis { grid-template-columns: 1fr; gap: 7px; }
+  .kpi { display: grid; grid-template-columns: 1fr auto; align-items: baseline; column-gap: 8px; }
+  .kpi strong { margin: 0; grid-row: span 2; }
+  .drivers summary { grid-template-columns: 1fr auto 9px; gap: 3px 8px; padding: 9px 7px; font-size: .875rem; }
+  .drivers summary .track { grid-column: 1 / -1; grid-row: 2; }
+  .drivers summary small { min-width: 35px; }
+  .chart-caption span { display: block; margin-left: 0; }
+  .chart-row { grid-template-columns: 6rem minmax(0, 1fr) 5.3rem; gap: 5px; font-size: .8rem; }
+  .cash-bar b { font-size: .73rem; }
+}
+
+.hero { display: grid; grid-template-columns: 1.15fr 1fr; column-gap: 6%; align-items: end; }
+.hero h1 { font-size: clamp(2.15rem, 4vw, 3.3rem); }
+.hero h1 em { font-style: normal; color: var(--blue); }
+.hero .page-name, .hero nav { grid-column: 1 / -1; }
+.hero > p:not(.page-name) { max-width: 46ch; margin: 0 0 4px; line-height: 1.7; }
+.hero nav { margin-top: 18px; }
+.primary #profit { margin-top: 0; }
+.finding, .company-view { padding: 10px 12px; margin: 10px 0; background: var(--soft-blue); border-left: 2px solid var(--blue); font-size: .92rem; }
+.company-view p { margin: 0; }
+.company-view h3 { color: var(--blue); margin-bottom: 4px; }
+.primary .drivers summary { grid-template-columns: minmax(0,1fr) auto 10px; gap: 4px 8px; }
+.primary .drivers summary .track { grid-column: 1 / -1; grid-row: 2; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+caption { text-align: left; color: var(--muted); padding-bottom: 6px; }
+td, th { padding: 9px 4px; border-bottom: 1px solid var(--line); text-align: right; font-variant-numeric: tabular-nums; }
+th:first-child { text-align: left; max-width: 12em; }
+thead th { color: var(--muted); }
+tbody tr:last-child { color: var(--blue); }
+@media (max-width: 780px) {
+ .hero { display: block; }
+ .hero > p:not(.page-name) { margin-top: 12px; }
+}
+
+
+/* Report masthead and continuous text with facing exhibits. */
+body { word-break: keep-all; overflow-wrap: break-word; }
+.wrap { width: min(1120px, calc(100% - 56px)); }
+.hero { padding-top: clamp(32px, 5vw, 66px); }
+.hero h1, .chapter h2 {
+  font-family: inherit;
+  font-weight: 700;
+  letter-spacing: -.06em;
+}
+.hero h1 { font-size: clamp(2.4rem, 5.1vw, 4.5rem); }
+.hero > p:not(.page-name) { max-width: 38ch; line-height: 1.85; }
+nav { gap: 10px 24px; padding-bottom: 12px; }
+nav a { border: 0; border-radius: 0; padding: 4px 0; color: var(--muted); }
+nav a:hover { background: none; text-decoration: underline; }
+.kpis { gap: 0; padding: 10px 0 24px; }
+.kpi { padding: 0 24px; border-left: 1px solid var(--line); }
+.kpi:first-child { padding-left: 0; border-left: 0; }
+.kpi strong { font-size: clamp(2rem, 3.1vw, 2.9rem); }
+.chapter {
+  display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.4fr);
+  gap: clamp(26px, 6vw, 90px); align-items: start;
+  border-top: 1px solid var(--line); padding: clamp(25px, 4vw, 48px) 0;
+  scroll-margin-top: 16px;
+}
+.chapter h2 { font-size: clamp(1.55rem, 2.6vw, 2.2rem); line-height: 1.3; margin: 0 0 9px; }
+.chapter h3 { font-size: 1rem; margin: 0 0 7px; }
+.chapter .finding, .chapter .company-view, .chapter .business-callout { padding: 0; border: 0; border-radius: 0; background: none; }
+.prose .finding, .prose .note { font-size: 1rem; line-height: 1.85; }
+.prose .finding b { color: var(--blue); }
+.prose .company-view { margin-top: 22px; color: var(--muted); font-size: .875rem; }
+.prose .company-view h3 { color: var(--ink); }
+.chapter .exhibit { min-width: 0; }
+.exhibit .total { display: flex; align-items: baseline; gap: 12px; }
+.chart-caption { margin-top: 15px; }
+.drivers { gap: 0; }
+.drivers details { border: 0; border-radius: 0; border-top: 1px solid var(--line); }
+.drivers details:last-child { border-bottom: 1px solid var(--line); }
+.drivers summary { padding: 11px 2px; }
+.drivers details[open] summary, .drivers summary:hover { border-radius: 0; }
+.detail { padding-left: 2px; }
+.chapter .cite { margin-top: 14px; }
+.business-callout strong { font-size: 2.1rem; }
+.chapter .chart-row { min-height: 37px; }
+.plot { background: transparent; }
+.sources { padding-top: 24px; }
+.sources p, .sources ul { max-width: 90ch; }
+#profit, #cash { margin-top: 0; }
+@media (max-width: 780px) {
+ .chapter { grid-template-columns: 1fr; gap: 14px; }
+ .wrap { width: calc(100% - 36px); }
+ .hero > p:not(.page-name) { max-width: 58ch; }
+}
+@media (max-width: 525px) {
+ .kpis { gap: 0; }
+ .kpi, .kpi:first-child { padding: 9px 0; border-left: 0; }
+ .kpi + .kpi { border-top: 1px solid var(--line); }
+ .hero h1 { font-size: 2.45rem; }
+ nav { gap: 4px 16px; }
+}
+
+#business {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #f8fafc;
+  padding: clamp(20px, 3vw, 36px);
+}
+#business .business-callout { margin-top: 24px; }
+.peer-spread {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 54px);
+  padding: clamp(32px, 5vw, 58px) 0;
+}
+.peer-spread .chapter { display: block; border: 0; padding: 0; }
+.peer-spread .exhibit { margin-top: 20px; }
+#comparison { border-left: 1px solid var(--line); padding-left: clamp(18px, 3vw, 36px); }
+#comparison tbody tr:last-child { background: var(--soft-blue); }
+#comparison th, #comparison td { padding: 12px 6px; }
+#cash { display: block; }
+#cash .prose { display: grid; grid-template-columns: 1fr auto; gap: 0 20px; }
+#cash .scope { grid-column: 1; }
+#cash .total { grid-column: 2; grid-row: 1 / 3; text-align: right; }
+#cash .exhibit { margin-top: 16px; }
+@media (max-width: 800px) {
+  .peer-spread { grid-template-columns: 1fr; }
+  #comparison { border-left: 0; border-top: 1px solid var(--line); padding: 22px 0 0; }
+}
+@media (max-width: 525px) {
+  #cash .prose { display: block; }
+  #cash .total { text-align: left; }
+  #business { padding: 16px; }
+}
+
+.margin-summary { display:grid; grid-template-columns:minmax(0, .85fr) minmax(0, 1.4fr); gap:clamp(20px,5vw,64px); margin:18px 0 28px; align-items:center; }
+.growth-list > div { display:grid; grid-template-columns:1fr auto; align-items:baseline; padding:8px 0; }
+.growth-list > div + div { border-top:1px solid var(--line); }
+.margin-summary h2, .margin-summary p { margin:0; }
+.growth-list h2,.growth-list p { font-size:.9rem; color:var(--muted); }
+.growth-list strong { font-size:1.4rem; }
+.growth-list p { grid-column:1/-1; }
+.margin-alert { padding:6px 0 6px clamp(16px,3vw,36px); border-left:3px solid #c82132; }
+.margin-alert h2 { display:flex; flex-wrap:wrap; align-items:center; gap:6px 12px; color:#c82132; font-size:1.3rem; }
+.margin-alert h2 span { font-size:.875rem; background:#fceff0; color:#c82132; padding:3px 9px; border-radius:4px; }
+.margin-years { display:flex; align-items:baseline; gap:clamp(8px,2vw,24px); margin:10px 0; }
+.margin-years small { display:block; color:var(--muted); }
+.margin-years strong { font-size:clamp(2rem,4.7vw,3.8rem); letter-spacing:-.05em; line-height:1.12; }
+.margin-years > span { align-self:flex-end; font-size:1.6rem; color:var(--muted); }
+.margin-result { color:#c82132; }
+.chart-reading { min-height:2em; color:var(--muted); font-size:.875rem; margin:10px 0; }
+button.chart-row { width:100%; color:inherit; font-family:inherit; text-align:left; background:transparent; border:0; padding:0; cursor:pointer; }
+button.chart-row:hover, button.chart-row[aria-pressed="true"] { background:var(--soft-blue); }
+button.cash-bar { cursor:pointer; padding:0; border:0; font-family:inherit; }
+button.cash-bar[aria-pressed="true"], button.cash-bar:hover { outline:2px solid var(--ink); }
+button:focus-visible { outline:2px solid var(--blue); outline-offset:2px; }
+@media(max-width:650px) { .margin-summary { grid-template-columns:1fr; } }
+
+.reading-progress {
+  position: fixed;
+  inset: 0 0 auto;
+  height: 3px;
+  z-index: 20;
+  pointer-events: none;
+  background: var(--blue);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .entered-view { animation: report-enter 420ms ease-out both; }
+  .entered-view .track i, .entered-view .plot .bar {
+    transform-origin: left;
+    animation: bar-enter 620ms cubic-bezier(.2,.75,.2,1) both;
+  }
+  .entered-view .plot .bar.negative { transform-origin: right; }
+  @keyframes report-enter {
+    from { opacity: .65; translate: 0 10px; }
+    to { opacity: 1; translate: 0 0; }
+  }
+  @keyframes bar-enter {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+}
+@media print { .reading-progress { display: none; } }
+.peer-heading { margin: 2.8rem 0 .5rem; color: var(--blue); font-size: 1.15rem; }
+#comparison .exhibit > p { line-height: 1.65; }
+#comparison td { font-variant-numeric: tabular-nums; }
+
+.finance-figure { margin: 1.5rem 0; padding-top: 1rem; border-top: 1px solid var(--line); }
+.finance-figure figcaption { display: grid; gap: .2rem; margin-bottom: .65rem; }
+.finance-figure figcaption span, .radar-year { color: var(--muted); font-size: .875rem; }
+.finance-figure svg { display: block; width: 100%; }
+.finance-figure svg text { fill: var(--ink); font-size: 13px; font-family: inherit; }
+.finance-figure svg .axis-label { fill: var(--muted); font-size: 12px; }
+.finance-figure .grid-line { stroke: var(--line); fill: none; }
+.finance-figure .zero-line { stroke: var(--muted); }
+.radar-frame { max-width: 420px; margin-inline: auto; }
+.radar-year { display: inline-flex; gap: .5rem; align-items: center; }
+.radar-year select { background: var(--soft-blue); color: var(--ink); border: 1px solid var(--line); border-radius: 4px; padding: .35rem .6rem; font: inherit; }
+
+.report-layout {
+  width: min(1300px, calc(100% - 40px));
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  gap: 24px;
+}
+.report-layout > main { width: 100%; min-width: 0; }
+.report-nav {
+  position: sticky;
+  top: 22px;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 30px;
+  padding: 0 0 0 10px;
+  border: 0;
+  border-left: 1px solid var(--line);
+}
+.report-nav a { padding: 7px 10px; border-radius: 5px; font-weight: 600; }
+.report-nav a:hover, .report-nav a[aria-current="location"] {
+  background: var(--soft-blue);
+  color: var(--blue);
+}
+.report-layout main[id], .report-layout main [id] { scroll-margin-top: 20px; }
+@media (max-width: 850px) {
+  .report-layout { width: auto; display: block; }
+  .report-layout > main { width: calc(100% - 36px); }
+  .report-nav {
+    z-index: 5;
+    top: 3px;
+    flex-flow: row nowrap;
+    margin: 0;
+    padding: 6px 12px;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    overflow-x: auto;
+    background: var(--paper);
+  }
+  .report-nav a { flex: none; white-space: nowrap; }
+  .report-layout main[id], .report-layout main [id] { scroll-margin-top: 64px; }
+}
+@media print {
+  .report-nav { display: none; }
+  .report-layout { width: auto; display: block; }
+}
+
+
+:root{--blue:#172b49;--accent:#c82132;--bar:#c82132;} .hero h1 em,.page-name,.peer-heading,.cite,.cash-detail summary{color:#c82132}.mark{background:#c82132}.mark i{background:white}.topbar{background:white}.report-nav{top:92px}.report-nav a[aria-current=location]{color:#c82132;border-left:2px solid #c82132}.report-layout main[id],.report-layout main [id]{scroll-margin-top:96px}.reading-progress{top:0;background:#c82132}.hero h1{font-size:clamp(2.1rem,4.5vw,3.7rem)} @media(max-width:850px){.report-nav{top:var(--tgl-header-height);}.report-layout main[id],.report-layout main [id]{scroll-margin-top:140px}}</style><style>
+:root{color-scheme:light;--tgl-header-height:72px}html{background:white!important;scroll-behavior:auto!important}body{margin:0!important;background:white!important;font-family:"Pretendard","Noto Sans KR","Malgun Gothic",system-ui,sans-serif!important} [hidden]{display:none!important}.tgl-shell{position:sticky;top:0;z-index:1000;background:#172b49;color:#fff;box-shadow:0 2px 8px #172b491c;border-bottom:3px solid #c82132;font-family:"Pretendard","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;line-height:1.4}.tgl-shell-inner{max-width:1640px;margin:auto;min-height:69px;padding:8px clamp(16px,3vw,38px);display:flex;align-items:center;gap:30px;justify-content:space-between}.tgl-brand{display:flex;align-items:center;gap:12px;flex-shrink:0}.tgl-monogram{font-size:22px;font-weight:850;letter-spacing:-1px;color:white;border-left:5px solid #c82132;padding-left:10px}.tgl-brand-copy strong{display:block;color:#fff;font-size:16px;font-weight:750;letter-spacing:-.4px}.tgl-brand-copy small{display:block;font-size:10px;color:#c9d4e3;letter-spacing:1px}.tgl-pages{display:flex;gap:6px;align-items:center;flex:1;justify-content:center;border:0;padding:0;margin:0}.tgl-pages a{display:flex;gap:9px;align-items:center;color:#e6ecf4;text-decoration:none;padding:10px 17px;border-radius:5px;font-size:14px;font-weight:650;white-space:nowrap;border:1px solid transparent;background:transparent}.tgl-pages a:hover{background:#263f60;color:white;text-decoration:none}.tgl-pages a[aria-current=page]{background:#c82132;color:white;border-color:#c82132}.tgl-pages a b{font-size:14px;color:inherit;margin:0;font-weight:800}.tgl-site{color:#dce5ef;text-decoration:none;font-size:12px;white-space:nowrap}.tgl-site:hover{color:white;text-decoration:underline}.tgl-page{min-height:calc(100vh - var(--tgl-header-height))}.tgl-pager{max-width:1120px;margin:0 auto;padding:25px 24px 40px;display:flex;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid #dce2e9;color:#526174;font-size:13px}.tgl-pager a{background:#172b49;color:white;text-decoration:none;border-radius:5px;padding:11px 17px;font-weight:650;display:inline-flex;gap:8px;align-items:center}.tgl-pager a:hover{background:#c82132;color:white}.tgl-pager span{font-weight:600}.tgl-pager .tgl-next{margin-left:auto;background:#c82132}.tgl-page-a .topbar,.tgl-page-b .mast{border-bottom:1px solid #dce2e9}.tgl-page-a .top-inner,.tgl-page-b .mast-inner{min-height:48px;padding-top:7px;padding-bottom:7px}.tgl-page-a .top-inner .brand,.tgl-page-b .mast-inner .brand{color:#172b49}.tgl-page-a .top-inner .brand-meta{color:#526174}.tgl-page-a .source-link{color:#526174}.tgl-page-a .top-inner .mark,.tgl-page-b .mast-inner .logo{display:none}.tgl-shell a:focus-visible,.tgl-pager a:focus-visible{outline:2px solid #c82132;outline-offset:3px}.tgl-shell a:focus-visible{outline-color:white}@media(max-width:850px){.tgl-shell-inner{flex-wrap:wrap;gap:6px;padding:10px 14px}.tgl-brand-copy small{display:none}.tgl-monogram{font-size:18px}.tgl-site{margin-left:auto}.tgl-pages{order:3;flex-basis:100%;justify-content:stretch;gap:4px}.tgl-pages a{flex:1;justify-content:center;padding:9px 5px;font-size:12px;gap:5px}.tgl-brand-copy strong{font-size:14px}}@media print{.tgl-shell,.tgl-pager{display:none!important}}
+</style><style id="tgl-editorial-layout">
+/* Common editorial layout — A and C follow the B/D report navigation. */
+#tgl-page-A .report-layout{width:100%;max-width:1360px;margin:0 auto;padding:0 clamp(18px,3vw,42px);display:grid;grid-template-columns:170px minmax(0,1fr);gap:clamp(20px,3vw,44px)}
+#tgl-page-A .report-layout>main{width:100%;min-width:0;margin:0}
+#tgl-page-A .report-nav{position:sticky;top:calc(var(--tgl-header-height) + 24px);align-self:start;display:block;margin:40px 0 0;padding:0;border:0}
+#tgl-page-A .toc-title,#tgl-page-C .sidebar .nav-label{margin:0 0 10px 12px;padding:0;color:#657388;font-size:.72rem;font-weight:750;letter-spacing:.12em;line-height:1.5}
+#tgl-page-A .secnav,#tgl-page-C .sidebar nav{display:flex;flex-direction:column;gap:2px;border-left:2px solid #dce2e9;padding:0;margin:0}
+#tgl-page-A .report-nav a,#tgl-page-C .sidebar .nav-item{display:flex;align-items:baseline;gap:10px;margin:0 0 0 -2px;padding:8px 12px;border:0;border-left:2px solid transparent;border-radius:0;color:#526174;background:transparent;text-decoration:none;font-size:14px;font-weight:600;line-height:1.45;box-shadow:none;text-align:left;white-space:normal;min-height:0}
+#tgl-page-A .report-nav a b,#tgl-page-C .sidebar .nav-item>span{font-size:11.5px;font-weight:700;color:#657388;flex:none;font-variant-numeric:tabular-nums}
+#tgl-page-A .report-nav a:hover,#tgl-page-A .report-nav a[aria-current=location],#tgl-page-C .sidebar .nav-item.active,#tgl-page-C .sidebar .nav-item:hover:not(.active){color:#c82132;background:#fceff0;border-left-color:#c82132;text-decoration:none}
+#tgl-page-A .report-nav a[aria-current=location] b,#tgl-page-C .sidebar .nav-item.active>span{color:#c82132}
+#tgl-page-A .report-nav a:focus-visible,#tgl-page-C .sidebar .nav-item:focus-visible{outline:2px solid #c82132;outline-offset:2px}
+#tgl-page-A .hero{padding-top:clamp(40px,6vw,72px)}
+#tgl-page-A .hero h1{font-size:clamp(2rem,4.2vw,3.35rem)}
+#tgl-page-A .hero .page-name,#tgl-page-A .hero h1 em{color:#c82132}
+#tgl-page-A .report-layout main[id],#tgl-page-A .report-layout main [id]{scroll-margin-top:calc(var(--tgl-header-height) + 22px)}
+/* C: keep React's six independent screens; restyle their existing menu and workspace. */
+#tgl-page-C{font-family:"Pretendard","Noto Sans KR","Malgun Gothic",system-ui,sans-serif}
+#tgl-page-C #root>.executive-board:not(.load-screen):not(.conclusion-fallback){display:grid;grid-template-columns:170px minmax(0,1fr);gap:clamp(20px,3vw,44px);max-width:1360px;padding:0 clamp(18px,3vw,42px);margin:0 auto;align-items:start;background:#fff;font-family:inherit}
+#tgl-page-C .executive-board .sidebar{position:sticky;inset:auto;top:calc(var(--tgl-header-height) + 24px);align-self:start;width:auto;min-width:0;display:block;margin:40px 0 0;padding:0;background:#fff;color:#526174;border:0;overflow:visible;z-index:10}
+#tgl-page-C .sidebar .brand{display:none}
+#tgl-page-C .sidebar .nav-label{font-size:0;display:block}
+#tgl-page-C .sidebar .nav-label::before{content:'CONTENTS';font-size:11.5px;letter-spacing:.12em}
+#tgl-page-C .sidebar .nav-item>svg{display:none}
+#tgl-page-C .sidebar .nav-item>span{order:-1;margin:0;width:15px;text-align:left}
+#tgl-page-C .sidebar .nav-item>div{min-width:0;word-break:keep-all}
+#tgl-page-C .sidebar .side-note{display:block;margin:25px 0 0;padding:14px 0 0;border-top:1px solid #dce2e9;color:#526174;font-size:12px;line-height:1.6}
+#tgl-page-C .sidebar .side-note p,#tgl-page-C .sidebar .side-note small{color:#657388;font-size:12px;line-height:1.6}
+#tgl-page-C .sidebar .status-dot{background:#c82132}
+#tgl-page-C .executive-board .workspace{margin:0;width:100%;min-width:0}
+#tgl-page-C .executive-board .topbar{height:auto;min-height:44px;padding:11px 0;color:#526174;border-bottom:1px solid #dce2e9;gap:10px;background:#fff}
+#tgl-page-C .executive-board main{max-width:none;margin:0;padding:clamp(28px,4vw,48px) 0 36px;min-width:0}
+#tgl-page-C .executive-board .page-title{gap:12px;margin-bottom:24px;padding-bottom:16px}
+#tgl-page-C .executive-board .page-title h1{font-size:clamp(28px,3.3vw,42px);line-height:1.25;letter-spacing:-.04em}
+#tgl-page-C .executive-board .finding-narrative h2{font-size:clamp(23px,2.5vw,32px);letter-spacing:-.035em;line-height:1.4}
+#tgl-page-C .executive-board .executive-finding{grid-template-columns:minmax(0,1fr);gap:16px;padding:24px;border:1px solid #dce2e9;border-top:3px solid #c82132;border-radius:12px;box-shadow:0 2px 8px #172b4908}
+#tgl-page-C .executive-board .briefing-metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#tgl-page-C .executive-board .briefing-metrics .stat{padding:8px 0 8px 14px}
+#tgl-page-C .executive-board .briefing-metrics .stat>strong{font-size:clamp(22px,2.6vw,30px)}
+#tgl-page-C .executive-board .management-implication{flex-wrap:wrap;gap:8px}
+#tgl-page-C .executive-board .panel{border-color:#dce2e9;border-radius:12px;box-shadow:0 2px 8px #172b4908}
+#tgl-page-C .executive-board .panel-head h2{font-size:clamp(21px,2.3vw,27px);letter-spacing:-.035em}
+#tgl-page-C .executive-board .filterbar,#tgl-page-C .executive-board .forecast-controls,#tgl-page-C .executive-board .comparison-controls{background:#f5f7fa;border-color:#dce2e9}
+#tgl-page-C .executive-board .button.primary,#tgl-page-C .executive-board .cross-tabs button[aria-selected=true]{background:#172b49;border-color:#172b49;color:#fff}
+#tgl-page-C .executive-board .chip.active,#tgl-page-C .executive-board .state-counts button.active{color:#c82132;background:#fceff0;border-color:#c82132;box-shadow:none}
+#tgl-page-C .executive-board .segmented button.active{color:#c82132}
+#tgl-page-C .executive-board .conclusion--compact .compact-task-groups{grid-template-columns:1fr}
+#tgl-page-C .offline-package-note{margin:0 auto!important;max-width:1360px;width:100%;padding:10px clamp(18px,3vw,42px)!important;border-radius:0;font-size:12px!important;line-height:1.6!important}
+#tgl-page-C .tgl-pager{margin:0 auto!important;max-width:1120px}
+#tgl-page-C .executive-board [id]{scroll-margin-top:calc(var(--tgl-header-height) + 24px)}
+@media(max-width:1050px){
+#tgl-page-A .report-layout,#tgl-page-C #root>.executive-board:not(.load-screen):not(.conclusion-fallback){display:block;padding:0 24px}
+#tgl-page-A .report-nav,#tgl-page-C .executive-board .sidebar{top:var(--tgl-header-height);z-index:30;position:sticky;display:block;margin:0 -24px;padding:0 24px;background:#fff;border-bottom:1px solid #dce2e9;overflow:visible}
+#tgl-page-A .toc-title,#tgl-page-C .sidebar .nav-label,#tgl-page-C .sidebar .side-note{display:none}
+#tgl-page-A .secnav,#tgl-page-C .sidebar nav{display:flex;flex-direction:row;overflow-x:auto;gap:4px;padding:6px 0;border:0;scrollbar-width:thin}
+#tgl-page-A .report-nav a,#tgl-page-C .sidebar .nav-item{flex:none;width:auto;white-space:nowrap;margin:0;padding:7px 10px;border:0;border-bottom:2px solid transparent;border-radius:4px;font-size:13px}
+#tgl-page-A .report-nav a[aria-current=location],#tgl-page-C .sidebar .nav-item.active{border-bottom-color:#c82132}
+#tgl-page-C .sidebar .nav-item>div{white-space:nowrap}
+#tgl-page-A .report-layout main[id],#tgl-page-A .report-layout main [id],#tgl-page-C .executive-board [id]{scroll-margin-top:calc(var(--tgl-header-height) + 65px)}
+#tgl-page-C .executive-board .topbar{padding:10px 0}
+}
+@media(max-width:650px){
+#tgl-page-A .report-layout,#tgl-page-C #root>.executive-board:not(.load-screen):not(.conclusion-fallback){padding:0 15px}
+#tgl-page-A .report-nav,#tgl-page-C .executive-board .sidebar{margin:0 -15px;padding:0 15px}
+#tgl-page-A .hero{padding-top:30px}
+#tgl-page-A table{display:block;overflow-x:auto}
+#tgl-page-C .executive-board main{padding:24px 0 30px}
+#tgl-page-C .executive-board .briefing-metrics{grid-template-columns:1fr}
+#tgl-page-C .executive-board .executive-finding{padding:16px}
+#tgl-page-C .executive-board .page-title{flex-wrap:wrap}
+#tgl-page-C .executive-board .forecast-controls select{min-width:0}
+#tgl-page-C .executive-board .cross-tabs{flex-wrap:wrap}
+}
+@media print{#tgl-page-A .report-nav,#tgl-page-C .executive-board .sidebar{display:none!important}#tgl-page-A .report-layout,#tgl-page-C #root>.executive-board:not(.load-screen):not(.conclusion-fallback){display:block}}
+</style><style id="tgl-clean-header">
+/* The shared ABCD masthead is the only top navigation. */
+#tgl-page-A > .topbar, #tgl-page-B > .viz-root > .mast, #tgl-page-C .executive-board .workspace > .topbar {display:none!important;}
+</style>
+<style id="tgl-unified-titles">
+/* Shared editorial titles — A/B/C/D */
+#tgl-page-A .tgl-title-block,#tgl-page-B .tgl-title-block,#tgl-page-D .tgl-title-block{display:block;padding-top:clamp(36px,5vw,64px)}
+#tgl-page-A .tgl-title-block .tgl-part-label,#tgl-page-B .tgl-title-block .tgl-part-label,#tgl-page-D .tgl-title-block .tgl-part-label,#tgl-page-C .executive-board .page-title .tgl-part-label{display:block;color:#c82132;font-size:15px;font-weight:800;letter-spacing:0;line-height:1.5;margin:0 0 12px;padding:0;background:none}
+#tgl-page-A .tgl-title-block h1,#tgl-page-B .tgl-title-block h1,#tgl-page-D .tgl-title-block h1,#tgl-page-C .executive-board .page-title h1{font-family:inherit;font-size:clamp(30px,4vw,52px);line-height:1.24;letter-spacing:-.05em;font-weight:750;color:#172b49;margin:0;text-wrap:balance;word-break:keep-all}
+#tgl-page-A .tgl-title-block h1 em,#tgl-page-B .tgl-title-block h1 em,#tgl-page-D .tgl-title-block h1 em,#tgl-page-C .executive-board .page-title h1 em{font-style:normal;color:#c82132}
+#tgl-page-A .tgl-title-block>p:not(.tgl-part-label){max-width:880px;margin:15px 0 18px;line-height:1.75;font-size:16px;color:#526174}
+#tgl-page-B .tgl-title-meta,#tgl-page-C .executive-board .page-title .tgl-title-meta{display:block;color:#526174;font-size:13px;line-height:1.5;margin:12px 0 0;font-weight:550}
+#tgl-page-C .executive-board main{padding-top:clamp(36px,5vw,64px)}
+#tgl-page-C .executive-board .page-title{align-items:flex-end;gap:16px}
+#tgl-page-C .executive-board .page-title>div{min-width:0;flex:1}
+#tgl-page-C .executive-board .page-title>.button{flex-shrink:0}
+/* Show clear parent-child hierarchy for the seven actions. */
+#tgl-page-D .d-action-group{border:1px solid #dce2e9;border-radius:10px;margin:26px 0;background:#fff;overflow:hidden;scroll-margin-top:calc(var(--tgl-header-height) + 65px)}
+#tgl-page-D .d-group-head{display:flex;align-items:center;gap:16px;padding:17px 20px;background:#172b49;color:white;border-left:5px solid #c82132}
+#tgl-page-D .d-group-number{font-size:12px;font-weight:800;letter-spacing:.04em;color:#fff;background:#c82132;padding:6px 10px;border-radius:4px;white-space:nowrap}
+#tgl-page-D .d-group-head h3{font-size:21px;color:#fff;font-weight:750}
+#tgl-page-D .d-group-head p{font-size:13px;color:#dce5ef;margin-top:3px}
+#tgl-page-D .d-group-count{margin-left:auto;color:#e4ebf5;font-size:12px;font-weight:650;white-space:nowrap}
+#tgl-page-D .d-group-tasks{padding:8px 16px 12px;background:#f7f8fa}
+#tgl-page-D .d-group-tasks .d-task{margin:9px 0}
+@media(max-width:650px){#tgl-page-A .tgl-title-block,#tgl-page-B .tgl-title-block,#tgl-page-D .tgl-title-block{padding-top:30px}#tgl-page-C .executive-board main{padding-top:30px}#tgl-page-C .executive-board .page-title{align-items:flex-start}#tgl-page-C .executive-board .page-title>div{flex-basis:100%}#tgl-page-D .d-group-head{padding:13px 12px;gap:9px;flex-wrap:wrap}#tgl-page-D .d-group-head h3{font-size:18px}#tgl-page-D .d-group-count{margin-left:0}#tgl-page-D .d-group-tasks{padding:6px 8px}}
+</style><style id="tgl-readable-c-and-numbering">
+#tgl-page-B .chap-no,#tgl-page-C .c-one-no{color:#c82132!important;opacity:1!important}
+/* C: analysis is visible as short prose, not a stack of disclosures. Original research data remain embedded. */
+#tgl-page-C .c-one-section details:not(:has(>summary)) {display:none}
+#tgl-page-C .c-one-section details{display:none!important}
+#tgl-page-C .c-one-section details.c-extra:has(>summary + .chips.routes){display:block!important;border:0;padding:0;margin:4px 0 12px}
+#tgl-page-C .c-one-section details.c-extra:has(>summary + .chips.routes)>summary{font-size:13px;color:#526174}
+#tgl-page-C .c-one-section .check-questions,#tgl-page-C .c-one-section .stat-caveat,#tgl-page-C .c-one-section .management-implication{display:none!important}
+#tgl-page-C .c-one-section .route-investigation h3{font-size:16px;margin:6px 0 10px}
+#tgl-page-C .c-one-section .route-investigation .reading{border:0;background:transparent;border-left:2px solid #c82132;border-radius:0;padding:10px 15px}
+#tgl-page-C .c-one-section .c-reading-note{border-left:3px solid #c82132;margin:15px 0 23px;padding:4px 0 4px 15px;background:white}
+#tgl-page-C .c-reading-note h3{color:#172b49;font-size:16px;margin:0 0 6px;letter-spacing:-.02em}
+#tgl-page-C .c-reading-note p{font-size:15px;line-height:1.85;color:#172b49;margin:0 0 6px;word-break:keep-all}
+#tgl-page-C .c-reading-note small,#tgl-page-C .c-method-note{font-size:12.5px;color:#657388;line-height:1.65}
+#tgl-page-C .c-one-section .filterbar{padding:8px 0;background:transparent;border:0;border-bottom:1px solid #dce2e9;border-radius:0;gap:8px}
+#tgl-page-C .c-one-section .notice{background:transparent;border:0;border-left:2px solid #dce2e9;color:#526174;font-size:13px;padding:4px 12px;margin:10px 0;line-height:1.7}
+#tgl-page-C .c-one-section .notice svg{display:none}
+#tgl-page-C .c-sources-wrap{display:grid;grid-template-columns:170px minmax(0,1fr);gap:clamp(20px,3vw,44px);max-width:1360px;margin:0 auto;padding:0 clamp(18px,3vw,42px) 30px}
+#tgl-page-C .c-sources-main{grid-column:2;border-top:1px solid #dce2e9;padding-top:22px;color:#526174;font-size:14px;line-height:1.75}
+#tgl-page-C .c-sources-main h2{font-size:21px;color:#172b49;margin-bottom:10px}
+#tgl-page-C .c-sources-main ul{padding-left:20px;margin:8px 0 14px}
+#tgl-page-C .c-sources-main li{margin:5px 0}
+#tgl-page-C .c-sources-main a{color:#c82132;text-underline-offset:3px}
+#tgl-page-C .c-scope-note{font-size:13px;color:#526174;line-height:1.75;margin:10px 0;word-break:keep-all}
+#tgl-page-C .c-license{padding:8px 0;border:0;background:transparent;color:#526174;font-size:13px}
+#tgl-page-C .c-license summary{color:#172b49;font-weight:600;cursor:pointer}
+#tgl-page-C .c-license p,#tgl-page-C .c-license pre{margin:12px 0;overflow-wrap:anywhere;white-space:pre-wrap}
+@media(max-width:1050px){#tgl-page-C .c-sources-wrap{display:block;padding:0 24px 25px}}
+@media(max-width:650px){#tgl-page-C .c-sources-wrap{padding:0 15px 20px}}
+</style><style id="tgl-source-revision">
+#tgl-page-A .a-source-disclosure{border:1px solid #dce2e9;border-radius:12px;background:#fff;overflow:hidden}
+#tgl-page-A .a-source-disclosure>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;list-style:none;padding:16px 20px;cursor:pointer;color:#172b49}
+#tgl-page-A .a-source-disclosure>summary::-webkit-details-marker{display:none}
+#tgl-page-A .a-source-disclosure>summary h2{font-size:clamp(17px,2vw,21px);margin:0;line-height:1.45}
+#tgl-page-A .a-source-disclosure>summary::after{content:'';width:9px;height:9px;border-right:2px solid #657388;border-bottom:2px solid #657388;transform:rotate(45deg);margin-right:5px;flex:none}
+#tgl-page-A .a-source-disclosure[open]>summary::after{transform:rotate(225deg)}
+#tgl-page-A .a-source-disclosure>summary:hover{background:#f5f7fa}
+#tgl-page-A .a-source-body{border-top:1px solid #dce2e9;padding:12px 20px 18px}
+#tgl-page-A .a-source-body a{color:#c82132;text-underline-offset:3px}
+.tgl-report-download{font-size:.8em!important;margin-left:7px;white-space:nowrap;color:#526174!important}
+@media print{#tgl-page-A .a-source-disclosure:not([open])>.a-source-body{display:block!important}}
+</style><style id="tgl-unified-source-folds">
+.tgl-page .tgl-source-fold{display:block;border:1px solid #dce2e9;border-radius:12px;background:#fff;overflow:hidden;color:#172b49;width:100%;font-family:inherit}
+.tgl-page .tgl-source-fold>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;list-style:none;padding:16px 20px;cursor:pointer;color:#172b49;font-size:clamp(17px,2vw,21px);font-weight:750;line-height:1.45;letter-spacing:-.025em}
+.tgl-page .tgl-source-fold>summary::-webkit-details-marker{display:none}
+.tgl-page .tgl-source-fold>summary::after{content:'';width:9px;height:9px;border-right:2px solid #657388;border-bottom:2px solid #657388;transform:rotate(45deg);margin-right:5px;flex:none}
+.tgl-page .tgl-source-fold[open]>summary::after{transform:rotate(225deg)}
+.tgl-page .tgl-source-fold>summary:hover{background:#f5f7fa}
+.tgl-page .tgl-source-fold>.tgl-source-body{border-top:1px solid #dce2e9;padding:12px 20px 18px;font-size:14px;line-height:1.75;color:#526174}
+.tgl-page .tgl-source-fold>.tgl-source-body a{color:#c82132;text-underline-offset:3px}
+#tgl-page-D #d-sources .tgl-source-fold>.tgl-source-body .d-card{box-shadow:none}
+#tgl-page-B #evidence .tgl-source-body .sources{margin-top:4px}
+@media(max-width:650px){.tgl-page .tgl-source-fold>summary{padding:14px 16px}.tgl-page .tgl-source-fold>.tgl-source-body{padding:10px 16px 16px}}
+@media print{.tgl-page .tgl-source-fold:not([open])>.tgl-source-body{display:block!important}}
+</style><style>.tgl-pages .tgl-disabled-tab{color:#fff;opacity:.45;cursor:default;padding:10px 12px;white-space:nowrap;font-size:14px}.tgl-pages .tgl-disabled-tab b{margin-right:4px}</style></head><body><header class="tgl-shell"><div class="tgl-shell-inner"><div class="tgl-brand"><span class="tgl-monogram">TGL</span><div class="tgl-brand-copy"><strong>태웅로직스 기업분석</strong><small>MANAGEMENT BRIEFING</small></div></div><nav aria-label="보고서 페이지 이동" class="tgl-pages"><a aria-current="page" data-tgl="A" href="#A"><b>A</b> 재무진단</a><span aria-disabled="true" class="tgl-disabled-tab"><b>B</b> 고객산업</span><span aria-disabled="true" class="tgl-disabled-tab"><b>C</b> 외부시장</span><span aria-disabled="true" class="tgl-disabled-tab"><b>D</b> 경영전략</span></nav><a class="tgl-site" href="https://www.e-tgl.com/index.jsp" rel="noopener noreferrer" target="_blank">공식 홈페이지 ↗</a></div></header><section class="tgl-page tgl-page-a" id="tgl-page-A"><div aria-hidden="true" class="reading-progress"></div><header class="topbar">
+<div class="wrap top-inner">
+<a class="brand" href="#summary"><span aria-hidden="true" class="mark"><i></i><i></i><i></i></span> 태웅로직스 <span class="brand-meta">기업분석 보고서</span></a>
+<a class="source-link" href="#sources">출처와 검산</a>
+</div>
+</header><div class="report-layout">
+<nav aria-label="보고서 목차" class="report-nav"><p class="toc-title">CONTENTS</p><div class="secnav">
+<a href="#summary"><b aria-hidden="true">00</b>핵심 지표</a>
+<a href="#profit"><b aria-hidden="true">01</b>영업이익</a>
+<a href="#business"><b aria-hidden="true">02</b>사업부문</a>
+<a href="#receivables"><b aria-hidden="true">03</b>매출채권</a>
+<a href="#cash"><b aria-hidden="true">04</b>현금흐름</a>
+<a href="#peers"><b aria-hidden="true">05</b>경쟁사 비교</a>
+<a href="#sources"><b aria-hidden="true">—</b>출처와 검산</a>
+</div></nav>
+<main class="wrap" id="summary">
+<section aria-labelledby="title" class="hero tgl-title-block">
+<p class="page-name tgl-part-label">A. 재무진단</p>
+<h1 id="title">매출은 늘었는데,<br/><em>왜 이익은 줄었을까?</em></h1>
+<p>2025년 연결 영업이익은 408.23억 원에서 22.50억 원으로 줄었습니다. 매출원가가 매출보다 빠르게 늘었고, 대손을 포함한 판관비도 증가했습니다.</p>
+</section>
+<section aria-label="핵심 지표">
+<p class="scope summary-scope">2024년 → 2025년 연간 · 연결 재무제표 <a class="cite" href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318000714">태웅로직스 2025 사업보고서 · 연결 포괄손익계산서</a></p>
+<div class="margin-summary">
+<div class="growth-list">
+<div><h2>매출 증가율</h2><strong>+7.04%</strong><p>10,438.44억 → 11,172.81억 원</p></div>
+<div><h2>매출원가 증가율</h2><strong>+9.41%</strong><p>9,290.96억 → 10,164.93억 원</p></div>
+</div>
+<article class="margin-alert">
+<h2>영업이익률 <span>전년 대비 94.85% 급감</span></h2>
+<div class="margin-years"><div><small>2024년</small><strong>3.91%</strong></div><span aria-hidden="true">→</span><div><small>2025년</small><strong class="margin-result">0.20%</strong></div></div>
+<p>매출은 7.04% 늘었지만 영업이익률은 3.71%p 하락했습니다.</p>
+</article>
+</div>
+</section>
+<section aria-labelledby="profit-title" class="chapter" id="profit">
+<div class="prose"><h2 id="profit-title">영업이익은 어디서 줄었나</h2><p class="scope">2024년 → 2025년 연간 · 연결 재무제표</p><p class="finding"><b>감소액의 63.8%는 판관비 증가</b>에서 발생했습니다. 대손과 기타 판관비를 합한 금액은 246.13억 원입니다.</p><div class="company-view"><h3>회사가 공시한 배경</h3><p>회사는 물동량 증가를 매출 성장 요인으로, 해상운임 하락을 이익 감소 요인으로 설명했습니다. 순손실 전환 사유로는 외환차손과 주요 거래처 충당금 추가 인식을 들었습니다.</p></div></div>
+<div class="exhibit"><div class="total"><span>영업이익 변화</span><strong class="down">−385.73<span>억 원</span></strong></div><div class="chart-caption">영업이익 감소 기여 <span>항목을 누르면 상세 근거를 볼 수 있어요</span></div>
+<div class="drivers">
+<details>
+<summary><span>매출총이익 감소</span><span aria-hidden="true" class="track"><i style="--size:93.07%"></i></span><b>−139.60억 <small>36.2%</small></b></summary>
+<div class="detail"><p>매출 증가로 총이익이 늘어나는 효과보다 총이익률 하락의 영향이 더 컸습니다.</p><dl class="effect"><div><dt>매출 규모 효과</dt><dd class="up">+73.49억 원</dd></div><div><dt>총이익률 변화 효과</dt><dd class="down">−213.09억 원</dd></div></dl><p class="note">두 기간 평균을 사용한 대칭분해입니다.</p></div>
+</details>
+<details>
+<summary><span>대손 관련 비용 증가</span><span aria-hidden="true" class="track"><i style="--size:76.61%"></i></span><b>−114.92억 <small>29.8%</small></b></summary>
+<div class="detail"><p>연결 주석 30의 판관비 중 대손상각비는 10.03억 원에서 124.95억 원으로 늘었습니다. 회사는 주요 거래처 충당금 추가 인식을 공시했습니다.</p></div>
+</details>
+<details>
+<summary><span>기타 판관비 증가</span><span aria-hidden="true" class="track"><i style="--size:87.47%"></i></span><b>−131.20억 <small>34.0%</small></b></summary>
+<div class="detail"><p>급여 증가 <b>81.46억 원</b>과 감가상각 증가 <b>22.17억 원</b>은 기타 판관비 증가액에 포함돼 있습니다.</p></div>
+</details>
+</div><a class="cite" href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318000714">태웅로직스 2025 사업보고서 · 연결 손익 및 주석 30 판매비와관리비</a></div>
+</section>
+<section aria-labelledby="business-title" class="chapter" id="business">
+<div class="prose"><h2 id="business-title">어느 사업에서 두드러졌나</h2><p class="scope">2024년 → 2025년 연간 · 사업표 기준</p><div class="business-callout"><span>종합물류 매출총이익률</span><strong>10.24% <span>→</span> <em>8.11%</em></strong><p>매출총이익 765.64억 → 630.63억 원</p></div></div>
+<div class="exhibit"><h3>사업표 항목별 매출총이익 변화</h3>
+<div aria-label="사업표 항목별 매출총이익 변화" class="diverging" id="business-chart" role="list"></div><p aria-live="polite" class="chart-reading" id="business-chart-reading">사업부문을 선택하면 두 해의 매출총이익을 볼 수 있어요.</p>
+<p class="note">사업표의 종합물류 총이익과 별도재무제표의 전사 총이익은 집계 범위가 다릅니다.</p>
+<a class="cite" href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318000714">태웅로직스 2025 사업보고서 · 사업의 내용 「주요품목 매출원가 등」</a></div>
+</section>
+<section class="chapter" id="receivables"><div class="prose"><h2>회수까지 1년을 넘긴 채권은 얼마나 늘었나</h2><p>2025년 말 장기 미회수 채권의 비중이 크게 높아졌습니다. 2026년 9월 말에는 매출채권 총액이 더 빠르게 늘면서 이 비중이 낮아졌지만, 1년 초과 채권 잔액은 계속 늘었습니다.</p></div><div class="exhibit"><table><caption>연결 매출채권 잔액 · 억 원, 비중은 %</caption><thead><tr><th scope="col">항목</th><th scope="col">2024년 말</th><th scope="col">2025년 말</th><th scope="col">2026년 9월 말</th></tr></thead><tbody><tr><th scope="row">매출채권 총액</th><td>1,428.70</td><td>1,466.80</td><td>2,199.52</td></tr><tr><th scope="row">1년 초과</th><td>24.27</td><td>195.31</td><td>210.43</td></tr><tr><th scope="row">1년 초과 비중</th><td>1.70%</td><td>13.32%</td><td>9.57%</td></tr><tr><th scope="row">매출채권 대손충당금</th><td>23.13</td><td>147.39</td><td>184.61</td></tr></tbody></table><p class="note">충당금은 각 시점의 예상 손실 잔액이며, 대손상각비는 해당 기간 손익에 반영된 비용입니다.</p><a class="cite" href="#source-final">태웅로직스 2025 사업보고서 · 채권 주석 / BOOST 최종 보고서 v3 pp.11, 21 (2026.9 참고값)</a></div></section>
+<section aria-labelledby="cash-title" class="chapter" id="cash">
+<div class="prose"><h2 id="cash-title">이익 회복이 현금으로 이어졌나</h2><p class="scope">2025년 1~9월 vs 2026년 1~9월 · 동일 9개월 누적 · 연결 기준</p><div class="total"><span>영업활동 현금흐름 변화</span><strong class="down">−240.71<span>억 원</span></strong></div></div>
+<div class="exhibit"><p class="legend"><span><i class="key teal"></i>영업이익</span><span><i class="key accent"></i>영업활동 현금흐름</span></p>
+<div aria-label="기간별 영업이익과 영업활동 현금흐름 비교, 단위 억 원" class="cash-chart" id="cash-chart" role="list"></div><p aria-live="polite" class="chart-reading" id="cash-chart-reading">막대를 선택하면 해당 지표의 전년 동기 대비 변화를 볼 수 있어요.</p>
+<details class="cash-detail">
+<summary>현금흐름 변화의 세부 항목</summary>
+<div class="detail"><table><caption>영업활동 현금흐름 구성 · 억 원</caption><thead><tr><th scope="col">항목</th><th scope="col">2025년 1~9월</th><th scope="col">2026년 1~9월</th><th scope="col">증감</th></tr></thead><tbody><tr><th scope="row">당기순이익</th><td>−49.66</td><td>51.56</td><td>101.22</td></tr><tr><th scope="row">비현금 비용 등 조정</th><td>269.35</td><td>372.17</td><td>102.82</td></tr><tr><th scope="row">영업자산·부채 변동</th><td>−62.56</td><td>−526.69</td><td>−464.12</td></tr><tr><th scope="row">이자·배당·법인세 현금수지</th><td>−78.09</td><td>−58.72</td><td>19.37</td></tr><tr><th scope="row">영업활동 현금흐름</th><td>79.03</td><td>−161.68</td><td>−240.71</td></tr></tbody></table><p><b>매출채권에서 차이가 가장 컸습니다.</b> 영업자산·부채 변동 안에서 매출채권 조정은 +14.66억 원에서 −511.01억 원으로 바뀌었습니다. 외상매출이 현금으로 회수되기 전까지는 이익을 인식해도 현금 유입은 늦어집니다.</p><p>2026년 상반기 영업활동 현금흐름은 −297.54억 원이었습니다. 3분기 단독으로는 +135.86억 원을 기록해 9개월 누적 유출 폭이 줄었습니다.</p></div></details>
+<a class="cite" href="#source-10">태웅로직스 2026년 3분기보고서 · 연결 현금흐름표 / BOOST 최종 보고서 v3 p.12 표 3-6</a> · <a class="cite" href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261112000238">DART · 태웅로직스 2026년 3분기보고서</a></div>
+</section>
+<h2 class="peer-heading">경쟁사 비교</h2>
+<div class="peer-spread">
+<section aria-labelledby="peers-title" class="chapter" id="peers">
+<div class="prose"><h2 id="peers-title">태웅의 하락 폭은 얼마나 컸나</h2><p class="scope">2024년 → 2025년 연간 · 영업이익률 변화</p><p class="note">비교 6개사 중 4곳에서 영업이익률이 하락했습니다. 이 중 하락 폭이 가장 컸던 한익스프레스도 −1.048%p로, 태웅(−3.709%p)과는 2.661%p 차이가 났습니다. 사업 범위와 외주 비중은 회사마다 다릅니다.</p></div>
+<div class="exhibit"><p class="legend peer-legend"><span><i class="key accent"></i>태웅로직스</span><span><i class="key dash"></i>비교 6개사 중앙값 −0.365%p</span></p>
+<div aria-label="기업별 영업이익률 변화" class="diverging" id="peers-chart" role="list"></div><p aria-live="polite" class="chart-reading" id="peers-chart-reading">기업을 선택하면 비교 6개사 중앙값과의 차이를 볼 수 있어요.</p><a class="cite" href="#source-9">BOOST 최종 보고서 v3 p.10 그림 3-3·표 3-3 / p.29 V1</a></div>
+</section>
+<section aria-labelledby="comparison-title" class="chapter" id="comparison">
+<div class="prose"><h2 id="comparison-title">한솔과의 격차는 어디서 생겼나</h2><p class="scope">2024년 → 2025년 연간 · 연결 기준 · 매출액 대비 비율</p><p><strong>왜 한솔과 비교하나?</strong> 2025년 두 회사는 매출 100원당 총이익이 약 9.02원으로 같았습니다. 원가를 뺀 뒤 출발점이 비슷해, 이후 비용이 영업이익 격차에 미친 영향을 비교하기 좋습니다.</p><p class="finding">2024년에는 태웅이 매출 100원당 영업이익을 1.47원 더 남겼습니다. 이듬해에는 한솔이 2.87원 더 남겼습니다.</p></div>
+<div class="exhibit">
+<figure class="finance-figure">
+<figcaption><strong>태웅·한솔 손익 구조</strong><span>연결 매출액 대비 비율 · 세 축 공통 0~12%</span></figcaption>
+<label class="radar-year">비교 연도 <select id="radar-year"><option>2025</option><option>2024</option></select></label>
+<div class="radar-frame"></div>
+<p class="legend"><span><i class="key accent"></i>태웅로직스 · 실선</span><span><i class="key teal"></i>한솔로지스틱스 · 점선</span></p>
+<p class="note">세 축은 매출 100원당 금액입니다. 비용 비율은 바깥쪽일수록 부담이 큽니다.</p>
+</figure>
+<table><caption>매출 100원당 손익 구조의 변화</caption><thead><tr><th scope="col">항목</th><th scope="col">태웅로직스</th><th scope="col">한솔로지스틱스</th></tr></thead><tbody><tr><th scope="row">매출총이익률</th><td>10.99 → 9.02%</td><td>8.08 → 9.02%</td></tr><tr><th scope="row">총이익과 영업이익의 차이 ÷ 매출</th><td>7.08 → 8.82%</td><td>5.64 → 5.95%</td></tr><tr><th scope="row">영업이익률</th><td>3.91 → 0.20%</td><td>2.44 → 3.07%</td></tr></tbody></table>
+<p><strong>태웅</strong>은 총이익률이 1.97%p 떨어진 데다 총이익에서 차감되는 비용 비율이 1.74%p 높아져 영업이익률이 하락했습니다.</p>
+<p><strong>한솔</strong>은 비용 비율이 0.31%p 높아졌지만 총이익률이 0.94%p 개선돼 영업이익률도 0.63%p 올랐습니다. 2025년 두 회사의 총이익률은 소수 둘째 자리까지 같아, 최종 격차는 총이익 이후의 비용에서 드러납니다.</p><a class="cite" href="#source-hansol">태웅로직스 2025 사업보고서 · 한솔로지스틱스 공식 IR / BOOST 최종 보고서 v3 p.22 표 7-4</a></div>
+</section>
+</div>
+<footer class="sources" id="sources"><details class="a-source-disclosure tgl-source-fold"><summary><span>출처와 검산</span></summary><div class="a-source-body tgl-source-body">
+<p><span>태웅로직스 기말 연구보고서 최종 v3</span>  · 2026.12, 총 31쪽 · A 분석 pp.9~12, 검산 p.8 표 2-4 및 p.29 V1</p>
+<p><a href="https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260318000714">태웅 2025 사업보고서</a> · <a href="https://ohgong.com/disclosures/20260318000714">연결 손익 및 주석 열람</a> · <a href="https://cdn.financialreports.eu/financialreports/media/filings/16266/2026/RNS/16266_rns_2026-02-25_44b65476-48ec-4d25-b547-405fec600599.html">2월 25일 손익구조 변동 공시</a> · <a href="https://www.hansollogistics.com/investment/financial">한솔로지스틱스 공식 IR</a></p>
+<ul>
+<li id="source-final">TAEWOONG_TEAM_DATA_FINAL.zip · 01_A_COMPANY/analysis_results/deep의 A_BAD_DEBT_WORKING_CAPITAL, A_SEGMENT_PROFITABILITY, A_PEER_COST_MARGIN_COMPARISON CSV. 9개월 현금흐름은 연결 현금흐름표와 주석 36, 3분기 단독 금액은 9개월 누적에서 상반기를 차감했습니다.</li><li id="source-5">연결 포괄손익계산서의 매출과 원가로 증가율을 재계산했습니다. 매출 +7.04%, 매출원가 +9.41%입니다. 영업이익률 상대 감소율은 연결 원 단위 금액으로 계산했습니다. [1 − (2,249,987,075 ÷ 1,117,280,899,434) ÷ (40,823,079,725 ÷ 1,043,843,729,660)] × 100 = 94.85%입니다.</li>
+<li id="source-67">연결 손익 및 주석 30 기준으로 계산한 세 항목의 표시 합계는 −385.72억 원입니다. 연결 영업이익 감소액 −385.73억 원과 0.01억 원 차이는 항목별 반올림에 따릅니다. 규모 효과와 총이익률 효과의 합은 −139.60억 원입니다.</li>
+<li id="source-hansol">태웅·한솔 모두 해당 연도 연결 매출을 분모로 사용했습니다. 총이익과 영업이익 차이의 비율은 각각 8.8194%, 5.9534%입니다. 판관비 증가 기여 63.8%는 태웅 연결 판관비 증가액을 연결 영업이익 감소액으로 나눈 값입니다. 연간 금액은 3월 사업보고서 기준이며 2월 공시는 회사 설명에만 사용했습니다.</li>
+<li id="source-8">사업보고서의 품목별 매출액에서 매출원가를 차감했습니다. 종합물류 총이익 변화는 630.63 − 765.64 = −135.01억 원입니다.</li>
+<li id="source-9">BOOST 최종 보고서 v3 p.10 그림 3-3·표 3-3, p.29 V1 · 비교 6개사의 가운데 두 값 −0.486%p, −0.244%p의 평균은 −0.365%p입니다.</li>
+<li id="source-10">태웅로직스 2026년 3분기보고서 연결 현금흐름표 및 BOOST 최종 보고서 v3 p.12 그림 3-4·표 3-6 · 영업활동 현금흐름 변화는 −161.68 − 79.03 = −240.71억 원입니다.</li>
+</ul>
+<p class="note">태웅 연간 손익·판관비·품목별 총이익은 태웅로직스 2025 사업보고서, 한솔 손익은 한솔로지스틱스 공식 IR 기준입니다. 비교기업은 각사의 FY2020~2025 사업보고서 및 2026 분기·반기보고서(DART), 상세 분석은 TAEWOONG_TEAM_DATA_FINAL.zip의 A 분석자료 및 BOOST 최종 보고서 v3 pp.9~12·22, p.29 V1에 근거합니다. 2026.9 채권·충당금은 보고서 p.21의 참고값이며 원공시 대조는 완료되지 않았습니다.</p>
+</div></details></footer>
+</main>
+</div></section><script id="tgl-code-A" type="text/plain">(()=>{const page=document.getElementById("tgl-page-A");const localId=id=>page.querySelector("#"+CSS.escape(id));
+
+const chartDetails = {
+  "CJ대한통운": "2024년 영업이익률 4.38% / 2025년 영업이익률 4.14%",
+  "한익스프레스": "2024년 영업이익률 0.47% / 2025년 영업이익률 -0.57%",
+  "한진": "2024년 영업이익률 3.32% / 2025년 영업이익률 3.66%",
+  "한솔로지스틱스": "2024년 영업이익률 2.44% / 2025년 영업이익률 3.07%",
+  "인터지스": "2024년 영업이익률 3.40% / 2025년 영업이익률 2.79%",
+  "KCTC": "2024년 영업이익률 4.42% / 2025년 영업이익률 3.93%",
+  "태웅로직스": "2024년 영업이익률 3.91% / 2025년 영업이익률 0.20%",
+  "종합물류": "2024년 매출 7,473.38억 원, 총이익률 10.24% / 2025년 매출 7,775.14억 원, 총이익률 8.11%",
+  "종속법인": "2024년 매출 4,099.99억 원, 총이익률 10.99% / 2025년 매출 4,786.42억 원, 총이익률 9.46%",
+  "연결조정": "2024년 매출 -1,134.94억 원 (연결 내부거래 조정) / 2025년 매출 -1,388.75억 원 (연결 내부거래 조정)",
+  "사업표 합계": "2024년 매출 10,438.44억 원, 총이익률 10.99% / 2025년 매출 11,172.81억 원, 총이익률 9.02%",
+  "연결손익계산서 차이": "2024년 매출 -0.00억 원, 총이익률 179.71% / 2025년 매출 0.00억 원, 총이익률 133.87%"
+};
+const businessChanges = [
+  { label: "종합물류", value: -135.01, highlight: true, from: 765.64, to: 630.63 },
+  { label: "종속법인", value: 2.13, from: 450.43, to: 452.56 },
+  { label: "연결조정", value: -6.72, from: -68.59, to: -75.31 },
+];
+
+const peerChanges = [
+  { label: "태웅로직스", value: -3.709, highlight: true },
+  { label: "한익스프레스", value: -1.048 },
+  { label: "인터지스", value: -0.616 },
+  { label: "KCTC", value: -0.486 },
+  { label: "CJ대한통운", value: -0.244 },
+  { label: "한진", value: 0.341 },
+  { label: "한솔로지스틱스", value: 0.626 },
+];
+
+const cashPeriods = [
+  { label: "2025년 1~9월", operatingProfit: 55.15, operatingCash: 79.03 },
+  { label: "2026년 1~9월", operatingProfit: 222.46, operatingCash: -161.68 },
+];
+
+// 증감값의 부호와 표시 자릿수를 통일한다.
+
+function signed(value, digits) {
+  return (value < 0 ? "−" : "+") + Math.abs(value).toFixed(digits);
+}
+
+// 차트 행을 클릭하면 상세 해설을 갱신한다.
+
+function bindChart(id, describe) {
+  const chart = localId(id);
+  const reading = localId(id + "-reading");
+  const buttons = chart.querySelectorAll("button");
+  buttons.forEach((button, index) => {
+    button.addEventListener("click", () => {
+      buttons.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+      reading.textContent = describe(index);
+    });
+  });
+}
+
+// 영점 기준 좌우 막대와 비교군 중앙값을 표시한다.
+
+function drawDiverging(id, rows, { min, max, digits, unit, median }) {
+  const position = value => (value - min) / (max - min) * 100;
+  const zero = position(0);
+  localId(id).innerHTML = rows.map(({ label, value, highlight }) => {
+    const edge = position(value);
+    const color = highlight ? "accent" : value > 0 ? "teal" : "";
+    const medianLine = median === undefined ? "" :
+      '<i class="median" style="left:' + position(median) + '%"></i>';
+    return '<div role="listitem"><button type="button" aria-pressed="false" class="chart-row ' + (highlight ? 'highlight' : '') + '">' +
+      '<span>' + label + '</span><span class="plot" aria-hidden="true">' +
+      '<i class="zero" style="left:' + zero + '%"></i>' + medianLine +
+      '<i class="bar ' + color + (value < 0 ? ' negative' : '') + '" style="left:' + Math.min(zero, edge) +
+      '%;width:' + Math.abs(edge - zero) + '%"></i></span><strong class="' +
+      (highlight ? 'down' : value > 0 ? 'up' : '') + '">' +
+      signed(value, digits) + unit + '</strong></button></div>';
+  }).join("");
+  bindChart(id, index => {
+    const row = rows[index];
+    if (median === undefined) {
+      return row.label + " 매출총이익 · 2024년 " + row.from.toFixed(2) + "억 원 → 2025년 " +
+        row.to.toFixed(2) + "억 원 (변화 " + signed(row.value, 2) + "억 원). " + chartDetails[row.label];
+    }
+    const gap = row.value - median;
+    return row.label + " 영업이익률 변화 " + signed(row.value, 3) + "%p · 비교 6개사 중앙값보다 " +
+      Math.abs(gap).toFixed(3) + "%p " + (gap > 0 ? "높습니다." : "낮습니다.") + " " + chartDetails[row.label];
+  });
+}
+
+drawDiverging("business-chart", businessChanges, {
+  min: -145, max: 15, digits: 2, unit: "억",
+});
+drawDiverging("peers-chart", peerChanges, {
+  min: -4, max: 1, digits: 3, unit: "%p", median: -0.365,
+});
+
+const chartTop = value => (270 - value) / 480 * 100;
+const cashGrid = [200, 100, 0, -100, -200].map(value =>
+  '<i class="' + (value === 0 ? 'zero' : '') + '" style="top:' + chartTop(value) +
+  '%"><span>' + value + '</span></i>'
+).join("");
+const cashGroups = cashPeriods.map(({ label, operatingProfit, operatingCash }) => {
+  const columns = [operatingProfit, operatingCash].map((value, index) =>
+    '<button type="button" aria-pressed="false" aria-label="' + label + ' ' + (index === 0 ? '영업이익' : '영업활동 현금흐름') + ' ' + signed(value, 2) + '억 원" class="cash-bar ' + (value < 0 ? 'negative' : '') + '" style="' +
+    (index === 0 ? 'right:51%' : 'left:51%') + ';top:' + chartTop(Math.max(value, 0)) +
+    '%;height:' + Math.abs(chartTop(0) - chartTop(value)) + '%"><b>' +
+    signed(value, 2) + '억</b></button>'
+  ).join("");
+  const comparison = label + ", 영업이익 " + signed(operatingProfit, 2) +
+    "억 원, 영업활동 현금흐름 " + signed(operatingCash, 2) + "억 원";
+  return '<div class="cash-group" role="listitem" aria-label="' + comparison +
+    '"><div class="cash-area">' + columns +
+    '</div><span aria-hidden="true">' + label + '</span></div>';
+}).join("");
+localId("cash-chart").innerHTML =
+  '<div class="cash-axis" aria-hidden="true">' + cashGrid + '</div>' + cashGroups;
+
+bindChart("cash-chart", index => {
+  const isProfit = index % 2 === 0;
+  const metric = isProfit ? "operatingProfit" : "operatingCash";
+  const selected = cashPeriods[Math.floor(index / 2)];
+  const delta = cashPeriods[1][metric] - cashPeriods[0][metric];
+  return selected.label + " " + (isProfit ? "영업이익" : "영업활동 현금흐름") + " " +
+    signed(selected[metric], 2) + "억 원 · 2025년 대비 2026년 동일 9개월 변화 " + signed(delta, 2) + "억 원. " + (isProfit ? "같은 기간 영업활동 현금흐름은 " + signed(selected.operatingCash, 2) + "억 원입니다." : ["상반기 +213.87억 원에서 3분기 단독 −134.84억 원이 더해졌습니다.", "상반기 −297.54억 원에서 3분기 단독 +135.86억 원만큼 회복됐습니다."][Math.floor(index / 2)]);
+});
+
+// 스크롤에 따른 보고서 진행 상태를 갱신한다.
+
+function setupReportMotion() {
+  const progress = page.querySelector(".reading-progress");
+  let scheduled = false;
+  // 현재 스크롤 비율을 진행 표시줄에 반영한다.
+  function paintProgress() {
+    const distance = document.documentElement.scrollHeight - window.innerHeight;
+    const fraction = distance > 0 ? Math.min(1, Math.max(0, window.scrollY / distance)) : 0;
+    progress.style.transform = "scaleX(" + fraction + ")";
+    scheduled = false;
+  }
+  // 스크롤 이벤트를 프레임 단위로 묶는다.
+  function scheduleProgress() {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(paintProgress);
+  }
+  window.addEventListener("scroll", scheduleProgress, { passive: true });
+  window.addEventListener("resize", scheduleProgress);
+  if ("ResizeObserver" in window) new ResizeObserver(scheduleProgress).observe(document.body);
+  paintProgress();
+
+  if (!("IntersectionObserver" in window)) return;
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add("entered-view");
+      observer.unobserve(entry.target);
+    }
+  });
+  page.querySelectorAll(".prose, .margin-summary, .exhibit").forEach(item => observer.observe(item));
+}
+setupReportMotion();
+
+// 태웅·한솔의 연도별 손익 구조를 레이더로 비교한다.
+
+function renderPeerRadar() {
+  const year = page.querySelector("#radar-year");
+  const rows = Array.from(page.querySelectorAll("#comparison tbody tr"));
+  const axisNames = ["매출총이익률", "총이익 이후 비용 비율", "영업이익률"];
+  const point = (axis, value) => {
+    const angle = axis * Math.PI * 2 / 3 - Math.PI / 2;
+    return [195 + Math.cos(angle) * value * 9, 142 + Math.sin(angle) * value * 9];
+  };
+  const points = values => values.map((value, axis) => point(axis, value).join(",")).join(" ");
+  const grid = [3, 6, 9, 12].map(level =>
+    `<polygon class="grid-line" points="${points([level, level, level])}"/>
+     <text class="axis-label" x="201" y="${point(0, level)[1] - 3}">${level}%</text>`
+  ).join("");
+  const axes = axisNames.map((name, axis) => {
+    const [x, y] = point(axis, 12);
+    const labelX = [195, 275, 105][axis];
+    return `<line class="grid-line" x1="195" y1="142" x2="${x}" y2="${y}"/>
+      <text x="${labelX}" y="${axis === 0 ? 17 : 222}" text-anchor="middle">${name}</text>`;
+  }).join("");
+  // 선택한 연도의 레이더 도형을 다시 그린다.
+  function drawYear() {
+    const position = year.value === "2024" ? 0 : 1;
+    const series = [["태웅로직스", "var(--accent)", ""], ["한솔로지스틱스", "var(--blue)", 'stroke-dasharray="5 3"']];
+    const traces = series.map(([company, color, dash], index) => {
+      const values = rows.map(row => parseFloat(row.cells[index + 1].textContent.split("→")[position]));
+      const dots = values.map((value, axis) => {
+        const [x, y] = point(axis, value);
+        return `<circle cx="${x}" cy="${y}" r="3.5" fill="${color}"><title>${company} ${axisNames[axis]} ${value.toFixed(2)}%</title></circle>`;
+      }).join("");
+      return `<polygon points="${points(values)}" fill="${color}" fill-opacity=".14" stroke="${color}" stroke-width="2.5" ${dash}/>${dots}`;
+    }).join("");
+    page.querySelector(".radar-frame").innerHTML = `<svg viewBox="0 0 390 232" role="img" aria-label="${year.value}년 태웅로지스와 한솔로지스틱스 손익 구조 레이더. 실제 수치는 아래 비교표 참조.">${grid}${axes}${traces}</svg>`;
+  }
+  year.addEventListener("change", drawYear);
+  drawYear();
+}
+
+renderPeerRadar();
+
+const reportLinks = page.querySelectorAll(".report-nav a");
+// 주소의 해시값과 현재 목차 항목을 연결한다.
+function markReportLocation() {
+  const current = (window.location.hash.startsWith("#A/") ? "#" + window.location.hash.slice(3) : "#summary");
+  reportLinks.forEach(link => {
+    if (link.hash === current) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  });
+}
+window.addEventListener("hashchange", markReportLocation);
+markReportLocation();
+
+
+})();</script><script>// A 단독 화면: 공통 메뉴 대신 A 내부 목차만 연결한다.
+(() => {
+  const page = document.getElementById('tgl-page-A');
+  const header = document.querySelector('.tgl-shell');
+  const updateHeight = () => document.documentElement.style.setProperty('--tgl-header-height', header.getBoundingClientRect().height + 'px');
+  new ResizeObserver(updateHeight).observe(header);
+  updateHeight();
+  const code = document.createElement('script');
+  code.textContent = document.getElementById('tgl-code-A').textContent;
+  document.body.appendChild(code);
+  function scrollToSection() {
+    const hash = decodeURIComponent(location.hash.slice(1));
+    const id = hash.startsWith('A/') ? hash.slice(2) : hash;
+    if (!id || id === 'A') { window.scrollTo(0, 0); return; }
+    const target = page.querySelector('#' + CSS.escape(id));
+    if (!target) return;
+    const disclosure = target.closest('details') || target.querySelector('details');
+    if (disclosure) disclosure.open = true;
+    target.scrollIntoView({ block: 'start' });
+  }
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a');
+    if (!link) return;
+    const href = link.getAttribute('href');
+    if (link.dataset.tgl === 'A') { event.preventDefault(); location.hash = 'A'; window.scrollTo(0, 0); }
+    else if (page.contains(link) && href && href.startsWith('#') && href.length > 1) {
+      event.preventDefault();
+      const next = 'A/' + href.slice(1);
+      if (location.hash === '#' + next) scrollToSection(); else location.hash = next;
+    }
+  });
+  window.addEventListener('hashchange', scrollToSection);
+  if (location.hash) requestAnimationFrame(scrollToSection);
+})();</script><script id="tgl-a-toc-follow">(()=>{const p=document.getElementById('tgl-page-A'), links=[...p.querySelectorAll('.report-nav a')];function sync(){if(p.hidden)return;const y=document.querySelector('.tgl-shell').getBoundingClientRect().bottom+(innerWidth<=1050?80:45);let chosen=links[0];for(const a of links){const t=p.querySelector(a.getAttribute('href'));if(t&&t.getBoundingClientRect().top<=y)chosen=a;}links.forEach(a=>{if(a===chosen)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});}window.addEventListener('scroll',sync,{passive:true});window.addEventListener('hashchange',()=>requestAnimationFrame(()=>requestAnimationFrame(sync)));window.addEventListener('resize',sync);sync();})();</script>
+</body></html>
