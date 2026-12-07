@@ -4,7 +4,7 @@ const {chromium}=await import(pathToFileURL(path.resolve('.performance/tools/nod
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 import assert from 'node:assert/strict';
-const results={environment:{date:new Date().toISOString(),node:process.version,viewport:{width:1600,height:900},network:'loopback, no throttling',authentication:'local Supabase Auth protocol fixture; no production credentials',completion:'Approximate readiness: document load + active section + C canvas presence + two animation frames + CSS animations finished + 100ms without instrumented Canvas2D calls on visible canvases; does not guarantee completion of every chart or deferred render'},runs:[],regression:[]};
+const results={environment:{date:new Date().toISOString(),node:process.version,viewport:{width:1600,height:900},network:'loopback, no throttling',authentication:'local Supabase Auth protocol fixture; no production credentials',order:'baseline 5 / candidate 5 / candidate 5 / baseline 5, sequential',documentMetricsScope:'paint and navigation describe the initial document; longTasks are cumulative while that document is retained, not per-transition metrics',completion:'Approximate readiness: document load + active section + C canvas presence + two animation frames + CSS animations finished + 100ms without instrumented Canvas2D calls on visible canvases; does not guarantee completion of every chart or deferred render'},runs:[],regression:[]};
 const sha=x=>crypto.createHash('sha256').update(x).digest('hex');
 async function ready(page,part){
  await page.waitForURL(u=>u.pathname==='/protected/'+part.toLowerCase());
@@ -41,7 +41,7 @@ async function fingerprint(frame,part){
 }
 (async()=>{
  const browser=await chromium.launch({channel:'chrome',headless:true});results.environment.chrome=browser.version();
- for (const [label,port] of [['baseline',4320],['candidate',4321]]){
+ for (const [label,port,offset] of [['baseline',4320,0],['candidate',4321,0],['candidate',4321,5],['baseline',4320,5]]){
   const context=await browser.newContext({viewport:results.environment.viewport});
   await context.addInitScript(()=>{
    window.__canvasDraws=new WeakMap();
@@ -64,9 +64,9 @@ async function fingerprint(frame,part){
   // Isolate external market providers; exact same deterministic responses in both builds.
   await page.route('**/api/market/*',route=>route.fulfill({status:502,contentType:'application/json',body:JSON.stringify({success:false,data:null,source:'local fixture',fetchedAt:null,error:'Local comparison: external market service isolated'})}));
   await login(page,base);
-  for(let repeat=0;repeat<10;repeat++){
+  for(let repeat=offset;repeat<offset+5;repeat++){
    // A fresh authenticated browser context is not needed: report cold starts are produced by leaving analysis.
-   if(repeat)await page.locator('a[href="/protected/executive"]').first().click();
+   if(repeat>offset)await page.locator('a[href="/protected/executive"]').first().click();
    for(const [from,to]of [['main','A'],['A','B'],['B','C'],['C','D'],['D','A']]){
     const requestsBefore=reportRequests;const started=performance.now();
     await page.locator('a[href="/protected/'+to.toLowerCase()+'"]').first().click();
@@ -79,7 +79,7 @@ async function fingerprint(frame,part){
     }
    }
   }
-  await Promise.all(responses);results[label]={reportRequests,reportBodyBytes:reportBytes,pageErrors:errors};
+  await Promise.all(responses);results[label]??={reportRequests:0,reportBodyBytes:0,pageErrors:[]};results[label].reportRequests+=reportRequests;results[label].reportBodyBytes+=reportBytes;results[label].pageErrors.push(...errors);
   console.log(label,JSON.stringify(results[label]));
   await context.close();
  }

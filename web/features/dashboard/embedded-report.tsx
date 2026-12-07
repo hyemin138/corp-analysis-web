@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { reportDestination, reportHash, reportTitles, type ReportPart } from "@/lib/report-navigation";
 
@@ -15,18 +15,49 @@ export function EmbeddedReport() {
   const frame = useRef<HTMLIFrameElement>(null);
   const loaded = useRef(false);
   const initialSrc = useRef("/api/dashboard-report#" + encodeURIComponent(hash));
+  const [recovery, setRecovery] = useState(0);
 
-  const synchronize = useCallback(() => {
+  const synchronize = useCallback((recoverOnFailure = true) => {
     const target = frame.current?.contentWindow;
     if (!loaded.current || !target) return;
     const expected = "#" + encodeURIComponent(hash);
-    if (target.location.hash !== expected) {
-      // replace는 iframe 전용 뒤로가기 항목을 추가하지 않는다.
-      target.location.replace("/api/dashboard-report" + expected);
+    try {
+      // HTTP 오류 문서나 브라우저 네트워크 오류 화면에는 보고서가 없다.
+      if (!target.document.getElementById("tgl-page-A")) throw new Error("Report unavailable");
+      if (target.location.hash !== expected) {
+        // replace는 iframe 전용 뒤로가기 항목을 추가하지 않는다.
+        target.location.replace("/api/dashboard-report" + expected);
+      }
+    } catch {
+      // 오류 화면은 다른 출처일 수 있다. 다음 이동에서만 다시 요청하며 자동 재시도하지 않는다.
+      if (recoverOnFailure) {
+        loaded.current = false;
+        initialSrc.current = "/api/dashboard-report" + expected;
+        setRecovery((current) => current + 1);
+      }
     }
   }, [hash]);
 
-  useEffect(synchronize, [synchronize]);
+  useEffect(() => synchronize(), [synchronize]);
+
+  useEffect(() => {
+    let lastRefresh = 0;
+    function verifySession() {
+      if (Date.now() - lastRefresh < 250) return;
+      lastRefresh = Date.now();
+      // 다른 탭 로그아웃 후 이력 복원에서도 기존 서버 인증을 다시 통과한다.
+      router.refresh();
+    }
+    function onVisibility() { if (!document.hidden) verifySession(); }
+    window.addEventListener("popstate", verifySession);
+    window.addEventListener("focus", verifySession);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      window.removeEventListener("popstate", verifySession);
+      window.removeEventListener("focus", verifySession);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, [router]);
 
   useEffect(() => {
     function onNavigation(event: MessageEvent) {
@@ -43,10 +74,15 @@ export function EmbeddedReport() {
   }, [router]);
 
   return <iframe
+    key={recovery}
     ref={frame}
     title={reportTitles[part]}
     src={initialSrc.current}
-    onLoad={() => { loaded.current = true; synchronize(); }}
+    onLoad={(event) => {
+      if (event.currentTarget !== frame.current) return;
+      loaded.current = true;
+      synchronize(false);
+    }}
     className="boost-report-frame block w-full min-w-0 border-0"
     style={{ height: "max(560px, calc(100dvh - 105px))", background: "#fcf5f3" }}
   />;

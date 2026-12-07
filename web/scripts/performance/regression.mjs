@@ -32,6 +32,17 @@ const series=(ids)=>ids.map((id,j)=>({id,label:id,unit:id==='KCCI'?'pt':'fixture
   const downloadWait=page.waitForEvent('download');await oil.getByRole('button',{name:'전체 관측값 CSV'}).click();const download=await downloadWait;const stream=await download.createReadStream();let csv='';for await(const chunk of stream)csv+=chunk;assert.ok(csv.includes('RWTC'));assert.equal(csv.trim().split(/\r?\n/).length,366);pass(channel+': main CSV preserves 365 observations');
   failOil=true;await oil.getByRole('button',{name:'새로고침'}).click();await oil.getByRole('alert').waitFor();failOil=false;await oil.getByRole('button',{name:'새로고침'}).click();await oil.getByRole('alert').waitFor({state:'detached'});pass(channel+': network failure and explicit refresh recovery');
   await page.goto(base+'/protected/admin');await page.waitForURL('**/protected/executive');pass(channel+': user cannot open admin route');
+  for(const failure of ['abort','500']){
+   await page.goto(base+'/protected/executive');let attempts=0;
+   const failFirst=route=>{attempts++;if(attempts===1)return failure==='abort'?route.abort('connectionfailed'):route.fulfill({status:500,contentType:'text/html',body:'fixture report failure'});return route.continue();};
+   await page.route('**/api/dashboard-report',failFirst);
+   const failedResponse=failure==='abort'?page.waitForEvent('requestfailed',r=>new URL(r.url()).pathname==='/api/dashboard-report'):page.waitForResponse(r=>new URL(r.url()).pathname==='/api/dashboard-report'&&r.status()===500);
+   await page.locator('a[href="/protected/a"]').first().click();await failedResponse;await page.waitForTimeout(250);
+   assert.equal(attempts,1,'a failed report does not automatically retry');
+   await page.locator('a[href="/protected/b"]').first().click();await ready(page,'B');assert.equal(attempts,2);assert.equal(await page.locator('.boost-header').count(),1);
+   await page.unroute('**/api/dashboard-report',failFirst);pass(channel+': report '+failure+' recovers on next navigation without crash or retry loop');
+  }
+  await page.goto(base+'/protected/executive');
   await page.locator('a[href="/protected/a"]').first().click();let f=await ready(page,'A');
   const origin=await f.evaluate(()=>performance.timeOrigin);const id=await f.evaluate(()=>{window.__testDocumentId=crypto.randomUUID();return window.__testDocumentId;});
   for(const part of ['B','C','D','A']){await page.locator('a[href="/protected/'+part.toLowerCase()+'"]').first().click();f=await ready(page,part);assert.equal(await f.evaluate(()=>window.__testDocumentId),id);}
@@ -65,6 +76,9 @@ const series=(ids)=>ids.map((id,j)=>({id,label:id,unit:id==='KCCI'?'pt':'fixture
   }
   await page.locator('a[href="/protected/account"]').click();await page.getByRole('heading',{name:'마이페이지 · 설정'}).waitFor();assert.equal(await page.locator('iframe').count(),0);pass(channel+': account page unmounts report');
   await page.getByRole('button',{name:'로그아웃',exact:true}).click();await page.waitForURL('**/auth/login');assert.equal((await context.request.get(base+'/api/dashboard-report')).status(),401);pass(channel+': logout clears authenticated report access');
+  await login(page,base);await page.locator('a[href="/protected/a"]').first().click();await ready(page,'A');await page.locator('a[href="/protected/b"]').first().click();await ready(page,'B');
+  await context.clearCookies();await page.goBack();await page.waitForURL('**/auth/login');assert.equal(await page.locator('iframe').count(),0);pass(channel+': history restore revalidates after another tab removes session');
+  await login(page,base);await page.locator('a[href="/protected/a"]').first().click();await ready(page,'A');await context.clearCookies();await page.evaluate(()=>window.dispatchEvent(new Event('focus')));await page.waitForURL('**/auth/login');assert.equal(await page.locator('iframe').count(),0);pass(channel+': focus revalidates removed session');
   await login(page,base,'admin');assert.ok(await page.locator('a[href="/protected/admin"]').count());pass(channel+': admin login and menu; member operations not tested');
   await page.getByRole('button',{name:'Logout',exact:true}).click();await page.waitForURL('**/auth/login');await login(page,base);assert.equal(await page.locator('a[href="/protected/admin"]').count(),0);pass(channel+': account switch isolates role');
   await browser.close();
