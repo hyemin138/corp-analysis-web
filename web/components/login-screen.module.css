@@ -1,0 +1,262 @@
+/* BOOST 로그인 및 회원가입 디자인
+ * 입력: 인증 화면 컴포넌트, 역할별 이미지
+ * 출력: 인증 화면 CSS
+ * 주의: 사용자와 관리자 테마 및 반응형 규칙을 유지한다.
+ */
+.screen {
+  --accent: #ae3326;
+  --ink: #242532;
+  --muted: #686a74;
+  --paper: #faf0ed;
+  --shape: #f1dbd6;
+  box-sizing: border-box;
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 48px clamp(24px, 8.8vw, 136px);
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: inherit;
+}
+.user { color-scheme: light; }
+.admin {
+  color-scheme: light;
+  --accent: #25283a;
+  --ink: #242532;
+  --muted: #686d7a;
+  --paper: #edf0f6;
+  --shape: #dce4ef;
+}
+.screen::before, .screen::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: 0;
+  background: var(--shape);
+}
+.screen::before {
+  opacity: .24;
+  clip-path: polygon(0 28%, 29% 4%, 60% 30%, 100% 10%, 100% 39%, 43% 69%, 0 42%);
+}
+.screen::after {
+  opacity: .27;
+  clip-path: polygon(0 79%, 37% 48%, 100% 75%, 100% 93%, 80% 100%, 27% 72%, 0 100%);
+}
+.layout {
+  width: 100%;
+  max-width: 1264px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(340px, 526px);
+  align-items: center;
+  gap: clamp(40px, 8.6vw, 132px);
+}
+.visual {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-self: stretch;
+  position: relative;
+}
+.intro { padding-left: 24px; padding-top: 8px; }
+.brand { display: flex; align-items: center; gap: 14px; }
+.mark {
+  flex: none;
+  width: 37px;
+  height: 37px;
+  background: #ae3326;
+  border-radius: 7px 19px 7px 19px;
+}
+.brand strong {
+  display: block;
+  font-size: 25px;
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: .035em;
+}
+.brand small {
+  display: block;
+  margin-top: 2px;
+  font-size: 14px;
+  color: #88868e;
+}
+.tagline {
+  margin: 22px 0 0;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--muted);
+  word-break: keep-all;
+}
+.art {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  margin: 36px auto 0;
+  /* 일러스트 외곽 배경만 자연스럽게 연결한다. */
+  mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent),
+              linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent);
+  mask-composite: intersect;
+}
+.formArea { width: 100%; max-width: 526px; justify-self: end; }
+.card {
+  box-sizing: border-box;
+  background: #fff;
+  color: var(--ink);
+  padding: clamp(30px, 3.9vw, 60px);
+  border: 1px solid #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 18px 54px #2730440d, 0 4px 16px #27304405;
+}
+.card h1 {
+  margin: 0;
+  font-size: clamp(25px, 2.1vw, 32px);
+  line-height: 1.35;
+  font-weight: 750;
+  letter-spacing: -.045em;
+  word-break: keep-all;
+}
+.description {
+  margin: 9px 0 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+  word-break: keep-all;
+}
+.adminBadge {
+  display: inline-block;
+  margin-bottom: 9px;
+  background: #25283a;
+  color: #f5a49a;
+  border-radius: 4px;
+  padding: 5px 11px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .13em;
+}
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 24px 0 24px;
+  border-bottom: 1px solid #dedee3;
+}
+.tabs a {
+  display: block;
+  text-align: center;
+  color: #85858e;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  padding: 12px 4px;
+  border-bottom: 3px solid transparent;
+}
+.tabs a.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 700; }
+.tabs a:hover { color: var(--accent); }
+.notice {
+  margin: 0 0 23px;
+  padding: 15px;
+  border-radius: 9px;
+  background: #edf1f6;
+  color: #48566e;
+  font-size: 13px;
+  line-height: 1.6;
+  word-break: keep-all;
+}
+.form { display: grid; gap: 22px; }
+.field { display: grid; min-width: 0; gap: 8px; }
+.field label { font-size: 14px; font-weight: 650; }
+.field label span { color: #ae3326; }
+.field input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: 54px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  padding: 0 16px;
+  background: #f0f0f2;
+  color: #242532;
+  font: inherit;
+  font-size: 15px;
+}
+.field input::placeholder { color: #91929d; }
+.field input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  background: #fff;
+}
+.password { position: relative; }
+.password input { padding-right: 70px; }
+.password button {
+  position: absolute;
+  inset: 0 0 0 auto;
+  padding: 0 16px;
+  font-size: 13px;
+  color: #686a77;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.recovery { display: flex; justify-content: flex-end; font-size: 13px; margin-top: -1px; }
+.recovery a, .signup a { color: var(--accent); font-weight: 650; text-decoration: none; }
+.recovery a:hover, .signup a:hover { text-decoration: underline; }
+.submit {
+  width: 100%;
+  height: 52px;
+  background: var(--accent);
+  color: #fff;
+  border: 0;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: filter .15s;
+}
+.submit:hover:not(:disabled) { filter: brightness(.92); }
+.submit:disabled { opacity: .55; cursor: not-allowed; }
+.card button:focus-visible, .card a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.signup { margin: 0; text-align: center; color: var(--muted); font-size: 13px; line-height: 1.7; word-break: keep-all; }
+.error { color: #b52726; font-size: 13px; line-height: 1.6; }
+.demo {
+  margin-top: 20px;
+  padding: 12px;
+  border-radius: 6px;
+  background: #f6f6f7;
+  color: #62636e;
+  font-size: 12px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 801px) and (max-width: 1150px) {
+  .screen { padding-inline: 5vw; }
+  .layout { gap: 5vw; grid-template-columns: minmax(0, 1fr) minmax(340px, 440px); }
+  .intro { padding-left: 0; }
+}
+@media (max-width: 800px) {
+  .screen { padding: 28px 20px; }
+  .layout { grid-template-columns: minmax(0, 1fr); max-width: 526px; gap: 16px; }
+  .visual { align-items: center; }
+  .intro { padding: 0; display: grid; justify-items: center; }
+  .tagline { margin-top: 12px; text-align: center; font-size: 15px; }
+  .art { max-width: 250px; margin: 8px auto 0; }
+  .formArea { justify-self: center; }
+  .card { padding: 28px; }
+}
+@media (max-width: 380px) {
+  .screen { padding-inline: 14px; }
+  .card { padding: 23px 18px; }
+}
+
+/* 회원가입은 로그인과 같은 디자인을 사용한다. */
+.registerCard { padding-block: clamp(28px, 3.2vw, 48px); }
+.registerCard .form { gap: 16px; }
+.registerCard .field input { height: 48px; }
+.registerCard .notice { margin: 0; }
+.actionLink { display:flex;align-items:center;justify-content:center;margin-top:24px;text-decoration:none; }
