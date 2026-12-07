@@ -10,7 +10,7 @@
       },
       "network": "loopback, no throttling",
       "authentication": "local Supabase Auth protocol fixture; no production credentials",
-      "completion": "document load + active section + charts + two animation frames + CSS animations finished + visible canvas drawing quiet for 100ms",
+      "completion": "Approximate readiness: document load + active section + C canvas presence + two animation frames + CSS animations finished + 100ms without instrumented Canvas2D calls on visible canvases; does not guarantee completion of every chart or deferred render",
       "chrome": "158.0.8127.108"
     },
     "runs": [

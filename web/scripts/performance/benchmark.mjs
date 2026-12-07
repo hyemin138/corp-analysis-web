@@ -4,7 +4,7 @@ const {chromium}=await import(pathToFileURL(path.resolve('.performance/tools/nod
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 import assert from 'node:assert/strict';
-const results={environment:{date:new Date().toISOString(),node:process.version,viewport:{width:1600,height:900},network:'loopback, no throttling',authentication:'local Supabase Auth protocol fixture; no production credentials',completion:'document load + active section + charts + two animation frames + CSS animations finished + visible canvas drawing quiet for 100ms'},runs:[],regression:[]};
+const results={environment:{date:new Date().toISOString(),node:process.version,viewport:{width:1600,height:900},network:'loopback, no throttling',authentication:'local Supabase Auth protocol fixture; no production credentials',completion:'Approximate readiness: document load + active section + C canvas presence + two animation frames + CSS animations finished + 100ms without instrumented Canvas2D calls on visible canvases; does not guarantee completion of every chart or deferred render'},runs:[],regression:[]};
 const sha=x=>crypto.createHash('sha256').update(x).digest('hex');
 async function ready(page,part){
  await page.waitForURL(u=>u.pathname==='/protected/'+part.toLowerCase());
