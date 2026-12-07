@@ -2,7 +2,7 @@
   "scope": "local production comparison and separate read-only production baseline; no deployment performed",
   "benchmark": {
     "environment": {
-      "date": "2026-12-07T10:26:35.039Z",
+      "date": "2026-12-07T10:42:10.378Z",
       "node": "v24.19.0",
       "viewport": {
         "width": 1600,
@@ -20,29 +20,29 @@
         "label": "baseline",
         "repeat": 0,
         "scenario": "main→A",
-        "durationMs": 1077.0915000000002,
+        "durationMs": 1089.2114,
         "reportRequests": 1,
-        "timeOrigin": 1796639196201,
-        "heap": 12381177,
+        "timeOrigin": 1796640131427.5,
+        "heap": 12402178,
         "dom": 1994,
         "paint": [
           {
             "name": "first-paint",
-            "startTime": 204
+            "startTime": 208
           },
           {
             "name": "first-contentful-paint",
-            "startTime": 204
+            "startTime": 208
           }
         ],
         "longTasks": [
           {
-            "startTime": 39.400000005960464,
+            "startTime": 42.20000001788139,
             "duration": 125
           },
           {
-            "startTime": 310.40000000596046,
-            "duration": 123
+            "startTime": 317.80000001192093,
+            "duration": 124
           }
         ],
         "resources": [
@@ -50,7 +50,7 @@
             "transferSize": 2580748,
             "encodedBodySize": 2580448,
             "decodedBodySize": 12516739,
-            "duration": 459.5
+            "duration": 467.5
           }
         ]
       },
@@ -58,52 +58,14 @@
         "label": "baseline",
         "repeat": 0,
         "scenario": "A→B",
-        "durationMs": 578.174,
+        "durationMs": 575.5574000000001,
         "reportRequests": 1,
-        "timeOrigin": 1796639197546.6,
-        "heap": 16313060,
+        "timeOrigin": 1796640132782.5,
+        "heap": 16271947,
         "dom": 3530,
         "paint": [
           {
             "name": "first-paint",
-            "startTime": 88
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 88
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 140,
-            "duration": 126
-          },
-          {
-            "startTime": 325,
-            "duration": 116
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580748,
-            "encodedBodySize": 2580448,
-            "decodedBodySize": 12516739,
-            "duration": 446.40000000596046
-          }
-        ]
-      },
-      {
-        "label": "baseline",
-        "repeat": 0,
-        "scenario": "B→C",
-        "durationMs": 981.5877,
-        "reportRequests": 1,
-        "timeOrigin": 1796639198481.5,
-        "heap": 36233294,
-        "dom": 3869,
-        "paint": [
-          {
-            "name": "first-paint",
             "startTime": 80
           },
           {
@@ -113,95 +75,11 @@
         ],
         "longTasks": [
           {
-            "startTime": 142.30000001192093,
-            "duration": 93
+            "startTime": 138.80000001192093,
+            "duration": 119
           },
           {
-            "startTime": 248.59999999403954,
-            "duration": 71
-          },
-          {
-            "startTime": 349.80000001192093,
-            "duration": 124
-          },
-          {
-            "startTime": 508.80000001192093,
-            "duration": 66
-          },
-          {
-            "startTime": 584.8000000119209,
-            "duration": 163
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580748,
-            "encodedBodySize": 2580448,
-            "decodedBodySize": 12516739,
-            "duration": 584.3000000119209
-          }
-        ]
-      },
-      {
-        "label": "baseline",
-        "repeat": 0,
-        "scenario": "C→D",
-        "durationMs": 447.8828999999996,
-        "reportRequests": 1,
-        "timeOrigin": 1796639199816.1,
-        "heap": 86627233,
-        "dom": 1858,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 120
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 120
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 149.7000000178814,
-            "duration": 69
-          },
-          {
-            "startTime": 255.5,
-            "duration": 111
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580748,
-            "encodedBodySize": 2580448,
-            "decodedBodySize": 12516739,
-            "duration": 371.09999999403954
-          }
-        ]
-      },
-      {
-        "label": "baseline",
-        "repeat": 0,
-        "scenario": "D→A",
-        "durationMs": 933.2879000000003,
-        "reportRequests": 1,
-        "timeOrigin": 1796639200636.6,
-        "heap": 97809535,
-        "dom": 1994,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 132
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 132
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 199.80000001192093,
+            "startTime": 315,
             "duration": 115
           }
         ],
@@ -210,109 +88,49 @@
             "transferSize": 2580748,
             "encodedBodySize": 2580448,
             "decodedBodySize": 12516739,
-            "duration": 339.40000000596046
+            "duration": 435.69999998807907
           }
         ]
       },
       {
         "label": "baseline",
-        "repeat": 1,
-        "scenario": "main→A",
-        "durationMs": 861.2736999999997,
-        "reportRequests": 1,
-        "timeOrigin": 1796639201927,
-        "heap": 109691278,
-        "dom": 1994,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 84
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 84
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 191.80000001192093,
-            "duration": 112
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580748,
-            "encodedBodySize": 2580448,
-            "decodedBodySize": 12516739,
-            "duration": 329.5
-          }
-        ]
-      },
-      {
-        "label": "baseline",
-        "repeat": 1,
-        "scenario": "A→B",
-        "durationMs": 465.77990000000045,
-        "reportRequests": 1,
-        "timeOrigin": 1796639202790.3,
-        "heap": 122034121,
-        "dom": 3530,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 68
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 68
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 236.19999998807907,
-            "duration": 114
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580748,
-            "encodedBodySize": 2580448,
-            "decodedBodySize": 12516739,
-            "duration": 354.40000000596046
-          }
-        ]
-      },
-      {
-        "label": "baseline",
-        "repeat": 1,
+        "repeat": 0,
         "scenario": "B→C",
-        "durationMs": 731.439699999999,
+        "durationMs": 965.8526999999999,
         "reportRequests": 1,
-        "timeOrigin": 1796639203260.4,
-        "heap": 68958879,
+        "timeOrigin": 1796640133700.9,
+        "heap": 36986806,
         "dom": 3869,
         "paint": [
           {
             "name": "first-paint",
-            "startTime": 80
+            "startTime": 68
           },
           {
             "name": "first-contentful-paint",
-            "startTime": 80
+            "startTime": 68
           }
         ],
         "longTasks": [
           {
-            "startTime": 164,
-            "duration": 77
+            "startTime": 137,
+            "duration": 96
           },
           {
-            "startTime": 291.30000001192093,
-            "duration": 118
+            "startTime": 246.09999999403954,
+            "duration": 73
           },
           {
-            "startTime": 419.90000000596046,
-            "duration": 84
+            "startTime": 348.5,
+            "duration": 120
+          },
+          {
+            "startTime": 504.59999999403954,
+            "duration": 64
+          },
+          {
+            "startTime": 577.1999999880791,
+            "duration": 162
           }
         ],
         "resources": [
@@ -320,32 +138,36 @@
             "transferSize": 2580748,
             "encodedBodySize": 2580448,
             "decodedBodySize": 12516739,
-            "duration": 509.40000000596046
+            "duration": 576.5999999940395
           }
         ]
       },
       {
         "label": "baseline",
-        "repeat": 1,
+        "repeat": 0,
         "scenario": "C→D",
-        "durationMs": 446.71670000000086,
+        "durationMs": 464.54449999999997,
         "reportRequests": 1,
-        "timeOrigin": 1796639204002.8,
-        "heap": 102399515,
+        "timeOrigin": 1796640135029.8,
+        "heap": 87170529,
         "dom": 1858,
         "paint": [
           {
             "name": "first-paint",
-            "startTime": 92
+            "startTime": 100
           },
           {
             "name": "first-contentful-paint",
-            "startTime": 92
+            "startTime": 100
           }
         ],
         "longTasks": [
           {
-            "startTime": 217.19999998807907,
+            "startTime": 150.7999999821186,
+            "duration": 69
+          },
+          {
+            "startTime": 253,
             "duration": 110
           }
         ],
@@ -354,7 +176,185 @@
             "transferSize": 2580748,
             "encodedBodySize": 2580448,
             "decodedBodySize": 12516739,
-            "duration": 351
+            "duration": 367.2999999821186
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 0,
+        "scenario": "D→A",
+        "durationMs": 861.6720000000005,
+        "reportRequests": 1,
+        "timeOrigin": 1796640135847.9,
+        "heap": 98679711,
+        "dom": 1994,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 80
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 80
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 183.40000000596046,
+            "duration": 111
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 320.19999998807907
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 1,
+        "scenario": "main→A",
+        "durationMs": 848.6487999999999,
+        "reportRequests": 1,
+        "timeOrigin": 1796640137062.3,
+        "heap": 110313228,
+        "dom": 1994,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 68
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 68
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 182.90000000596046,
+            "duration": 112
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 320.40000000596046
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 1,
+        "scenario": "A→B",
+        "durationMs": 461.40919999999915,
+        "reportRequests": 1,
+        "timeOrigin": 1796640137915,
+        "heap": 122792035,
+        "dom": 3530,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 68
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 68
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 233.40000000596046,
+            "duration": 114
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 351.09999999403954
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 1,
+        "scenario": "B→C",
+        "durationMs": 732.7614999999987,
+        "reportRequests": 1,
+        "timeOrigin": 1796640138382.9,
+        "heap": 69648667,
+        "dom": 3869,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 80
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 80
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 161.59999999403954,
+            "duration": 76
+          },
+          {
+            "startTime": 287.40000000596046,
+            "duration": 118
+          },
+          {
+            "startTime": 415.40000000596046,
+            "duration": 82
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 502.5
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 1,
+        "scenario": "C→D",
+        "durationMs": 409.91879999999946,
+        "reportRequests": 1,
+        "timeOrigin": 1796640139112.1,
+        "heap": 103256839,
+        "dom": 1858,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 68
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 68
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 183.60000002384186,
+            "duration": 110
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 317.5
           }
         ]
       },
@@ -362,236 +362,24 @@
         "label": "baseline",
         "repeat": 1,
         "scenario": "D→A",
-        "durationMs": 850.8413999999993,
+        "durationMs": 853.6790000000001,
         "reportRequests": 1,
-        "timeOrigin": 1796639204440.4,
-        "heap": 113821156,
+        "timeOrigin": 1796640139524.7,
+        "heap": 114372588,
         "dom": 1994,
         "paint": [
           {
             "name": "first-paint",
-            "startTime": 64
+            "startTime": 84
           },
           {
             "name": "first-contentful-paint",
-            "startTime": 64
+            "startTime": 84
           }
         ],
         "longTasks": [
           {
             "startTime": 195.19999998807907,
-            "duration": 168
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580748,
-            "encodedBodySize": 2580448,
-            "decodedBodySize": 12516739,
-            "duration": 389.59999999403954
-          }
-        ]
-      },
-      {
-        "label": "baseline",
-        "repeat": 2,
-        "scenario": "main→A",
-        "durationMs": 872.7490000000016,
-        "reportRequests": 1,
-        "timeOrigin": 1796639205348.9,
-        "heap": 125588203,
-        "dom": 1994,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 64
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 64
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 193,
-            "duration": 113
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580748,
-            "encodedBodySize": 2580448,
-            "decodedBodySize": 12516739,
-            "duration": 332.80000001192093
-          }
-        ]
-      },
-      {
-        "label": "baseline",
-        "repeat": 2,
-        "scenario": "A→B",
-        "durationMs": 534.2194999999992,
-        "reportRequests": 1,
-        "timeOrigin": 1796639206208.2,
-        "heap": 137888189,
-        "dom": 3530,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 84
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 84
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 230.40000000596046,
-            "duration": 152
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580748,
-            "encodedBodySize": 2580448,
-            "decodedBodySize": 12516739,
-            "duration": 386.2000000178814
-          }
-        ]
-      },
-      {
-        "label": "baseline",
-        "repeat": 2,
-        "scenario": "B→C",
-        "durationMs": 856.2829000000002,
-        "reportRequests": 1,
-        "timeOrigin": 1796639206745.9,
-        "heap": 187688765,
-        "dom": 3869,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 64
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 64
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 166.59999999403954,
-            "duration": 107
-          },
-          {
-            "startTime": 338.5,
-            "duration": 171
-          },
-          {
-            "startTime": 522.6999999880791,
-            "duration": 96
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580748,
-            "encodedBodySize": 2580448,
-            "decodedBodySize": 12516739,
-            "duration": 624.5
-          }
-        ]
-      },
-      {
-        "label": "baseline",
-        "repeat": 2,
-        "scenario": "C→D",
-        "durationMs": 450.66029999999955,
-        "reportRequests": 1,
-        "timeOrigin": 1796639207605.2,
-        "heap": 202872056,
-        "dom": 1858,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 80
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 80
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 203.59999999403954,
-            "duration": 117
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580748,
-            "encodedBodySize": 2580448,
-            "decodedBodySize": 12516739,
-            "duration": 352.69999998807907
-          }
-        ]
-      },
-      {
-        "label": "baseline",
-        "repeat": 2,
-        "scenario": "D→A",
-        "durationMs": 862.3642,
-        "reportRequests": 1,
-        "timeOrigin": 1796639208050.6,
-        "heap": 211867552,
-        "dom": 1994,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 84
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 84
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 211.30000001192093,
-            "duration": 113
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580748,
-            "encodedBodySize": 2580448,
-            "decodedBodySize": 12516739,
-            "duration": 358.59999999403954
-          }
-        ]
-      },
-      {
-        "label": "baseline",
-        "repeat": 3,
-        "scenario": "main→A",
-        "durationMs": 860.928899999999,
-        "reportRequests": 1,
-        "timeOrigin": 1796639208950.1,
-        "heap": 223428570,
-        "dom": 1994,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 84
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 84
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 197.89999997615814,
             "duration": 115
           }
         ],
@@ -600,33 +388,33 @@
             "transferSize": 2580748,
             "encodedBodySize": 2580448,
             "decodedBodySize": 12516739,
-            "duration": 350.59999999403954
+            "duration": 336.2999999821186
           }
         ]
       },
       {
         "label": "baseline",
-        "repeat": 3,
-        "scenario": "A→B",
-        "durationMs": 524.3577999999998,
+        "repeat": 2,
+        "scenario": "main→A",
+        "durationMs": 850.4040999999997,
         "reportRequests": 1,
-        "timeOrigin": 1796639209826.3,
-        "heap": 235853428,
-        "dom": 3530,
+        "timeOrigin": 1796640140419.8,
+        "heap": 126178381,
+        "dom": 1994,
         "paint": [
           {
             "name": "first-paint",
-            "startTime": 76
+            "startTime": 80
           },
           {
             "name": "first-contentful-paint",
-            "startTime": 76
+            "startTime": 80
           }
         ],
         "longTasks": [
           {
-            "startTime": 273.59999999403954,
-            "duration": 116
+            "startTime": 195.90000000596046,
+            "duration": 111
           }
         ],
         "resources": [
@@ -634,18 +422,52 @@
             "transferSize": 2580748,
             "encodedBodySize": 2580448,
             "decodedBodySize": 12516739,
-            "duration": 393.59999999403954
+            "duration": 332.90000000596046
           }
         ]
       },
       {
         "label": "baseline",
-        "repeat": 3,
-        "scenario": "B→C",
-        "durationMs": 1001.4070999999985,
+        "repeat": 2,
+        "scenario": "A→B",
+        "durationMs": 554.1525999999994,
         "reportRequests": 1,
-        "timeOrigin": 1796639210343,
-        "heap": 81579205,
+        "timeOrigin": 1796640141268.9,
+        "heap": 138493503,
+        "dom": 3530,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 68
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 68
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 260.30000001192093,
+            "duration": 174
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 438.5
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 2,
+        "scenario": "B→C",
+        "durationMs": 714.178899999999,
+        "reportRequests": 1,
+        "timeOrigin": 1796640141826.1,
+        "heap": 188308647,
         "dom": 3869,
         "paint": [
           {
@@ -659,20 +481,16 @@
         ],
         "longTasks": [
           {
-            "startTime": 165.80000001192093,
-            "duration": 119
+            "startTime": 155.60000002384186,
+            "duration": 72
           },
           {
-            "startTime": 361,
-            "duration": 200
+            "startTime": 277.80000001192093,
+            "duration": 120
           },
           {
-            "startTime": 581.3000000119209,
-            "duration": 147
-          },
-          {
-            "startTime": 731.2000000178814,
-            "duration": 53
+            "startTime": 408.60000002384186,
+            "duration": 83
           }
         ],
         "resources": [
@@ -680,7 +498,185 @@
             "transferSize": 2580748,
             "encodedBodySize": 2580448,
             "decodedBodySize": 12516739,
-            "duration": 790.0999999940395
+            "duration": 496.30000001192093
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 2,
+        "scenario": "C→D",
+        "durationMs": 435.2382999999991,
+        "reportRequests": 1,
+        "timeOrigin": 1796640142543.2,
+        "heap": 203412754,
+        "dom": 1858,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 84
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 84
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 192.5,
+            "duration": 113
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 330.39999997615814
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 2,
+        "scenario": "D→A",
+        "durationMs": 849.1448,
+        "reportRequests": 1,
+        "timeOrigin": 1796640142978.3,
+        "heap": 212386378,
+        "dom": 1994,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 64
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 64
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 179,
+            "duration": 112
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 323
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 3,
+        "scenario": "main→A",
+        "durationMs": 850.1184999999987,
+        "reportRequests": 1,
+        "timeOrigin": 1796640143871.2,
+        "heap": 224158184,
+        "dom": 1994,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 60
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 60
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 180.59999999403954,
+            "duration": 139
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 355.2999999821186
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 3,
+        "scenario": "A→B",
+        "durationMs": 536.5483000000004,
+        "reportRequests": 1,
+        "timeOrigin": 1796640144717.4,
+        "heap": 236421434,
+        "dom": 3530,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 84
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 84
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 245.80000001192093,
+            "duration": 160
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 409.40000000596046
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 3,
+        "scenario": "B→C",
+        "durationMs": 769.3700000000008,
+        "reportRequests": 1,
+        "timeOrigin": 1796640145258.4,
+        "heap": 60350008,
+        "dom": 3869,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 84
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 84
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 154.09999999403954,
+            "duration": 82
+          },
+          {
+            "startTime": 307.59999999403954,
+            "duration": 130
+          },
+          {
+            "startTime": 439.30000001192093,
+            "duration": 111
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 588.4000000059605
           }
         ]
       },
@@ -688,25 +684,25 @@
         "label": "baseline",
         "repeat": 3,
         "scenario": "C→D",
-        "durationMs": 482.7978000000003,
+        "durationMs": 445.3747999999996,
         "reportRequests": 1,
-        "timeOrigin": 1796639211358,
-        "heap": 113168360,
+        "timeOrigin": 1796640146035.3,
+        "heap": 96853605,
         "dom": 1858,
         "paint": [
           {
             "name": "first-paint",
-            "startTime": 72
+            "startTime": 76
           },
           {
             "name": "first-contentful-paint",
-            "startTime": 72
+            "startTime": 76
           }
         ],
         "longTasks": [
           {
-            "startTime": 200,
-            "duration": 128
+            "startTime": 197.89999997615814,
+            "duration": 113
           }
         ],
         "resources": [
@@ -714,7 +710,7 @@
             "transferSize": 2580748,
             "encodedBodySize": 2580448,
             "decodedBodySize": 12516739,
-            "duration": 351.80000001192093
+            "duration": 334
           }
         ]
       },
@@ -722,10 +718,10 @@
         "label": "baseline",
         "repeat": 3,
         "scenario": "D→A",
-        "durationMs": 867.7815999999984,
+        "durationMs": 865.2767999999978,
         "reportRequests": 1,
-        "timeOrigin": 1796639211830.2,
-        "heap": 122210805,
+        "timeOrigin": 1796640146476.9,
+        "heap": 106701938,
         "dom": 1994,
         "paint": [
           {
@@ -739,7 +735,7 @@
         ],
         "longTasks": [
           {
-            "startTime": 190.5,
+            "startTime": 195.59999999403954,
             "duration": 112
           }
         ],
@@ -748,7 +744,7 @@
             "transferSize": 2580748,
             "encodedBodySize": 2580448,
             "decodedBodySize": 12516739,
-            "duration": 332.09999999403954
+            "duration": 333.09999999403954
           }
         ]
       },
@@ -756,135 +752,25 @@
         "label": "baseline",
         "repeat": 4,
         "scenario": "main→A",
-        "durationMs": 848.2292999999991,
+        "durationMs": 871.0576000000001,
         "reportRequests": 1,
-        "timeOrigin": 1796639212732.6,
-        "heap": 133753520,
+        "timeOrigin": 1796640147382,
+        "heap": 118417677,
         "dom": 1994,
         "paint": [
           {
             "name": "first-paint",
-            "startTime": 72
+            "startTime": 80
           },
           {
             "name": "first-contentful-paint",
-            "startTime": 72
+            "startTime": 80
           }
         ],
         "longTasks": [
           {
-            "startTime": 176.60000002384186,
+            "startTime": 193.09999999403954,
             "duration": 112
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580748,
-            "encodedBodySize": 2580448,
-            "decodedBodySize": 12516739,
-            "duration": 314.5
-          }
-        ]
-      },
-      {
-        "label": "baseline",
-        "repeat": 4,
-        "scenario": "A→B",
-        "durationMs": 484.27850000000035,
-        "reportRequests": 1,
-        "timeOrigin": 1796639213586.6,
-        "heap": 146164754,
-        "dom": 3530,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 68
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 68
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 237.30000001192093,
-            "duration": 129
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580748,
-            "encodedBodySize": 2580448,
-            "decodedBodySize": 12516739,
-            "duration": 369.90000000596046
-          }
-        ]
-      },
-      {
-        "label": "baseline",
-        "repeat": 4,
-        "scenario": "B→C",
-        "durationMs": 747.1630000000005,
-        "reportRequests": 1,
-        "timeOrigin": 1796639214081.8,
-        "heap": 196012101,
-        "dom": 3869,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 76
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 76
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 156.69999998807907,
-            "duration": 87
-          },
-          {
-            "startTime": 302.90000000596046,
-            "duration": 122
-          },
-          {
-            "startTime": 426.2999999821186,
-            "duration": 89
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580748,
-            "encodedBodySize": 2580448,
-            "decodedBodySize": 12516739,
-            "duration": 520.7999999821186
-          }
-        ]
-      },
-      {
-        "label": "baseline",
-        "repeat": 4,
-        "scenario": "C→D",
-        "durationMs": 434.3214999999982,
-        "reportRequests": 1,
-        "timeOrigin": 1796639214821.9,
-        "heap": 211026472,
-        "dom": 1858,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 84
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 84
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 194.69999998807907,
-            "duration": 111
           }
         ],
         "resources": [
@@ -899,2110 +785,26 @@
       {
         "label": "baseline",
         "repeat": 4,
-        "scenario": "D→A",
-        "durationMs": 856.9632999999994,
-        "reportRequests": 1,
-        "timeOrigin": 1796639215253.7,
-        "heap": 220029592,
-        "dom": 1994,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 88
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 88
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 194.5,
-            "duration": 136
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580748,
-            "encodedBodySize": 2580448,
-            "decodedBodySize": 12516739,
-            "duration": 363.60000002384186
-          }
-        ]
-      },
-      {
-        "label": "candidate",
-        "repeat": 0,
-        "scenario": "main→A",
-        "durationMs": 1313.4609999999993,
-        "reportRequests": 1,
-        "timeOrigin": 1796639216952.1,
-        "heap": 12593898,
-        "dom": 1994,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 216
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 216
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 315.90000000596046,
-            "duration": 122
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580498,
-            "encodedBodySize": 2580198,
-            "decodedBodySize": 12516204,
-            "duration": 443.40000000596046
-          }
-        ]
-      },
-      {
-        "label": "candidate",
-        "repeat": 0,
         "scenario": "A→B",
-        "durationMs": 223.9324000000015,
-        "reportRequests": 0,
-        "timeOrigin": 1796639216952.1,
-        "heap": 25519587,
-        "dom": 3667,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 216
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 216
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 315.90000000596046,
-            "duration": 122
-          },
-          {
-            "startTime": 1279.9000000059605,
-            "duration": 122
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580498,
-            "encodedBodySize": 2580198,
-            "decodedBodySize": 12516204,
-            "duration": 443.40000000596046
-          }
-        ]
-      },
-      {
-        "label": "candidate",
-        "repeat": 0,
-        "scenario": "B→C",
-        "durationMs": 626.0708999999988,
-        "reportRequests": 0,
-        "timeOrigin": 1796639216952.1,
-        "heap": 49584630,
-        "dom": 5679,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 216
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 216
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 315.90000000596046,
-            "duration": 122
-          },
-          {
-            "startTime": 1279.9000000059605,
-            "duration": 122
-          },
-          {
-            "startTime": 1866,
-            "duration": 144
-          },
-          {
-            "startTime": 2123,
-            "duration": 152
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580498,
-            "encodedBodySize": 2580198,
-            "decodedBodySize": 12516204,
-            "duration": 443.40000000596046
-          }
-        ]
-      },
-      {
-        "label": "candidate",
-        "repeat": 0,
-        "scenario": "C→D",
-        "durationMs": 192.6208000000006,
-        "reportRequests": 0,
-        "timeOrigin": 1796639216952.1,
-        "heap": 65930946,
-        "dom": 5680,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 216
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 216
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 315.90000000596046,
-            "duration": 122
-          },
-          {
-            "startTime": 1279.9000000059605,
-            "duration": 122
-          },
-          {
-            "startTime": 1866,
-            "duration": 144
-          },
-          {
-            "startTime": 2123,
-            "duration": 152
-          },
-          {
-            "startTime": 2854.2000000178814,
-            "duration": 61
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580498,
-            "encodedBodySize": 2580198,
-            "decodedBodySize": 12516204,
-            "duration": 443.40000000596046
-          }
-        ]
-      },
-      {
-        "label": "candidate",
-        "repeat": 0,
-        "scenario": "D→A",
-        "durationMs": 715.7324999999983,
-        "reportRequests": 0,
-        "timeOrigin": 1796639216952.1,
-        "heap": 66533347,
-        "dom": 5680,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 216
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 216
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 315.90000000596046,
-            "duration": 122
-          },
-          {
-            "startTime": 1279.9000000059605,
-            "duration": 122
-          },
-          {
-            "startTime": 1866,
-            "duration": 144
-          },
-          {
-            "startTime": 2123,
-            "duration": 152
-          },
-          {
-            "startTime": 2854.2000000178814,
-            "duration": 61
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580498,
-            "encodedBodySize": 2580198,
-            "decodedBodySize": 12516204,
-            "duration": 443.40000000596046
-          }
-        ]
-      },
-      {
-        "label": "candidate",
-        "repeat": 1,
-        "scenario": "main→A",
-        "durationMs": 858.9618999999984,
+        "durationMs": 481.51560000000245,
         "reportRequests": 1,
-        "timeOrigin": 1796639221448.1,
-        "heap": 89997239,
-        "dom": 1994,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 60
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 60
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 179.5,
-            "duration": 119
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580498,
-            "encodedBodySize": 2580198,
-            "decodedBodySize": 12516204,
-            "duration": 326.60000002384186
-          }
-        ]
-      },
-      {
-        "label": "candidate",
-        "repeat": 1,
-        "scenario": "A→B",
-        "durationMs": 143.2597999999998,
-        "reportRequests": 0,
-        "timeOrigin": 1796639221448.1,
-        "heap": 91657440,
-        "dom": 3667,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 60
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 60
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 179.5,
-            "duration": 119
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580498,
-            "encodedBodySize": 2580198,
-            "decodedBodySize": 12516204,
-            "duration": 326.60000002384186
-          }
-        ]
-      },
-      {
-        "label": "candidate",
-        "repeat": 1,
-        "scenario": "B→C",
-        "durationMs": 444.1580999999969,
-        "reportRequests": 0,
-        "timeOrigin": 1796639221448.1,
-        "heap": 52165183,
-        "dom": 5679,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 60
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 60
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 179.5,
-            "duration": 119
-          },
-          {
-            "startTime": 1001,
-            "duration": 81
-          },
-          {
-            "startTime": 1120.4000000059605,
-            "duration": 83
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580498,
-            "encodedBodySize": 2580198,
-            "decodedBodySize": 12516204,
-            "duration": 326.60000002384186
-          }
-        ]
-      },
-      {
-        "label": "candidate",
-        "repeat": 1,
-        "scenario": "C→D",
-        "durationMs": 141.26540000000023,
-        "reportRequests": 0,
-        "timeOrigin": 1796639221448.1,
-        "heap": 57183676,
-        "dom": 5680,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 60
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 60
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 179.5,
-            "duration": 119
-          },
-          {
-            "startTime": 1001,
-            "duration": 81
-          },
-          {
-            "startTime": 1120.4000000059605,
-            "duration": 83
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580498,
-            "encodedBodySize": 2580198,
-            "decodedBodySize": 12516204,
-            "duration": 326.60000002384186
-          }
-        ]
-      },
-      {
-        "label": "candidate",
-        "repeat": 1,
-        "scenario": "D→A",
-        "durationMs": 719.8477000000021,
-        "reportRequests": 0,
-        "timeOrigin": 1796639221448.1,
-        "heap": 57691533,
-        "dom": 5680,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 60
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 60
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 179.5,
-            "duration": 119
-          },
-          {
-            "startTime": 1001,
-            "duration": 81
-          },
-          {
-            "startTime": 1120.4000000059605,
-            "duration": 83
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580498,
-            "encodedBodySize": 2580198,
-            "decodedBodySize": 12516204,
-            "duration": 326.60000002384186
-          }
-        ]
-      },
-      {
-        "label": "candidate",
-        "repeat": 2,
-        "scenario": "main→A",
-        "durationMs": 834.1339000000007,
-        "reportRequests": 1,
-        "timeOrigin": 1796639223801.5,
-        "heap": 98338917,
-        "dom": 1994,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 76
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 76
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 185.80000001192093,
-            "duration": 116
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580498,
-            "encodedBodySize": 2580198,
-            "decodedBodySize": 12516204,
-            "duration": 328.7000000178814
-          }
-        ]
-      },
-      {
-        "label": "candidate",
-        "repeat": 2,
-        "scenario": "A→B",
-        "durationMs": 141.52490000000034,
-        "reportRequests": 0,
-        "timeOrigin": 1796639223801.5,
-        "heap": 99913793,
-        "dom": 3667,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 76
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 76
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 185.80000001192093,
-            "duration": 116
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580498,
-            "encodedBodySize": 2580198,
-            "decodedBodySize": 12516204,
-            "duration": 328.7000000178814
-          }
-        ]
-      },
-      {
-        "label": "candidate",
-        "repeat": 2,
-        "scenario": "B→C",
-        "durationMs": 424.0987000000023,
-        "reportRequests": 0,
-        "timeOrigin": 1796639223801.5,
-        "heap": 104861063,
-        "dom": 5679,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 76
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 76
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 185.80000001192093,
-            "duration": 116
-          },
-          {
-            "startTime": 969.7000000178814,
-            "duration": 77
-          },
-          {
-            "startTime": 1086,
-            "duration": 84
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580498,
-            "encodedBodySize": 2580198,
-            "decodedBodySize": 12516204,
-            "duration": 328.7000000178814
-          }
-        ]
-      },
-      {
-        "label": "candidate",
-        "repeat": 2,
-        "scenario": "C→D",
-        "durationMs": 158.76440000000002,
-        "reportRequests": 0,
-        "timeOrigin": 1796639223801.5,
-        "heap": 109871842,
-        "dom": 5680,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 76
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 76
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 185.80000001192093,
-            "duration": 116
-          },
-          {
-            "startTime": 969.7000000178814,
-            "duration": 77
-          },
-          {
-            "startTime": 1086,
-            "duration": 84
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580498,
-            "encodedBodySize": 2580198,
-            "decodedBodySize": 12516204,
-            "duration": 328.7000000178814
-          }
-        ]
-      },
-      {
-        "label": "candidate",
-        "repeat": 2,
-        "scenario": "D→A",
-        "durationMs": 723.2387999999992,
-        "reportRequests": 0,
-        "timeOrigin": 1796639223801.5,
-        "heap": 110523721,
-        "dom": 5680,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 76
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 76
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 185.80000001192093,
-            "duration": 116
-          },
-          {
-            "startTime": 969.7000000178814,
-            "duration": 77
-          },
-          {
-            "startTime": 1086,
-            "duration": 84
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580498,
-            "encodedBodySize": 2580198,
-            "decodedBodySize": 12516204,
-            "duration": 328.7000000178814
-          }
-        ]
-      },
-      {
-        "label": "candidate",
-        "repeat": 3,
-        "scenario": "main→A",
-        "durationMs": 844.0270000000019,
-        "reportRequests": 1,
-        "timeOrigin": 1796639226125.2,
-        "heap": 143782641,
-        "dom": 1994,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 80
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 80
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 195.60000002384186,
-            "duration": 112
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580498,
-            "encodedBodySize": 2580198,
-            "decodedBodySize": 12516204,
-            "duration": 333
-          }
-        ]
-      },
-      {
-        "label": "candidate",
-        "repeat": 3,
-        "scenario": "A→B",
-        "durationMs": 143.18409999999858,
-        "reportRequests": 0,
-        "timeOrigin": 1796639226125.2,
-        "heap": 145345224,
-        "dom": 3667,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 80
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 80
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 195.60000002384186,
-            "duration": 112
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580498,
-            "encodedBodySize": 2580198,
-            "decodedBodySize": 12516204,
-            "duration": 333
-          }
-        ]
-      },
-      {
-        "label": "candidate",
-        "repeat": 3,
-        "scenario": "B→C",
-        "durationMs": 495.4010999999955,
-        "reportRequests": 0,
-        "timeOrigin": 1796639226125.2,
-        "heap": 132882599,
-        "dom": 5679,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 80
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 80
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 195.60000002384186,
-            "duration": 112
-          },
-          {
-            "startTime": 988.6000000238419,
-            "duration": 91
-          },
-          {
-            "startTime": 1135.7000000178814,
-            "duration": 118
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580498,
-            "encodedBodySize": 2580198,
-            "decodedBodySize": 12516204,
-            "duration": 333
-          }
-        ]
-      },
-      {
-        "label": "candidate",
-        "repeat": 3,
-        "scenario": "C→D",
-        "durationMs": 144.1518999999971,
-        "reportRequests": 0,
-        "timeOrigin": 1796639226125.2,
-        "heap": 137867504,
-        "dom": 5680,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 80
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 80
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 195.60000002384186,
-            "duration": 112
-          },
-          {
-            "startTime": 988.6000000238419,
-            "duration": 91
-          },
-          {
-            "startTime": 1135.7000000178814,
-            "duration": 118
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580498,
-            "encodedBodySize": 2580198,
-            "decodedBodySize": 12516204,
-            "duration": 333
-          }
-        ]
-      },
-      {
-        "label": "candidate",
-        "repeat": 3,
-        "scenario": "D→A",
-        "durationMs": 707.3983999999982,
-        "reportRequests": 0,
-        "timeOrigin": 1796639226125.2,
-        "heap": 138487443,
-        "dom": 5680,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 80
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 80
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 195.60000002384186,
-            "duration": 112
-          },
-          {
-            "startTime": 988.6000000238419,
-            "duration": 91
-          },
-          {
-            "startTime": 1135.7000000178814,
-            "duration": 118
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580498,
-            "encodedBodySize": 2580198,
-            "decodedBodySize": 12516204,
-            "duration": 333
-          }
-        ]
-      },
-      {
-        "label": "candidate",
-        "repeat": 4,
-        "scenario": "main→A",
-        "durationMs": 845.2425000000003,
-        "reportRequests": 1,
-        "timeOrigin": 1796639228495.8,
-        "heap": 26231765,
-        "dom": 1994,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 68
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 68
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 185.69999998807907,
-            "duration": 117
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580498,
-            "encodedBodySize": 2580198,
-            "decodedBodySize": 12516204,
-            "duration": 330.7999999821186
-          }
-        ]
-      },
-      {
-        "label": "candidate",
-        "repeat": 4,
-        "scenario": "A→B",
-        "durationMs": 161.8793000000005,
-        "reportRequests": 0,
-        "timeOrigin": 1796639228495.8,
-        "heap": 21387948,
-        "dom": 3667,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 68
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 68
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 185.69999998807907,
-            "duration": 117
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580498,
-            "encodedBodySize": 2580198,
-            "decodedBodySize": 12516204,
-            "duration": 330.7999999821186
-          }
-        ]
-      },
-      {
-        "label": "candidate",
-        "repeat": 4,
-        "scenario": "B→C",
-        "durationMs": 427.8269,
-        "reportRequests": 0,
-        "timeOrigin": 1796639228495.8,
-        "heap": 54013094,
-        "dom": 5679,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 68
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 68
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 185.69999998807907,
-            "duration": 117
-          },
-          {
-            "startTime": 1019.2999999821186,
-            "duration": 76
-          },
-          {
-            "startTime": 1138.699999988079,
-            "duration": 85
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580498,
-            "encodedBodySize": 2580198,
-            "decodedBodySize": 12516204,
-            "duration": 330.7999999821186
-          }
-        ]
-      },
-      {
-        "label": "candidate",
-        "repeat": 4,
-        "scenario": "C→D",
-        "durationMs": 141.60050000000047,
-        "reportRequests": 0,
-        "timeOrigin": 1796639228495.8,
-        "heap": 58999593,
-        "dom": 5680,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 68
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 68
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 185.69999998807907,
-            "duration": 117
-          },
-          {
-            "startTime": 1019.2999999821186,
-            "duration": 76
-          },
-          {
-            "startTime": 1138.699999988079,
-            "duration": 85
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580498,
-            "encodedBodySize": 2580198,
-            "decodedBodySize": 12516204,
-            "duration": 330.7999999821186
-          }
-        ]
-      },
-      {
-        "label": "candidate",
-        "repeat": 4,
-        "scenario": "D→A",
-        "durationMs": 718.5319000000018,
-        "reportRequests": 0,
-        "timeOrigin": 1796639228495.8,
-        "heap": 59590048,
-        "dom": 5680,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 68
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 68
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 185.69999998807907,
-            "duration": 117
-          },
-          {
-            "startTime": 1019.2999999821186,
-            "duration": 76
-          },
-          {
-            "startTime": 1138.699999988079,
-            "duration": 85
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580498,
-            "encodedBodySize": 2580198,
-            "decodedBodySize": 12516204,
-            "duration": 330.7999999821186
-          }
-        ]
-      },
-      {
-        "label": "candidate",
-        "repeat": 5,
-        "scenario": "main→A",
-        "durationMs": 1296.6354999999967,
-        "reportRequests": 1,
-        "timeOrigin": 1796639231613,
-        "heap": 12594149,
-        "dom": 1994,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 196
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 196
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 43.5,
-            "duration": 126
-          },
-          {
-            "startTime": 277.7000000178814,
-            "duration": 122
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580498,
-            "encodedBodySize": 2580198,
-            "decodedBodySize": 12516204,
-            "duration": 427.09999999403954
-          }
-        ]
-      },
-      {
-        "label": "candidate",
-        "repeat": 5,
-        "scenario": "A→B",
-        "durationMs": 249.78800000000047,
-        "reportRequests": 0,
-        "timeOrigin": 1796639231613,
-        "heap": 14526516,
-        "dom": 3667,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 196
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 196
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 43.5,
-            "duration": 126
-          },
-          {
-            "startTime": 277.7000000178814,
-            "duration": 122
-          },
-          {
-            "startTime": 960.8000000119209,
-            "duration": 118
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580498,
-            "encodedBodySize": 2580198,
-            "decodedBodySize": 12516204,
-            "duration": 427.09999999403954
-          }
-        ]
-      },
-      {
-        "label": "candidate",
-        "repeat": 5,
-        "scenario": "B→C",
-        "durationMs": 640.1951000000045,
-        "reportRequests": 0,
-        "timeOrigin": 1796639231613,
-        "heap": 46706750,
-        "dom": 5679,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 196
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 196
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 43.5,
-            "duration": 126
-          },
-          {
-            "startTime": 277.7000000178814,
-            "duration": 122
-          },
-          {
-            "startTime": 960.8000000119209,
-            "duration": 118
-          },
-          {
-            "startTime": 1197.9000000059605,
-            "duration": 144
-          },
-          {
-            "startTime": 1451.5,
-            "duration": 153
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580498,
-            "encodedBodySize": 2580198,
-            "decodedBodySize": 12516204,
-            "duration": 427.09999999403954
-          }
-        ]
-      },
-      {
-        "label": "candidate",
-        "repeat": 5,
-        "scenario": "C→D",
-        "durationMs": 194.49550000000454,
-        "reportRequests": 0,
-        "timeOrigin": 1796639231613,
-        "heap": 52095747,
-        "dom": 5680,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 196
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 196
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 43.5,
-            "duration": 126
-          },
-          {
-            "startTime": 277.7000000178814,
-            "duration": 122
-          },
-          {
-            "startTime": 960.8000000119209,
-            "duration": 118
-          },
-          {
-            "startTime": 1197.9000000059605,
-            "duration": 144
-          },
-          {
-            "startTime": 1451.5,
-            "duration": 153
-          },
-          {
-            "startTime": 1845.7000000178814,
-            "duration": 62
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580498,
-            "encodedBodySize": 2580198,
-            "decodedBodySize": 12516204,
-            "duration": 427.09999999403954
-          }
-        ]
-      },
-      {
-        "label": "candidate",
-        "repeat": 5,
-        "scenario": "D→A",
-        "durationMs": 738.0122000000047,
-        "reportRequests": 0,
-        "timeOrigin": 1796639231613,
-        "heap": 52820232,
-        "dom": 5680,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 196
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 196
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 43.5,
-            "duration": 126
-          },
-          {
-            "startTime": 277.7000000178814,
-            "duration": 122
-          },
-          {
-            "startTime": 960.8000000119209,
-            "duration": 118
-          },
-          {
-            "startTime": 1197.9000000059605,
-            "duration": 144
-          },
-          {
-            "startTime": 1451.5,
-            "duration": 153
-          },
-          {
-            "startTime": 1845.7000000178814,
-            "duration": 62
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580498,
-            "encodedBodySize": 2580198,
-            "decodedBodySize": 12516204,
-            "duration": 427.09999999403954
-          }
-        ]
-      },
-      {
-        "label": "candidate",
-        "repeat": 6,
-        "scenario": "main→A",
-        "durationMs": 848.0404999999955,
-        "reportRequests": 1,
-        "timeOrigin": 1796639234429,
-        "heap": 79992005,
-        "dom": 1994,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 64
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 64
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 183.5,
-            "duration": 117
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580498,
-            "encodedBodySize": 2580198,
-            "decodedBodySize": 12516204,
-            "duration": 327.5
-          }
-        ]
-      },
-      {
-        "label": "candidate",
-        "repeat": 6,
-        "scenario": "A→B",
-        "durationMs": 142.33039999999892,
-        "reportRequests": 0,
-        "timeOrigin": 1796639234429,
-        "heap": 81533318,
-        "dom": 3667,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 64
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 64
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 183.5,
-            "duration": 117
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580498,
-            "encodedBodySize": 2580198,
-            "decodedBodySize": 12516204,
-            "duration": 327.5
-          }
-        ]
-      },
-      {
-        "label": "candidate",
-        "repeat": 6,
-        "scenario": "B→C",
-        "durationMs": 439.5399000000034,
-        "reportRequests": 0,
-        "timeOrigin": 1796639234429,
-        "heap": 85312323,
-        "dom": 5679,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 64
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 64
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 183.5,
-            "duration": 117
-          },
-          {
-            "startTime": 998.0999999940395,
-            "duration": 81
-          },
-          {
-            "startTime": 1117.800000011921,
-            "duration": 81
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580498,
-            "encodedBodySize": 2580198,
-            "decodedBodySize": 12516204,
-            "duration": 327.5
-          }
-        ]
-      },
-      {
-        "label": "candidate",
-        "repeat": 6,
-        "scenario": "C→D",
-        "durationMs": 142.17689999999857,
-        "reportRequests": 0,
-        "timeOrigin": 1796639234429,
-        "heap": 90344839,
-        "dom": 5680,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 64
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 64
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 183.5,
-            "duration": 117
-          },
-          {
-            "startTime": 998.0999999940395,
-            "duration": 81
-          },
-          {
-            "startTime": 1117.800000011921,
-            "duration": 81
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580498,
-            "encodedBodySize": 2580198,
-            "decodedBodySize": 12516204,
-            "duration": 327.5
-          }
-        ]
-      },
-      {
-        "label": "candidate",
-        "repeat": 6,
-        "scenario": "D→A",
-        "durationMs": 715.7629000000015,
-        "reportRequests": 0,
-        "timeOrigin": 1796639234429,
-        "heap": 90962734,
-        "dom": 5680,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 64
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 64
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 183.5,
-            "duration": 117
-          },
-          {
-            "startTime": 998.0999999940395,
-            "duration": 81
-          },
-          {
-            "startTime": 1117.800000011921,
-            "duration": 81
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580498,
-            "encodedBodySize": 2580198,
-            "decodedBodySize": 12516204,
-            "duration": 327.5
-          }
-        ]
-      },
-      {
-        "label": "candidate",
-        "repeat": 7,
-        "scenario": "main→A",
-        "durationMs": 864.6536000000051,
-        "reportRequests": 1,
-        "timeOrigin": 1796639236779.7,
-        "heap": 60121273,
-        "dom": 1994,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 64
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 64
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 182.7000000178814,
-            "duration": 114
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580498,
-            "encodedBodySize": 2580198,
-            "decodedBodySize": 12516204,
-            "duration": 322.5
-          }
-        ]
-      },
-      {
-        "label": "candidate",
-        "repeat": 7,
-        "scenario": "A→B",
-        "durationMs": 141.34189999999944,
-        "reportRequests": 0,
-        "timeOrigin": 1796639236779.7,
-        "heap": 61631536,
-        "dom": 3667,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 64
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 64
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 182.7000000178814,
-            "duration": 114
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580498,
-            "encodedBodySize": 2580198,
-            "decodedBodySize": 12516204,
-            "duration": 322.5
-          }
-        ]
-      },
-      {
-        "label": "candidate",
-        "repeat": 7,
-        "scenario": "B→C",
-        "durationMs": 427.74609999999666,
-        "reportRequests": 0,
-        "timeOrigin": 1796639236779.7,
-        "heap": 37314441,
-        "dom": 5679,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 64
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 64
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 182.7000000178814,
-            "duration": 114
-          },
-          {
-            "startTime": 995.1000000238419,
-            "duration": 79
-          },
-          {
-            "startTime": 1111.5,
-            "duration": 82
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580498,
-            "encodedBodySize": 2580198,
-            "decodedBodySize": 12516204,
-            "duration": 322.5
-          }
-        ]
-      },
-      {
-        "label": "candidate",
-        "repeat": 7,
-        "scenario": "C→D",
-        "durationMs": 144.09659999999712,
-        "reportRequests": 0,
-        "timeOrigin": 1796639236779.7,
-        "heap": 40381696,
-        "dom": 5680,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 64
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 64
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 182.7000000178814,
-            "duration": 114
-          },
-          {
-            "startTime": 995.1000000238419,
-            "duration": 79
-          },
-          {
-            "startTime": 1111.5,
-            "duration": 82
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580498,
-            "encodedBodySize": 2580198,
-            "decodedBodySize": 12516204,
-            "duration": 322.5
-          }
-        ]
-      },
-      {
-        "label": "candidate",
-        "repeat": 7,
-        "scenario": "D→A",
-        "durationMs": 721.1562000000049,
-        "reportRequests": 0,
-        "timeOrigin": 1796639236779.7,
-        "heap": 41066077,
-        "dom": 5680,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 64
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 64
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 182.7000000178814,
-            "duration": 114
-          },
-          {
-            "startTime": 995.1000000238419,
-            "duration": 79
-          },
-          {
-            "startTime": 1111.5,
-            "duration": 82
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580498,
-            "encodedBodySize": 2580198,
-            "decodedBodySize": 12516204,
-            "duration": 322.5
-          }
-        ]
-      },
-      {
-        "label": "candidate",
-        "repeat": 8,
-        "scenario": "main→A",
-        "durationMs": 854.9693000000043,
-        "reportRequests": 1,
-        "timeOrigin": 1796639239107.1,
-        "heap": 81698933,
-        "dom": 1994,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 80
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 80
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 190.30000001192093,
-            "duration": 112
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580498,
-            "encodedBodySize": 2580198,
-            "decodedBodySize": 12516204,
-            "duration": 329
-          }
-        ]
-      },
-      {
-        "label": "candidate",
-        "repeat": 8,
-        "scenario": "A→B",
-        "durationMs": 158.51840000000084,
-        "reportRequests": 0,
-        "timeOrigin": 1796639239107.1,
-        "heap": 83315041,
-        "dom": 3667,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 80
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 80
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 190.30000001192093,
-            "duration": 112
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580498,
-            "encodedBodySize": 2580198,
-            "decodedBodySize": 12516204,
-            "duration": 329
-          }
-        ]
-      },
-      {
-        "label": "candidate",
-        "repeat": 8,
-        "scenario": "B→C",
-        "durationMs": 420.4661999999953,
-        "reportRequests": 0,
-        "timeOrigin": 1796639239107.1,
-        "heap": 88306155,
-        "dom": 5679,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 80
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 80
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 190.30000001192093,
-            "duration": 112
-          },
-          {
-            "startTime": 1012.7000000178814,
-            "duration": 79
-          },
-          {
-            "startTime": 1128.5,
-            "duration": 85
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580498,
-            "encodedBodySize": 2580198,
-            "decodedBodySize": 12516204,
-            "duration": 329
-          }
-        ]
-      },
-      {
-        "label": "candidate",
-        "repeat": 8,
-        "scenario": "C→D",
-        "durationMs": 143.68190000000322,
-        "reportRequests": 0,
-        "timeOrigin": 1796639239107.1,
-        "heap": 93215038,
-        "dom": 5680,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 80
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 80
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 190.30000001192093,
-            "duration": 112
-          },
-          {
-            "startTime": 1012.7000000178814,
-            "duration": 79
-          },
-          {
-            "startTime": 1128.5,
-            "duration": 85
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580498,
-            "encodedBodySize": 2580198,
-            "decodedBodySize": 12516204,
-            "duration": 329
-          }
-        ]
-      },
-      {
-        "label": "candidate",
-        "repeat": 8,
-        "scenario": "D→A",
-        "durationMs": 720.6146999999983,
-        "reportRequests": 0,
-        "timeOrigin": 1796639239107.1,
-        "heap": 93793245,
-        "dom": 5680,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 80
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 80
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 190.30000001192093,
-            "duration": 112
-          },
-          {
-            "startTime": 1012.7000000178814,
-            "duration": 79
-          },
-          {
-            "startTime": 1128.5,
-            "duration": 85
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580498,
-            "encodedBodySize": 2580198,
-            "decodedBodySize": 12516204,
-            "duration": 329
-          }
-        ]
-      },
-      {
-        "label": "candidate",
-        "repeat": 9,
-        "scenario": "main→A",
-        "durationMs": 839.6016999999993,
-        "reportRequests": 1,
-        "timeOrigin": 1796639241443.5,
-        "heap": 127051941,
-        "dom": 1994,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 68
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 68
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 179.40000000596046,
-            "duration": 116
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580498,
-            "encodedBodySize": 2580198,
-            "decodedBodySize": 12516204,
-            "duration": 321.80000001192093
-          }
-        ]
-      },
-      {
-        "label": "candidate",
-        "repeat": 9,
-        "scenario": "A→B",
-        "durationMs": 142.72750000000087,
-        "reportRequests": 0,
-        "timeOrigin": 1796639241443.5,
-        "heap": 128549416,
-        "dom": 3667,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 68
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 68
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 179.40000000596046,
-            "duration": 116
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580498,
-            "encodedBodySize": 2580198,
-            "decodedBodySize": 12516204,
-            "duration": 321.80000001192093
-          }
-        ]
-      },
-      {
-        "label": "candidate",
-        "repeat": 9,
-        "scenario": "B→C",
-        "durationMs": 445.80599999999686,
-        "reportRequests": 0,
-        "timeOrigin": 1796639241443.5,
-        "heap": 75390177,
-        "dom": 5679,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 68
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 68
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 179.40000000596046,
-            "duration": 116
-          },
-          {
-            "startTime": 988.3000000119209,
-            "duration": 81
-          },
-          {
-            "startTime": 1109.5999999940395,
-            "duration": 85
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580498,
-            "encodedBodySize": 2580198,
-            "decodedBodySize": 12516204,
-            "duration": 321.80000001192093
-          }
-        ]
-      },
-      {
-        "label": "candidate",
-        "repeat": 9,
-        "scenario": "C→D",
-        "durationMs": 159.0040999999983,
-        "reportRequests": 0,
-        "timeOrigin": 1796639241443.5,
-        "heap": 76334027,
-        "dom": 5680,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 68
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 68
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 179.40000000596046,
-            "duration": 116
-          },
-          {
-            "startTime": 988.3000000119209,
-            "duration": 81
-          },
-          {
-            "startTime": 1109.5999999940395,
-            "duration": 85
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580498,
-            "encodedBodySize": 2580198,
-            "decodedBodySize": 12516204,
-            "duration": 321.80000001192093
-          }
-        ]
-      },
-      {
-        "label": "candidate",
-        "repeat": 9,
-        "scenario": "D→A",
-        "durationMs": 715.6385000000009,
-        "reportRequests": 0,
-        "timeOrigin": 1796639241443.5,
-        "heap": 76973236,
-        "dom": 5680,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 68
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 68
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 179.40000000596046,
-            "duration": 116
-          },
-          {
-            "startTime": 988.3000000119209,
-            "duration": 81
-          },
-          {
-            "startTime": 1109.5999999940395,
-            "duration": 85
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580498,
-            "encodedBodySize": 2580198,
-            "decodedBodySize": 12516204,
-            "duration": 321.80000001192093
-          }
-        ]
-      },
-      {
-        "label": "baseline",
-        "repeat": 5,
-        "scenario": "main→A",
-        "durationMs": 1025.511400000003,
-        "reportRequests": 1,
-        "timeOrigin": 1796639244246.5,
-        "heap": 12558339,
-        "dom": 1994,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 212
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 212
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 46.30000001192093,
-            "duration": 126
-          },
-          {
-            "startTime": 322.59999999403954,
-            "duration": 121
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580748,
-            "encodedBodySize": 2580448,
-            "decodedBodySize": 12516739,
-            "duration": 470.5
-          }
-        ]
-      },
-      {
-        "label": "baseline",
-        "repeat": 5,
-        "scenario": "A→B",
-        "durationMs": 551.7160000000003,
-        "reportRequests": 1,
-        "timeOrigin": 1796639245248.8,
-        "heap": 16260316,
+        "timeOrigin": 1796640148257.8,
+        "heap": 130659431,
         "dom": 3530,
         "paint": [
           {
             "name": "first-paint",
-            "startTime": 60
+            "startTime": 76
           },
           {
             "name": "first-contentful-paint",
-            "startTime": 60
+            "startTime": 76
           }
         ],
         "longTasks": [
           {
-            "startTime": 126.19999998807907,
-            "duration": 120
-          },
-          {
-            "startTime": 304.90000000596046,
-            "duration": 116
+            "startTime": 238.7999999821186,
+            "duration": 111
           }
         ],
         "resources": [
@@ -3010,49 +812,41 @@
             "transferSize": 2580748,
             "encodedBodySize": 2580448,
             "decodedBodySize": 12516739,
-            "duration": 424.69999998807907
+            "duration": 353.5
           }
         ]
       },
       {
         "label": "baseline",
-        "repeat": 5,
+        "repeat": 4,
         "scenario": "B→C",
-        "durationMs": 912.3130000000019,
+        "durationMs": 713.8447000000015,
         "reportRequests": 1,
-        "timeOrigin": 1796639245800.6,
-        "heap": 36933492,
+        "timeOrigin": 1796640148733.3,
+        "heap": 180476967,
         "dom": 3869,
         "paint": [
           {
             "name": "first-paint",
-            "startTime": 64
+            "startTime": 68
           },
           {
             "name": "first-contentful-paint",
-            "startTime": 64
+            "startTime": 68
           }
         ],
         "longTasks": [
           {
-            "startTime": 134.30000001192093,
-            "duration": 72
+            "startTime": 156.5,
+            "duration": 70
           },
           {
-            "startTime": 221.80000001192093,
-            "duration": 69
+            "startTime": 276,
+            "duration": 121
           },
           {
-            "startTime": 316.80000001192093,
-            "duration": 119
-          },
-          {
-            "startTime": 466.5,
-            "duration": 65
-          },
-          {
-            "startTime": 539,
-            "duration": 142
+            "startTime": 407.40000000596046,
+            "duration": 81
           }
         ],
         "resources": [
@@ -3060,37 +854,33 @@
             "transferSize": 2580748,
             "encodedBodySize": 2580448,
             "decodedBodySize": 12516739,
-            "duration": 538.5
+            "duration": 493.69999998807907
           }
         ]
       },
       {
         "label": "baseline",
-        "repeat": 5,
+        "repeat": 4,
         "scenario": "C→D",
-        "durationMs": 518.9910999999993,
+        "durationMs": 445.96680000000197,
         "reportRequests": 1,
-        "timeOrigin": 1796639246712.4,
-        "heap": 78784913,
+        "timeOrigin": 1796640149459.6,
+        "heap": 195533530,
         "dom": 1858,
         "paint": [
           {
             "name": "first-paint",
-            "startTime": 64
+            "startTime": 76
           },
           {
             "name": "first-contentful-paint",
-            "startTime": 64
+            "startTime": 76
           }
         ],
         "longTasks": [
           {
-            "startTime": 144.40000000596046,
-            "duration": 79
-          },
-          {
-            "startTime": 266.5,
-            "duration": 132
+            "startTime": 186.7000000178814,
+            "duration": 111
           }
         ],
         "resources": [
@@ -3098,33 +888,33 @@
             "transferSize": 2580748,
             "encodedBodySize": 2580448,
             "decodedBodySize": 12516739,
-            "duration": 402.40000000596046
+            "duration": 320.7000000178814
           }
         ]
       },
       {
         "label": "baseline",
-        "repeat": 5,
+        "repeat": 4,
         "scenario": "D→A",
-        "durationMs": 904.059199999996,
+        "durationMs": 848.2196999999978,
         "reportRequests": 1,
-        "timeOrigin": 1796639247234.6,
-        "heap": 90117923,
+        "timeOrigin": 1796640149896.9,
+        "heap": 52045169,
         "dom": 1994,
         "paint": [
           {
             "name": "first-paint",
-            "startTime": 116
+            "startTime": 64
           },
           {
             "name": "first-contentful-paint",
-            "startTime": 116
+            "startTime": 64
           }
         ],
         "longTasks": [
           {
-            "startTime": 182.80000001192093,
-            "duration": 118
+            "startTime": 183.09999999403954,
+            "duration": 113
           }
         ],
         "resources": [
@@ -3132,53 +922,1425 @@
             "transferSize": 2580748,
             "encodedBodySize": 2580448,
             "decodedBodySize": 12516739,
-            "duration": 325.7000000178814
+            "duration": 321.40000000596046
           }
         ]
       },
       {
-        "label": "baseline",
-        "repeat": 6,
+        "label": "candidate",
+        "repeat": 0,
         "scenario": "main→A",
-        "durationMs": 852.0108000000037,
+        "durationMs": 1329.517100000001,
         "reportRequests": 1,
-        "timeOrigin": 1796639248175,
-        "heap": 101961027,
+        "timeOrigin": 1796640151526.7,
+        "heap": 12398909,
         "dom": 1994,
         "paint": [
           {
             "name": "first-paint",
-            "startTime": 64
+            "startTime": 216
           },
           {
             "name": "first-contentful-paint",
-            "startTime": 64
+            "startTime": 216
           }
         ],
         "longTasks": [
           {
-            "startTime": 177.80000001192093,
+            "startTime": 291.10000002384186,
+            "duration": 124
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 441
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 0,
+        "scenario": "A→B",
+        "durationMs": 206.96680000000197,
+        "reportRequests": 0,
+        "timeOrigin": 1796640151526.7,
+        "heap": 25304983,
+        "dom": 3667,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 216
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 216
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 291.10000002384186,
+            "duration": 124
+          },
+          {
+            "startTime": 1310,
+            "duration": 119
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 441
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 0,
+        "scenario": "B→C",
+        "durationMs": 626.1480999999985,
+        "reportRequests": 0,
+        "timeOrigin": 1796640151526.7,
+        "heap": 50009153,
+        "dom": 5679,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 216
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 216
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 291.10000002384186,
+            "duration": 124
+          },
+          {
+            "startTime": 1310,
+            "duration": 119
+          },
+          {
+            "startTime": 1861.7000000178814,
+            "duration": 143
+          },
+          {
+            "startTime": 2118.2000000178814,
+            "duration": 150
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 441
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 0,
+        "scenario": "C→D",
+        "durationMs": 196.42859999999928,
+        "reportRequests": 0,
+        "timeOrigin": 1796640151526.7,
+        "heap": 66455131,
+        "dom": 5680,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 216
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 216
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 291.10000002384186,
+            "duration": 124
+          },
+          {
+            "startTime": 1310,
+            "duration": 119
+          },
+          {
+            "startTime": 1861.7000000178814,
+            "duration": 143
+          },
+          {
+            "startTime": 2118.2000000178814,
+            "duration": 150
+          },
+          {
+            "startTime": 2857.2000000178814,
+            "duration": 63
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 441
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 0,
+        "scenario": "D→A",
+        "durationMs": 694.3143000000018,
+        "reportRequests": 0,
+        "timeOrigin": 1796640151526.7,
+        "heap": 67074660,
+        "dom": 5680,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 216
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 216
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 291.10000002384186,
+            "duration": 124
+          },
+          {
+            "startTime": 1310,
+            "duration": 119
+          },
+          {
+            "startTime": 1861.7000000178814,
+            "duration": 143
+          },
+          {
+            "startTime": 2118.2000000178814,
+            "duration": 150
+          },
+          {
+            "startTime": 2857.2000000178814,
+            "duration": 63
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 441
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 1,
+        "scenario": "main→A",
+        "durationMs": 840.2765999999974,
+        "reportRequests": 1,
+        "timeOrigin": 1796640155984.3,
+        "heap": 90003760,
+        "dom": 1994,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 60
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 60
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 190.89999997615814,
+            "duration": 119
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 336.89999997615814
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 1,
+        "scenario": "A→B",
+        "durationMs": 142.1678000000029,
+        "reportRequests": 0,
+        "timeOrigin": 1796640155984.3,
+        "heap": 91555085,
+        "dom": 3667,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 60
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 60
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 190.89999997615814,
+            "duration": 119
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 336.89999997615814
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 1,
+        "scenario": "B→C",
+        "durationMs": 426.40109999999913,
+        "reportRequests": 0,
+        "timeOrigin": 1796640155984.3,
+        "heap": 53948501,
+        "dom": 5679,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 60
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 60
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 190.89999997615814,
+            "duration": 119
+          },
+          {
+            "startTime": 976.5999999940395,
+            "duration": 80
+          },
+          {
+            "startTime": 1094.8999999761581,
+            "duration": 81
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 336.89999997615814
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 1,
+        "scenario": "C→D",
+        "durationMs": 159.2655999999988,
+        "reportRequests": 0,
+        "timeOrigin": 1796640155984.3,
+        "heap": 57004332,
+        "dom": 5680,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 60
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 60
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 190.89999997615814,
+            "duration": 119
+          },
+          {
+            "startTime": 976.5999999940395,
+            "duration": 80
+          },
+          {
+            "startTime": 1094.8999999761581,
+            "duration": 81
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 336.89999997615814
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 1,
+        "scenario": "D→A",
+        "durationMs": 721.1484999999993,
+        "reportRequests": 0,
+        "timeOrigin": 1796640155984.3,
+        "heap": 57682937,
+        "dom": 5680,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 60
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 60
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 190.89999997615814,
+            "duration": 119
+          },
+          {
+            "startTime": 976.5999999940395,
+            "duration": 80
+          },
+          {
+            "startTime": 1094.8999999761581,
+            "duration": 81
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 336.89999997615814
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 2,
+        "scenario": "main→A",
+        "durationMs": 844.8535000000011,
+        "reportRequests": 1,
+        "timeOrigin": 1796640158307.1,
+        "heap": 98191117,
+        "dom": 1994,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 68
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 68
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 187,
+            "duration": 115
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 327.60000002384186
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 2,
+        "scenario": "A→B",
+        "durationMs": 139.22650000000067,
+        "reportRequests": 0,
+        "timeOrigin": 1796640158307.1,
+        "heap": 99767205,
+        "dom": 3667,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 68
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 68
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 187,
+            "duration": 115
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 327.60000002384186
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 2,
+        "scenario": "B→C",
+        "durationMs": 441.83450000000084,
+        "reportRequests": 0,
+        "timeOrigin": 1796640158307.1,
+        "heap": 104898479,
+        "dom": 5679,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 68
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 68
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 187,
+            "duration": 115
+          },
+          {
+            "startTime": 991.1000000238419,
+            "duration": 78
+          },
+          {
+            "startTime": 1106.7000000178814,
+            "duration": 93
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 327.60000002384186
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 2,
+        "scenario": "C→D",
+        "durationMs": 141.40149999999994,
+        "reportRequests": 0,
+        "timeOrigin": 1796640158307.1,
+        "heap": 109908722,
+        "dom": 5680,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 68
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 68
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 187,
+            "duration": 115
+          },
+          {
+            "startTime": 991.1000000238419,
+            "duration": 78
+          },
+          {
+            "startTime": 1106.7000000178814,
+            "duration": 93
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 327.60000002384186
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 2,
+        "scenario": "D→A",
+        "durationMs": 722.0119000000013,
+        "reportRequests": 0,
+        "timeOrigin": 1796640158307.1,
+        "heap": 110562545,
+        "dom": 5680,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 68
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 68
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 187,
+            "duration": 115
+          },
+          {
+            "startTime": 991.1000000238419,
+            "duration": 78
+          },
+          {
+            "startTime": 1106.7000000178814,
+            "duration": 93
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 327.60000002384186
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 3,
+        "scenario": "main→A",
+        "durationMs": 863.0529999999999,
+        "reportRequests": 1,
+        "timeOrigin": 1796640160658.7,
+        "heap": 144033045,
+        "dom": 1994,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 92
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 92
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 189.90000000596046,
+            "duration": 113
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 328.90000000596046
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 3,
+        "scenario": "A→B",
+        "durationMs": 139.68169999999736,
+        "reportRequests": 0,
+        "timeOrigin": 1796640160658.7,
+        "heap": 145492700,
+        "dom": 3667,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 92
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 92
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 189.90000000596046,
+            "duration": 113
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 328.90000000596046
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 3,
+        "scenario": "B→C",
+        "durationMs": 477.3784999999989,
+        "reportRequests": 0,
+        "timeOrigin": 1796640160658.7,
+        "heap": 134276825,
+        "dom": 5679,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 92
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 92
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 189.90000000596046,
+            "duration": 113
+          },
+          {
+            "startTime": 1001.6000000238419,
+            "duration": 82
+          },
+          {
+            "startTime": 1121.800000011921,
+            "duration": 110
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 328.90000000596046
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 3,
+        "scenario": "C→D",
+        "durationMs": 144.45980000000054,
+        "reportRequests": 0,
+        "timeOrigin": 1796640160658.7,
+        "heap": 139293468,
+        "dom": 5680,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 92
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 92
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 189.90000000596046,
+            "duration": 113
+          },
+          {
+            "startTime": 1001.6000000238419,
+            "duration": 82
+          },
+          {
+            "startTime": 1121.800000011921,
+            "duration": 110
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 328.90000000596046
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 3,
+        "scenario": "D→A",
+        "durationMs": 708.7296999999962,
+        "reportRequests": 0,
+        "timeOrigin": 1796640160658.7,
+        "heap": 139925395,
+        "dom": 5680,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 92
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 92
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 189.90000000596046,
+            "duration": 113
+          },
+          {
+            "startTime": 1001.6000000238419,
+            "duration": 82
+          },
+          {
+            "startTime": 1121.800000011921,
+            "duration": 110
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 328.90000000596046
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 4,
+        "scenario": "main→A",
+        "durationMs": 854.4045999999944,
+        "reportRequests": 1,
+        "timeOrigin": 1796640163030.9,
+        "heap": 173189599,
+        "dom": 1994,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 80
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 80
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 186,
             "duration": 112
           }
         ],
         "resources": [
           {
-            "transferSize": 2580748,
-            "encodedBodySize": 2580448,
-            "decodedBodySize": 12516739,
-            "duration": 315.09999999403954
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 324.19999998807907
           }
         ]
       },
       {
-        "label": "baseline",
+        "label": "candidate",
+        "repeat": 4,
+        "scenario": "A→B",
+        "durationMs": 160.13070000000153,
+        "reportRequests": 0,
+        "timeOrigin": 1796640163030.9,
+        "heap": 174648182,
+        "dom": 3667,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 80
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 80
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 186,
+            "duration": 112
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 324.19999998807907
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 4,
+        "scenario": "B→C",
+        "durationMs": 461.1478999999963,
+        "reportRequests": 0,
+        "timeOrigin": 1796640163030.9,
+        "heap": 163668229,
+        "dom": 5679,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 80
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 80
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 186,
+            "duration": 112
+          },
+          {
+            "startTime": 1020.4000000059605,
+            "duration": 91
+          },
+          {
+            "startTime": 1156.800000011921,
+            "duration": 88
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 324.19999998807907
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 4,
+        "scenario": "C→D",
+        "durationMs": 162.5097999999998,
+        "reportRequests": 0,
+        "timeOrigin": 1796640163030.9,
+        "heap": 168674520,
+        "dom": 5680,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 80
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 80
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 186,
+            "duration": 112
+          },
+          {
+            "startTime": 1020.4000000059605,
+            "duration": 91
+          },
+          {
+            "startTime": 1156.800000011921,
+            "duration": 88
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 324.19999998807907
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 4,
+        "scenario": "D→A",
+        "durationMs": 718.890800000001,
+        "reportRequests": 0,
+        "timeOrigin": 1796640163030.9,
+        "heap": 169252351,
+        "dom": 5680,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 80
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 80
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 186,
+            "duration": 112
+          },
+          {
+            "startTime": 1020.4000000059605,
+            "duration": 91
+          },
+          {
+            "startTime": 1156.800000011921,
+            "duration": 88
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 324.19999998807907
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 5,
+        "scenario": "main→A",
+        "durationMs": 1428.1141999999963,
+        "reportRequests": 1,
+        "timeOrigin": 1796640166190.9,
+        "heap": 12591343,
+        "dom": 1994,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 216
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 216
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 281.30000001192093,
+            "duration": 123
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 431.90000000596046
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 5,
+        "scenario": "A→B",
+        "durationMs": 251.38750000000437,
+        "reportRequests": 0,
+        "timeOrigin": 1796640166190.9,
+        "heap": 14527833,
+        "dom": 3667,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 216
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 216
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 281.30000001192093,
+            "duration": 123
+          },
+          {
+            "startTime": 1088.699999988079,
+            "duration": 120
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 431.90000000596046
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 5,
+        "scenario": "B→C",
+        "durationMs": 635.5169999999998,
+        "reportRequests": 0,
+        "timeOrigin": 1796640166190.9,
+        "heap": 46699583,
+        "dom": 5679,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 216
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 216
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 281.30000001192093,
+            "duration": 123
+          },
+          {
+            "startTime": 1088.699999988079,
+            "duration": 120
+          },
+          {
+            "startTime": 1337.9000000059605,
+            "duration": 144
+          },
+          {
+            "startTime": 1590.5,
+            "duration": 156
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 431.90000000596046
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 5,
+        "scenario": "C→D",
+        "durationMs": 195.71119999999792,
+        "reportRequests": 0,
+        "timeOrigin": 1796640166190.9,
+        "heap": 52064944,
+        "dom": 5680,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 216
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 216
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 281.30000001192093,
+            "duration": 123
+          },
+          {
+            "startTime": 1088.699999988079,
+            "duration": 120
+          },
+          {
+            "startTime": 1337.9000000059605,
+            "duration": 144
+          },
+          {
+            "startTime": 1590.5,
+            "duration": 156
+          },
+          {
+            "startTime": 1977.199999988079,
+            "duration": 59
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 431.90000000596046
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 5,
+        "scenario": "D→A",
+        "durationMs": 737.2699999999968,
+        "reportRequests": 0,
+        "timeOrigin": 1796640166190.9,
+        "heap": 52595345,
+        "dom": 5680,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 216
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 216
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 281.30000001192093,
+            "duration": 123
+          },
+          {
+            "startTime": 1088.699999988079,
+            "duration": 120
+          },
+          {
+            "startTime": 1337.9000000059605,
+            "duration": 144
+          },
+          {
+            "startTime": 1590.5,
+            "duration": 156
+          },
+          {
+            "startTime": 1977.199999988079,
+            "duration": 59
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 431.90000000596046
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 6,
+        "scenario": "main→A",
+        "durationMs": 855.6057000000001,
+        "reportRequests": 1,
+        "timeOrigin": 1796640169135.7,
+        "heap": 79906230,
+        "dom": 1994,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 64
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 64
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 182.10000002384186,
+            "duration": 118
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 327.60000002384186
+          }
+        ]
+      },
+      {
+        "label": "candidate",
         "repeat": 6,
         "scenario": "A→B",
-        "durationMs": 462.512999999999,
+        "durationMs": 142.53940000000148,
+        "reportRequests": 0,
+        "timeOrigin": 1796640169135.7,
+        "heap": 81430699,
+        "dom": 3667,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 64
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 64
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 182.10000002384186,
+            "duration": 118
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 327.60000002384186
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 6,
+        "scenario": "B→C",
+        "durationMs": 423.5069999999978,
+        "reportRequests": 0,
+        "timeOrigin": 1796640169135.7,
+        "heap": 85203568,
+        "dom": 5679,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 64
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 64
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 182.10000002384186,
+            "duration": 118
+          },
+          {
+            "startTime": 1004,
+            "duration": 78
+          },
+          {
+            "startTime": 1120.6000000238419,
+            "duration": 82
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 327.60000002384186
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 6,
+        "scenario": "C→D",
+        "durationMs": 142.89969999999448,
+        "reportRequests": 0,
+        "timeOrigin": 1796640169135.7,
+        "heap": 90260896,
+        "dom": 5680,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 64
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 64
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 182.10000002384186,
+            "duration": 118
+          },
+          {
+            "startTime": 1004,
+            "duration": 78
+          },
+          {
+            "startTime": 1120.6000000238419,
+            "duration": 82
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 327.60000002384186
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 6,
+        "scenario": "D→A",
+        "durationMs": 717.376400000001,
+        "reportRequests": 0,
+        "timeOrigin": 1796640169135.7,
+        "heap": 90906811,
+        "dom": 5680,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 64
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 64
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 182.10000002384186,
+            "duration": 118
+          },
+          {
+            "startTime": 1004,
+            "duration": 78
+          },
+          {
+            "startTime": 1120.6000000238419,
+            "duration": 82
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 327.60000002384186
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 7,
+        "scenario": "main→A",
+        "durationMs": 849.8382999999958,
         "reportRequests": 1,
-        "timeOrigin": 1796639249026.8,
-        "heap": 114245758,
-        "dom": 3530,
+        "timeOrigin": 1796640171485.3,
+        "heap": 94170932,
+        "dom": 1994,
         "paint": [
           {
             "name": "first-paint",
@@ -3191,7 +2353,631 @@
         ],
         "longTasks": [
           {
-            "startTime": 231.59999999403954,
+            "startTime": 186.2999999821186,
+            "duration": 146
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 358.2999999821186
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 7,
+        "scenario": "A→B",
+        "durationMs": 141.28740000000107,
+        "reportRequests": 0,
+        "timeOrigin": 1796640171485.3,
+        "heap": 95772834,
+        "dom": 3667,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 68
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 68
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 186.2999999821186,
+            "duration": 146
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 358.2999999821186
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 7,
+        "scenario": "B→C",
+        "durationMs": 422.1472999999969,
+        "reportRequests": 0,
+        "timeOrigin": 1796640171485.3,
+        "heap": 101860075,
+        "dom": 5679,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 68
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 68
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 186.2999999821186,
+            "duration": 146
+          },
+          {
+            "startTime": 981.1999999880791,
+            "duration": 79
+          },
+          {
+            "startTime": 1098.5,
+            "duration": 81
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 358.2999999821186
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 7,
+        "scenario": "C→D",
+        "durationMs": 140.4291000000012,
+        "reportRequests": 0,
+        "timeOrigin": 1796640171485.3,
+        "heap": 106871596,
+        "dom": 5680,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 68
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 68
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 186.2999999821186,
+            "duration": 146
+          },
+          {
+            "startTime": 981.1999999880791,
+            "duration": 79
+          },
+          {
+            "startTime": 1098.5,
+            "duration": 81
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 358.2999999821186
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 7,
+        "scenario": "D→A",
+        "durationMs": 717.9104000000007,
+        "reportRequests": 0,
+        "timeOrigin": 1796640171485.3,
+        "heap": 107586023,
+        "dom": 5680,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 68
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 68
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 186.2999999821186,
+            "duration": 146
+          },
+          {
+            "startTime": 981.1999999880791,
+            "duration": 79
+          },
+          {
+            "startTime": 1098.5,
+            "duration": 81
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 358.2999999821186
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 8,
+        "scenario": "main→A",
+        "durationMs": 884.8991999999998,
+        "reportRequests": 1,
+        "timeOrigin": 1796640173801.3,
+        "heap": 141140487,
+        "dom": 1994,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 84
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 84
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 202.69999998807907,
+            "duration": 111
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 340.59999999403954
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 8,
+        "scenario": "A→B",
+        "durationMs": 141.08879999999772,
+        "reportRequests": 0,
+        "timeOrigin": 1796640173801.3,
+        "heap": 142696706,
+        "dom": 3667,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 84
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 84
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 202.69999998807907,
+            "duration": 111
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 340.59999999403954
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 8,
+        "scenario": "B→C",
+        "durationMs": 444.65699999999924,
+        "reportRequests": 0,
+        "timeOrigin": 1796640173801.3,
+        "heap": 131388011,
+        "dom": 5679,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 84
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 84
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 202.69999998807907,
+            "duration": 111
+          },
+          {
+            "startTime": 1010.0999999940395,
+            "duration": 99
+          },
+          {
+            "startTime": 1148,
+            "duration": 82
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 340.59999999403954
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 8,
+        "scenario": "C→D",
+        "durationMs": 141.42960000000312,
+        "reportRequests": 0,
+        "timeOrigin": 1796640173801.3,
+        "heap": 136389294,
+        "dom": 5680,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 84
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 84
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 202.69999998807907,
+            "duration": 111
+          },
+          {
+            "startTime": 1010.0999999940395,
+            "duration": 99
+          },
+          {
+            "startTime": 1148,
+            "duration": 82
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 340.59999999403954
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 8,
+        "scenario": "D→A",
+        "durationMs": 718.654300000002,
+        "reportRequests": 0,
+        "timeOrigin": 1796640173801.3,
+        "heap": 136976017,
+        "dom": 5680,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 84
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 84
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 202.69999998807907,
+            "duration": 111
+          },
+          {
+            "startTime": 1010.0999999940395,
+            "duration": 99
+          },
+          {
+            "startTime": 1148,
+            "duration": 82
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 340.59999999403954
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 9,
+        "scenario": "main→A",
+        "durationMs": 854.7275000000009,
+        "reportRequests": 1,
+        "timeOrigin": 1796640176156.8,
+        "heap": 170144541,
+        "dom": 1994,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 68
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 68
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 181.7999999821186,
+            "duration": 112
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 319.7999999821186
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 9,
+        "scenario": "A→B",
+        "durationMs": 141.49870000000374,
+        "reportRequests": 0,
+        "timeOrigin": 1796640176156.8,
+        "heap": 171699840,
+        "dom": 3667,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 68
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 68
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 181.7999999821186,
+            "duration": 112
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 319.7999999821186
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 9,
+        "scenario": "B→C",
+        "durationMs": 423.9679000000033,
+        "reportRequests": 0,
+        "timeOrigin": 1796640176156.8,
+        "heap": 76403717,
+        "dom": 5679,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 68
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 68
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 181.7999999821186,
+            "duration": 112
+          },
+          {
+            "startTime": 1000.6999999880791,
+            "duration": 81
+          },
+          {
+            "startTime": 1121.5999999940395,
+            "duration": 81
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 319.7999999821186
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 9,
+        "scenario": "C→D",
+        "durationMs": 141.91289999999572,
+        "reportRequests": 0,
+        "timeOrigin": 1796640176156.8,
+        "heap": 75101618,
+        "dom": 5680,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 68
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 68
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 181.7999999821186,
+            "duration": 112
+          },
+          {
+            "startTime": 1000.6999999880791,
+            "duration": 81
+          },
+          {
+            "startTime": 1121.5999999940395,
+            "duration": 81
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 319.7999999821186
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 9,
+        "scenario": "D→A",
+        "durationMs": 721.2427000000025,
+        "reportRequests": 0,
+        "timeOrigin": 1796640176156.8,
+        "heap": 75667059,
+        "dom": 5680,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 68
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 68
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 181.7999999821186,
+            "duration": 112
+          },
+          {
+            "startTime": 1000.6999999880791,
+            "duration": 81
+          },
+          {
+            "startTime": 1121.5999999940395,
+            "duration": 81
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 319.7999999821186
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 5,
+        "scenario": "main→A",
+        "durationMs": 1026.2387999999992,
+        "reportRequests": 1,
+        "timeOrigin": 1796640178935.2,
+        "heap": 12567328,
+        "dom": 1994,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 212
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 212
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 39.79999998211861,
+            "duration": 124
+          },
+          {
+            "startTime": 307.2999999821186,
+            "duration": 122
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 456
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 5,
+        "scenario": "A→B",
+        "durationMs": 550.2713999999978,
+        "reportRequests": 1,
+        "timeOrigin": 1796640179934.9,
+        "heap": 16256849,
+        "dom": 3530,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 60
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 60
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 126.90000000596046,
+            "duration": 121
+          },
+          {
+            "startTime": 306.40000000596046,
             "duration": 115
           }
         ],
@@ -3200,18 +2986,18 @@
             "transferSize": 2580748,
             "encodedBodySize": 2580448,
             "decodedBodySize": 12516739,
-            "duration": 350.09999999403954
+            "duration": 425.5
           }
         ]
       },
       {
         "label": "baseline",
-        "repeat": 6,
+        "repeat": 5,
         "scenario": "B→C",
-        "durationMs": 729.5573000000004,
+        "durationMs": 910.3312000000005,
         "reportRequests": 1,
-        "timeOrigin": 1796639249499.6,
-        "heap": 69604321,
+        "timeOrigin": 1796640180487,
+        "heap": 36243224,
         "dom": 3869,
         "paint": [
           {
@@ -3225,16 +3011,24 @@
         ],
         "longTasks": [
           {
-            "startTime": 160.7000000178814,
+            "startTime": 131.09999999403954,
             "duration": 73
           },
           {
-            "startTime": 282.7000000178814,
-            "duration": 120
+            "startTime": 218.90000000596046,
+            "duration": 70
           },
           {
-            "startTime": 413.80000001192093,
-            "duration": 81
+            "startTime": 315.5,
+            "duration": 118
+          },
+          {
+            "startTime": 463.7000000178814,
+            "duration": 65
+          },
+          {
+            "startTime": 535.0999999940395,
+            "duration": 144
           }
         ],
         "resources": [
@@ -3242,7 +3036,189 @@
             "transferSize": 2580748,
             "encodedBodySize": 2580448,
             "decodedBodySize": 12516739,
-            "duration": 499.80000001192093
+            "duration": 534.5999999940395
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 5,
+        "scenario": "C→D",
+        "durationMs": 481.5361000000048,
+        "reportRequests": 1,
+        "timeOrigin": 1796640181397.7,
+        "heap": 78263489,
+        "dom": 1858,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 80
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 80
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 147.5,
+            "duration": 74
+          },
+          {
+            "startTime": 260.39999997615814,
+            "duration": 121
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 385.39999997615814
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 5,
+        "scenario": "D→A",
+        "durationMs": 919.0144999999975,
+        "reportRequests": 1,
+        "timeOrigin": 1796640181883.7,
+        "heap": 89503011,
+        "dom": 1994,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 128
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 128
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 190.40000000596046,
+            "duration": 113
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 328.10000002384186
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 6,
+        "scenario": "main→A",
+        "durationMs": 853.0121999999974,
+        "reportRequests": 1,
+        "timeOrigin": 1796640182835.7,
+        "heap": 101311305,
+        "dom": 1994,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 64
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 64
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 177.19999998807907,
+            "duration": 123
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 325.89999997615814
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 6,
+        "scenario": "A→B",
+        "durationMs": 463.0751999999993,
+        "reportRequests": 1,
+        "timeOrigin": 1796640183696.1,
+        "heap": 113776448,
+        "dom": 3530,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 76
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 76
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 228.30000001192093,
+            "duration": 113
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 345.30000001192093
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 6,
+        "scenario": "B→C",
+        "durationMs": 751.8468999999968,
+        "reportRequests": 1,
+        "timeOrigin": 1796640184158,
+        "heap": 46216774,
+        "dom": 3869,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 80
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 80
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 162.80000001192093,
+            "duration": 77
+          },
+          {
+            "startTime": 289.5,
+            "duration": 119
+          },
+          {
+            "startTime": 418.7000000178814,
+            "duration": 105
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 561.9000000059605
           }
         ]
       },
@@ -3250,25 +3226,25 @@
         "label": "baseline",
         "repeat": 6,
         "scenario": "C→D",
-        "durationMs": 427.9203000000052,
+        "durationMs": 429.21340000000055,
         "reportRequests": 1,
-        "timeOrigin": 1796639250225,
-        "heap": 103050017,
+        "timeOrigin": 1796640184904.7,
+        "heap": 84691224,
         "dom": 1858,
         "paint": [
           {
             "name": "first-paint",
-            "startTime": 64
+            "startTime": 68
           },
           {
             "name": "first-contentful-paint",
-            "startTime": 64
+            "startTime": 68
           }
         ],
         "longTasks": [
           {
-            "startTime": 198.30000001192093,
-            "duration": 120
+            "startTime": 186.59999999403954,
+            "duration": 111
           }
         ],
         "resources": [
@@ -3276,7 +3252,7 @@
             "transferSize": 2580748,
             "encodedBodySize": 2580448,
             "decodedBodySize": 12516739,
-            "duration": 342.09999999403954
+            "duration": 322.89999997615814
           }
         ]
       },
@@ -3284,25 +3260,25 @@
         "label": "baseline",
         "repeat": 6,
         "scenario": "D→A",
-        "durationMs": 850.5900000000038,
+        "durationMs": 866.6800999999978,
         "reportRequests": 1,
-        "timeOrigin": 1796639250652.1,
-        "heap": 114534406,
+        "timeOrigin": 1796640185344.6,
+        "heap": 94778345,
         "dom": 1994,
         "paint": [
           {
             "name": "first-paint",
-            "startTime": 68
+            "startTime": 76
           },
           {
             "name": "first-contentful-paint",
-            "startTime": 68
+            "startTime": 76
           }
         ],
         "longTasks": [
           {
-            "startTime": 183.5,
-            "duration": 112
+            "startTime": 189.5,
+            "duration": 111
           }
         ],
         "resources": [
@@ -3310,7 +3286,7 @@
             "transferSize": 2580748,
             "encodedBodySize": 2580448,
             "decodedBodySize": 12516739,
-            "duration": 321.90000000596046
+            "duration": 326.10000002384186
           }
         ]
       },
@@ -3318,11 +3294,79 @@
         "label": "baseline",
         "repeat": 7,
         "scenario": "main→A",
-        "durationMs": 846.3458000000028,
+        "durationMs": 837.9838999999993,
         "reportRequests": 1,
-        "timeOrigin": 1796639251539.8,
-        "heap": 126139359,
+        "timeOrigin": 1796640186238.8,
+        "heap": 106437384,
         "dom": 1994,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 68
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 68
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 189.09999999403954,
+            "duration": 111
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 326.19999998807907
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 7,
+        "scenario": "A→B",
+        "durationMs": 463.48709999999846,
+        "reportRequests": 1,
+        "timeOrigin": 1796640187086.6,
+        "heap": 118951406,
+        "dom": 3530,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 76
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 76
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 205.10000002384186,
+            "duration": 111
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 340.2000000178814
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 7,
+        "scenario": "B→C",
+        "durationMs": 727.167100000006,
+        "reportRequests": 1,
+        "timeOrigin": 1796640187545.8,
+        "heap": 52526943,
+        "dom": 3869,
         "paint": [
           {
             "name": "first-paint",
@@ -3335,7 +3379,49 @@
         ],
         "longTasks": [
           {
-            "startTime": 190.09999999403954,
+            "startTime": 151.69999998807907,
+            "duration": 77
+          },
+          {
+            "startTime": 278.30000001192093,
+            "duration": 119
+          },
+          {
+            "startTime": 407.59999999403954,
+            "duration": 100
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 546
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 7,
+        "scenario": "C→D",
+        "durationMs": 429.48539999999775,
+        "reportRequests": 1,
+        "timeOrigin": 1796640188275.3,
+        "heap": 90070592,
+        "dom": 1858,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 68
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 68
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 198.40000000596046,
             "duration": 112
           }
         ],
@@ -3344,32 +3430,100 @@
             "transferSize": 2580748,
             "encodedBodySize": 2580448,
             "decodedBodySize": 12516739,
-            "duration": 328
+            "duration": 333.7999999821186
           }
         ]
       },
       {
         "label": "baseline",
         "repeat": 7,
-        "scenario": "A→B",
-        "durationMs": 463.0472000000009,
+        "scenario": "D→A",
+        "durationMs": 883.303700000004,
         "reportRequests": 1,
-        "timeOrigin": 1796639252397.1,
-        "heap": 138485177,
-        "dom": 3530,
+        "timeOrigin": 1796640188703.2,
+        "heap": 100009209,
+        "dom": 1994,
         "paint": [
           {
             "name": "first-paint",
-            "startTime": 60
+            "startTime": 88
           },
           {
             "name": "first-contentful-paint",
-            "startTime": 60
+            "startTime": 88
           }
         ],
         "longTasks": [
           {
-            "startTime": 231.09999999403954,
+            "startTime": 199.89999997615814,
+            "duration": 111
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 336.7999999821186
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 8,
+        "scenario": "main→A",
+        "durationMs": 850.5253999999986,
+        "reportRequests": 1,
+        "timeOrigin": 1796640189621.2,
+        "heap": 111595740,
+        "dom": 1994,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 68
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 68
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 190.5,
+            "duration": 111
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 327.09999999403954
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 8,
+        "scenario": "A→B",
+        "durationMs": 463.9684000000052,
+        "reportRequests": 1,
+        "timeOrigin": 1796640190485.5,
+        "heap": 124028378,
+        "dom": 3530,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 80
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 80
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 232.5,
             "duration": 114
           }
         ],
@@ -3378,40 +3532,218 @@
             "transferSize": 2580748,
             "encodedBodySize": 2580448,
             "decodedBodySize": 12516739,
-            "duration": 348.90000000596046
+            "duration": 350.2000000178814
           }
         ]
       },
       {
         "label": "baseline",
-        "repeat": 7,
+        "repeat": 8,
         "scenario": "B→C",
-        "durationMs": 727.4922000000006,
+        "durationMs": 714.0048999999999,
         "reportRequests": 1,
-        "timeOrigin": 1796639252853.2,
-        "heap": 188297777,
+        "timeOrigin": 1796640190943,
+        "heap": 77773414,
         "dom": 3869,
         "paint": [
           {
             "name": "first-paint",
-            "startTime": 84
+            "startTime": 68
           },
           {
             "name": "first-contentful-paint",
-            "startTime": 84
+            "startTime": 68
           }
         ],
         "longTasks": [
           {
-            "startTime": 168.60000002384186,
-            "duration": 77
+            "startTime": 153.09999999403954,
+            "duration": 76
           },
           {
-            "startTime": 295,
+            "startTime": 278.80000001192093,
             "duration": 121
           },
           {
-            "startTime": 427,
+            "startTime": 411,
+            "duration": 82
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 498.30000001192093
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 8,
+        "scenario": "C→D",
+        "durationMs": 439.84999999999854,
+        "reportRequests": 1,
+        "timeOrigin": 1796640191668.1,
+        "heap": 111236605,
+        "dom": 1858,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 96
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 96
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 194.10000002384186,
+            "duration": 111
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 328.90000000596046
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 8,
+        "scenario": "D→A",
+        "durationMs": 867.4863000000041,
+        "reportRequests": 1,
+        "timeOrigin": 1796640192106.9,
+        "heap": 122735842,
+        "dom": 1994,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 76
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 76
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 200.7999999821186,
+            "duration": 112
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 338.7999999821186
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 9,
+        "scenario": "main→A",
+        "durationMs": 837.6373999999996,
+        "reportRequests": 1,
+        "timeOrigin": 1796640193010.8,
+        "heap": 134314805,
+        "dom": 1994,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 76
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 76
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 185.69999998807907,
+            "duration": 111
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 323.09999999403954
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 9,
+        "scenario": "A→B",
+        "durationMs": 500.58439999999973,
+        "reportRequests": 1,
+        "timeOrigin": 1796640193855.1,
+        "heap": 146652863,
+        "dom": 3530,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 96
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 96
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 249,
+            "duration": 115
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 368.09999999403954
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 9,
+        "scenario": "B→C",
+        "durationMs": 732.5532000000021,
+        "reportRequests": 1,
+        "timeOrigin": 1796640194351.4,
+        "heap": 196465055,
+        "dom": 3869,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 100
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 100
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 170.59999999403954,
+            "duration": 77
+          },
+          {
+            "startTime": 297.69999998807907,
+            "duration": 122
+          },
+          {
+            "startTime": 430.59999999403954,
             "duration": 80
           }
         ],
@@ -3420,299 +3752,19 @@
             "transferSize": 2580748,
             "encodedBodySize": 2580448,
             "decodedBodySize": 12516739,
-            "duration": 512.1000000238419
-          }
-        ]
-      },
-      {
-        "label": "baseline",
-        "repeat": 7,
-        "scenario": "C→D",
-        "durationMs": 452.6825000000026,
-        "reportRequests": 1,
-        "timeOrigin": 1796639253587.9,
-        "heap": 203382184,
-        "dom": 1858,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 100
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 100
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 211.80000001192093,
-            "duration": 111
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580748,
-            "encodedBodySize": 2580448,
-            "decodedBodySize": 12516739,
-            "duration": 346.5
-          }
-        ]
-      },
-      {
-        "label": "baseline",
-        "repeat": 7,
-        "scenario": "D→A",
-        "durationMs": 867.8131999999969,
-        "reportRequests": 1,
-        "timeOrigin": 1796639254040.8,
-        "heap": 212490988,
-        "dom": 1994,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 80
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 80
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 193,
-            "duration": 114
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580748,
-            "encodedBodySize": 2580448,
-            "decodedBodySize": 12516739,
-            "duration": 333.09999999403954
-          }
-        ]
-      },
-      {
-        "label": "baseline",
-        "repeat": 8,
-        "scenario": "main→A",
-        "durationMs": 844.0285000000003,
-        "reportRequests": 1,
-        "timeOrigin": 1796639254939.1,
-        "heap": 224007054,
-        "dom": 1994,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 72
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 72
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 181,
-            "duration": 118
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580748,
-            "encodedBodySize": 2580448,
-            "decodedBodySize": 12516739,
-            "duration": 326.30000001192093
-          }
-        ]
-      },
-      {
-        "label": "baseline",
-        "repeat": 8,
-        "scenario": "A→B",
-        "durationMs": 463.77470000000176,
-        "reportRequests": 1,
-        "timeOrigin": 1796639255787.8,
-        "heap": 236390060,
-        "dom": 3530,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 88
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 88
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 232.40000000596046,
-            "duration": 114
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580748,
-            "encodedBodySize": 2580448,
-            "decodedBodySize": 12516739,
-            "duration": 349.90000000596046
-          }
-        ]
-      },
-      {
-        "label": "baseline",
-        "repeat": 8,
-        "scenario": "B→C",
-        "durationMs": 763.9585000000006,
-        "reportRequests": 1,
-        "timeOrigin": 1796639256258.6,
-        "heap": 76545262,
-        "dom": 3869,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 80
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 80
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 160.90000000596046,
-            "duration": 81
-          },
-          {
-            "startTime": 292.30000001192093,
-            "duration": 120
-          },
-          {
-            "startTime": 422.5,
-            "duration": 117
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580748,
-            "encodedBodySize": 2580448,
-            "decodedBodySize": 12516739,
-            "duration": 577.3000000119209
-          }
-        ]
-      },
-      {
-        "label": "baseline",
-        "repeat": 8,
-        "scenario": "C→D",
-        "durationMs": 434.04709999999614,
-        "reportRequests": 1,
-        "timeOrigin": 1796639257025.6,
-        "heap": 113016463,
-        "dom": 1858,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 64
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 64
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 188.30000001192093,
-            "duration": 113
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580748,
-            "encodedBodySize": 2580448,
-            "decodedBodySize": 12516739,
-            "duration": 326
-          }
-        ]
-      },
-      {
-        "label": "baseline",
-        "repeat": 8,
-        "scenario": "D→A",
-        "durationMs": 864.5915999999997,
-        "reportRequests": 1,
-        "timeOrigin": 1796639257463.6,
-        "heap": 122828280,
-        "dom": 1994,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 76
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 76
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 194.80000001192093,
-            "duration": 112
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580748,
-            "encodedBodySize": 2580448,
-            "decodedBodySize": 12516739,
-            "duration": 332.40000000596046
+            "duration": 515.5999999940395
           }
         ]
       },
       {
         "label": "baseline",
         "repeat": 9,
-        "scenario": "main→A",
-        "durationMs": 846.7950000000055,
+        "scenario": "C→D",
+        "durationMs": 427.3325000000041,
         "reportRequests": 1,
-        "timeOrigin": 1796639258354.1,
-        "heap": 134462839,
-        "dom": 1994,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 52
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 52
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 172.60000002384186,
-            "duration": 113
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580748,
-            "encodedBodySize": 2580448,
-            "decodedBodySize": 12516739,
-            "duration": 311.30000001192093
-          }
-        ]
-      },
-      {
-        "label": "baseline",
-        "repeat": 9,
-        "scenario": "A→B",
-        "durationMs": 481.8441000000021,
-        "reportRequests": 1,
-        "timeOrigin": 1796639259209,
-        "heap": 146796777,
-        "dom": 3530,
+        "timeOrigin": 1796640195083.3,
+        "heap": 211580210,
+        "dom": 1858,
         "paint": [
           {
             "name": "first-paint",
@@ -3725,7 +3777,7 @@
         ],
         "longTasks": [
           {
-            "startTime": 250.59999999403954,
+            "startTime": 202.7999999821186,
             "duration": 113
           }
         ],
@@ -3734,19 +3786,19 @@
             "transferSize": 2580748,
             "encodedBodySize": 2580448,
             "decodedBodySize": 12516739,
-            "duration": 367.7000000178814
+            "duration": 339
           }
         ]
       },
       {
         "label": "baseline",
         "repeat": 9,
-        "scenario": "B→C",
-        "durationMs": 710.2531999999919,
+        "scenario": "D→A",
+        "durationMs": 855.4675999999963,
         "reportRequests": 1,
-        "timeOrigin": 1796639259688.7,
-        "heap": 196516517,
-        "dom": 3869,
+        "timeOrigin": 1796640195510.9,
+        "heap": 220513706,
+        "dom": 1994,
         "paint": [
           {
             "name": "first-paint",
@@ -3759,16 +3811,8 @@
         ],
         "longTasks": [
           {
-            "startTime": 151.69999998807907,
-            "duration": 76
-          },
-          {
-            "startTime": 278.2999999821186,
-            "duration": 124
-          },
-          {
-            "startTime": 412.39999997615814,
-            "duration": 81
+            "startTime": 194.5,
+            "duration": 182
           }
         ],
         "resources": [
@@ -3776,75 +3820,7 @@
             "transferSize": 2580748,
             "encodedBodySize": 2580448,
             "decodedBodySize": 12516739,
-            "duration": 498.7999999821186
-          }
-        ]
-      },
-      {
-        "label": "baseline",
-        "repeat": 9,
-        "scenario": "C→D",
-        "durationMs": 428.1840000000084,
-        "reportRequests": 1,
-        "timeOrigin": 1796639260400.8,
-        "heap": 211582332,
-        "dom": 1858,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 84
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 84
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 208.39999997615814,
-            "duration": 111
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580748,
-            "encodedBodySize": 2580448,
-            "decodedBodySize": 12516739,
-            "duration": 343.19999998807907
-          }
-        ]
-      },
-      {
-        "label": "baseline",
-        "repeat": 9,
-        "scenario": "D→A",
-        "durationMs": 865.5,
-        "reportRequests": 1,
-        "timeOrigin": 1796639260828.1,
-        "heap": 220602032,
-        "dom": 1994,
-        "paint": [
-          {
-            "name": "first-paint",
-            "startTime": 88
-          },
-          {
-            "name": "first-contentful-paint",
-            "startTime": 88
-          }
-        ],
-        "longTasks": [
-          {
-            "startTime": 195.80000001192093,
-            "duration": 113
-          }
-        ],
-        "resources": [
-          {
-            "transferSize": 2580748,
-            "encodedBodySize": 2580448,
-            "decodedBodySize": 12516739,
-            "duration": 335.40000000596046
+            "duration": 412.90000000596046
           }
         ]
       }
@@ -4142,71 +4118,71 @@
         "scenario": "main→A",
         "baseline": {
           "n": 10,
-          "median": 856.4698500000013,
-          "p90": 1025.511400000003
+          "median": 850.4647499999992,
+          "p90": 1026.2387999999992
         },
         "candidate": {
           "n": 10,
-          "median": 851.5048999999999,
-          "p90": 1296.6354999999967
+          "median": 855.1666000000005,
+          "p90": 1329.517100000001
         },
-        "improvementPercent": 0.5796993320899038
+        "improvementPercent": -0.5528565410854819
       },
       {
         "scenario": "A→B",
         "baseline": {
           "n": 10,
-          "median": 483.0613000000012,
-          "p90": 551.7160000000003
+          "median": 491.0500000000011,
+          "p90": 554.1525999999994
         },
         "candidate": {
           "n": 10,
-          "median": 143.2219499999992,
-          "p90": 223.9324000000015
+          "median": 141.83325000000332,
+          "p90": 206.96680000000197
         },
-        "improvementPercent": 70.35118524294974
+        "improvementPercent": 71.11633234904735
       },
       {
         "scenario": "B→C",
         "baseline": {
           "n": 10,
-          "median": 755.5607500000006,
-          "p90": 981.5877
+          "median": 732.6573500000004,
+          "p90": 910.3312000000005
         },
         "candidate": {
           "n": 10,
-          "median": 441.84900000000016,
-          "p90": 626.0708999999988
+          "median": 443.24575000000004,
+          "p90": 626.1480999999985
         },
-        "improvementPercent": 41.52038734145469
+        "improvementPercent": 39.50163060535736
       },
       {
         "scenario": "C→D",
         "baseline": {
           "n": 10,
-          "median": 447.29980000000023,
-          "p90": 482.7978000000003
+          "median": 437.5441499999988,
+          "p90": 464.54449999999997
         },
         "candidate": {
           "n": 10,
-          "median": 144.12424999999712,
-          "p90": 192.6208000000006
+          "median": 143.6797499999975,
+          "p90": 195.71119999999792
         },
-        "improvementPercent": 67.77904886163664
+        "improvementPercent": 67.16222808601191
       },
       {
         "scenario": "D→A",
         "baseline": {
           "n": 10,
-          "median": 865.0457999999999,
-          "p90": 904.059199999996
+          "median": 863.4743999999992,
+          "p90": 883.303700000004
         },
         "candidate": {
           "n": 10,
-          "median": 719.1898000000019,
-          "p90": 723.2387999999992
+          "median": 718.7725500000015,
+          "p90": 722.0119000000013
         },
-        "improvementPercent": 16.86107255823888
+        "improvementPercent": 16.758093812624647
       }
     ]
   },
@@ -4339,8 +4315,8 @@
       },
       "candidate": {
         "files": 20,
-        "totalBytes": 1501048,
-        "gzipBytes": 447679
+        "totalBytes": 1501345,
+        "gzipBytes": 447823
       }
     },
     "dataShape": {
@@ -4477,7 +4453,7 @@
     "runtimeFiles": [
       {
         "path": "web/features/dashboard/embedded-report.tsx",
-        "sha256": "651204c569e2ccb73f5d14848af9d9787c12d1bd03b6f6336d3be4621bb04ff9"
+        "sha256": "f9d71accf8796faa76ef3f4101c834dd3b3dae52601696d8a0a434a8aa5bf96d"
       },
       {
         "path": "web/app/protected/(analysis)/layout.tsx",
@@ -4486,18 +4462,34 @@
       {
         "path": "web/lib/report-navigation.ts",
         "sha256": "e364376fa73934a82ee4a7506e19016d0327268706b9ae4195dc1092c4017970"
+      },
+      {
+        "path": "web/app/api/auth/session/route.ts",
+        "sha256": "788e1c921956621a03aa7deab41d1d1827e1ac1159784d6f5aa7307e9b362160"
       }
     ]
   },
   "regression": {
-    "date": "2026-12-07T10:25:07.918Z",
+    "date": "2026-12-07T10:40:23.544Z",
     "checks": [
+      {
+        "name": "chrome: session probe denies unauthenticated access without response data",
+        "status": "PASS"
+      },
       {
         "name": "chrome: unauthenticated page/API denied",
         "status": "PASS"
       },
       {
         "name": "chrome: login and three main charts",
+        "status": "PASS"
+      },
+      {
+        "name": "chrome: session probe confirms authenticated access without response data",
+        "status": "PASS"
+      },
+      {
+        "name": "chrome: auth provider failure remains unavailable, not expired session",
         "status": "PASS"
       },
       {
@@ -4568,6 +4560,18 @@
         "status": "PASS"
       },
       {
+        "name": "chrome: offline history preserves report and simulation",
+        "status": "PASS"
+      },
+      {
+        "name": "chrome: offline focus/visibility preserve report and simulation",
+        "status": "PASS"
+      },
+      {
+        "name": "chrome: session 500 on focus/visibility preserves report and simulation",
+        "status": "PASS"
+      },
+      {
         "name": "chrome: revisit preserves simulation input",
         "status": "PASS"
       },
@@ -4616,11 +4620,23 @@
         "status": "PASS"
       },
       {
+        "name": "msedge: session probe denies unauthenticated access without response data",
+        "status": "PASS"
+      },
+      {
         "name": "msedge: unauthenticated page/API denied",
         "status": "PASS"
       },
       {
         "name": "msedge: login and three main charts",
+        "status": "PASS"
+      },
+      {
+        "name": "msedge: session probe confirms authenticated access without response data",
+        "status": "PASS"
+      },
+      {
+        "name": "msedge: auth provider failure remains unavailable, not expired session",
         "status": "PASS"
       },
       {
@@ -4691,6 +4707,18 @@
         "status": "PASS"
       },
       {
+        "name": "msedge: offline history preserves report and simulation",
+        "status": "PASS"
+      },
+      {
+        "name": "msedge: offline focus/visibility preserve report and simulation",
+        "status": "PASS"
+      },
+      {
+        "name": "msedge: session 500 on focus/visibility preserves report and simulation",
+        "status": "PASS"
+      },
+      {
         "name": "msedge: revisit preserves simulation input",
         "status": "PASS"
       },
@@ -4744,8 +4772,8 @@
       {
         "channel": "chrome",
         "cycles": 5,
-        "documents": 5,
-        "nodes": 11582,
+        "documents": 6,
+        "nodes": 11586,
         "jsEventListeners": 1415,
         "bootedScripts": 5
       },
@@ -4768,8 +4796,8 @@
       {
         "channel": "msedge",
         "cycles": 5,
-        "documents": 5,
-        "nodes": 11582,
+        "documents": 3,
+        "nodes": 11574,
         "jsEventListeners": 1415,
         "bootedScripts": 5
       },
@@ -6443,11 +6471,11 @@
   "reviews": {
     "editor": {
       "initialReviewedCommit": "123cecdc0fa2a54c000758225b080f9349f6c02f",
-      "finalReviewedCommit": "d853b065e3179716d1fd306835213fcffb200929",
-      "result": "Final 100 samples and document scope independently rechecked; no P0/P1/mandatory P2 in editorial review; no tests rerun or production access"
+      "subsequentReviewedCommit": "d853b065e3179716d1fd306835213fcffb200929",
+      "result": "prior evidence and mandatory wording fixes independently rechecked; latest changed evidence awaiting recheck"
     },
     "vera": {
-      "result": "P1 network failure crash and P2 HTTP error recovery fixed by author; final independent recheck pending"
+      "result": "original network failure crash and HTTP error recovery independently confirmed fixed; later refresh failure regression replaced with non-destructive session probe and independently rechecking"
     }
   }
 }

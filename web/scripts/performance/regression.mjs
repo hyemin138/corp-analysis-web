@@ -23,10 +23,17 @@ const series=(ids)=>ids.map((id,j)=>({id,label:id,unit:id==='KCCI'?'pt':'fixture
   page.on('pageerror',e=>out.errors.push({channel,message:e.message}));
   const base='http://127.0.0.1:4321';
   const unauth=await context.request.get(base+'/api/dashboard-report');assert.equal(unauth.status(),401);assert.equal(unauth.headers()['cache-control'],'no-store');
+  const sessionCheck=await context.request.get(base+'/api/auth/session');assert.equal(sessionCheck.status(),401);assert.equal(sessionCheck.headers()['cache-control'],'private, no-store');pass(channel+': session probe denies unauthenticated access without response data');
   await page.goto(base+'/protected/c');assert.ok(page.url().endsWith('/auth/login'));pass(channel+': unauthenticated page/API denied');
   let failOil=false;
   await page.route('**/api/market/*',route=>{const key=new URL(route.request().url()).pathname.split('/').pop();return route.fulfill({status:key==='oil'&&failOil?502:200,contentType:'application/json',body:JSON.stringify(key==='oil'&&failOil?{success:false,data:null,source:'fixture',fetchedAt:null,error:'Fixture network failure'}:{success:true,data:{series:series(key==='oil'?['RWTC','RBRTE']:key==='freight'?['KCCI','KUWI','KUEI','KNEI']:['EXIM_USDKRW'])},source:'fixture',fetchedAt:'2026-12-07T00:00:00Z',error:null})});});
   await login(page,base);await page.waitForFunction(()=>document.querySelectorAll('.recharts-wrapper').length===3);pass(channel+': login and three main charts');
+  assert.equal((await context.request.get(base+'/api/auth/session')).status(),204);pass(channel+': session probe confirms authenticated access without response data');
+  try{
+   await context.request.get('http://127.0.0.1:4319/fixture/auth-failure?status=503');
+   assert.equal((await context.request.get(base+'/api/auth/session')).status(),503);
+  }finally{await context.request.get('http://127.0.0.1:4319/fixture/auth-failure?status=0');}
+  assert.equal((await context.request.get(base+'/api/auth/session')).status(),204);pass(channel+': auth provider failure remains unavailable, not expired session');
   const oil=page.locator('.boost-market-panel').first();await oil.getByRole('button',{name:'1년',exact:true}).click();assert.equal(await oil.getByRole('button',{name:'1년',exact:true}).getAttribute('aria-pressed'),'true');
   await page.locator('#freight-chart-series').selectOption('index');assert.equal(await page.locator('#freight-chart-series').inputValue(),'index');pass(channel+': main period and freight series filters');
   const downloadWait=page.waitForEvent('download');await oil.getByRole('button',{name:'전체 관측값 CSV'}).click();const download=await downloadWait;const stream=await download.createReadStream();let csv='';for await(const chunk of stream)csv+=chunk;assert.ok(csv.includes('RWTC'));assert.equal(csv.trim().split(/\r?\n/).length,366);pass(channel+': main CSV preserves 365 observations');
@@ -62,6 +69,20 @@ const series=(ids)=>ids.map((id,j)=>({id,label:id,unit:id==='KCCI'?'pt':'fixture
   await page.locator('a[href="/protected/d"]').first().click();f=await ready(page,'D');
   await f.locator('#d-share').fill('50');await f.locator('#d-share').dispatchEvent('input');await f.locator('#d-margin').fill('2');await f.locator('#d-margin').dispatchEvent('input');
   assert.equal(await f.locator('#d-profit').innerText(),'+77.75억 원');pass(channel+': D simulation formula');
+  const retained=await f.evaluate(()=>{window.__offlineDocumentId=crypto.randomUUID();return window.__offlineDocumentId;});
+  await context.setOffline(true);
+  for(const event of ['focus','visibilitychange']){
+   await page.evaluate(event=>(event==='focus'?window:document).dispatchEvent(new Event(event)),event);await page.waitForTimeout(250);
+   assert.equal(await page.locator('.boost-header').count(),1);assert.equal(await f.evaluate(()=>window.__offlineDocumentId),retained);assert.equal(await f.locator('#d-share').inputValue(),'50');
+  }
+  await page.goBack();await ready(page,'C');await page.goForward();f=await ready(page,'D');assert.equal(await f.evaluate(()=>window.__offlineDocumentId),retained);assert.equal(await f.locator('#d-share').inputValue(),'50');pass(channel+': offline history preserves report and simulation');
+  await context.setOffline(false);pass(channel+': offline focus/visibility preserve report and simulation');
+  const failSession=route=>route.fulfill({status:500,contentType:'text/html',body:'fixture session failure'});await page.route('**/api/auth/session',failSession);
+  for(const event of ['focus','visibilitychange']){
+   const response=page.waitForResponse(r=>new URL(r.url()).pathname==='/api/auth/session');await page.evaluate(event=>(event==='focus'?window:document).dispatchEvent(new Event(event)),event);await response;await page.waitForTimeout(80);
+   assert.equal(await page.locator('.boost-header').count(),1);assert.equal(await f.evaluate(()=>window.__offlineDocumentId),retained);assert.equal(await f.locator('#d-share').inputValue(),'50');
+  }
+  await page.unroute('**/api/auth/session',failSession);pass(channel+': session 500 on focus/visibility preserves report and simulation');
   await page.locator('a[href="/protected/a"]').first().click();await ready(page,'A');await page.locator('a[href="/protected/d"]').first().click();f=await ready(page,'D');assert.equal(await f.locator('#d-share').inputValue(),'50');pass(channel+': revisit preserves simulation input');
   await page.evaluate(()=>{for(const p of ['b','c','d'])document.querySelector('a[href="/protected/'+p+'"]').click();});f=await ready(page,'D');pass(channel+': rapid navigation settles on final destination');
   const cdp=await context.newCDPSession(page);await cdp.send('HeapProfiler.enable');

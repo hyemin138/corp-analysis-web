@@ -3,6 +3,7 @@ import http from 'node:http';
 import crypto from 'node:crypto';
 const counts = {};
 const users = new Map();
+let authFailure = 0;
 const encode = o => Buffer.from(JSON.stringify(o)).toString('base64url');
 function token(user) {
   const body = encode({alg:'HS256',typ:'JWT'})+'.'+encode({sub:user.id,email:user.email,role:'authenticated',aud:'authenticated',iat:Math.floor(Date.now()/1000),exp:Math.floor(Date.now()/1000)+3600});
@@ -14,6 +15,10 @@ http.createServer(async (req,res) => {
   counts[req.method+' '+pathname] = (counts[req.method+' '+pathname]||0)+1;
   res.setHeader('Content-Type','application/json');
   if (pathname==='/counts') return res.end(JSON.stringify(counts));
+  if (pathname==='/fixture/auth-failure') {
+    authFailure=Number(new URL(req.url,'http://localhost').searchParams.get('status'))||0;
+    return res.end(JSON.stringify({status:authFailure}));
+  }
   if (pathname==='/auth/v1/token') {
     let body='';for await (const chunk of req) body+=chunk;
     const data=JSON.parse(body);
@@ -22,6 +27,7 @@ http.createServer(async (req,res) => {
     return res.end(JSON.stringify({access_token:token(user),refresh_token:crypto.randomUUID(),expires_in:3600,token_type:'bearer',user}));
   }
   if(pathname==='/auth/v1/user') {
+    if(authFailure){res.statusCode=authFailure;return res.end(JSON.stringify({message:'Fixture auth provider failure',code:'unexpected_failure'}));}
     const user=users.get((req.headers.authorization||'').replace('Bearer ',''));
     if(!user)res.statusCode=401;
     return res.end(JSON.stringify(user||{message:'Invalid JWT'}));

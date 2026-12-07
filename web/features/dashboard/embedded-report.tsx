@@ -41,18 +41,30 @@ export function EmbeddedReport() {
   useEffect(() => synchronize(), [synchronize]);
 
   useEffect(() => {
-    let lastRefresh = 0;
+    let pending: AbortController | null = null;
     function verifySession() {
-      if (Date.now() - lastRefresh < 250) return;
-      lastRefresh = Date.now();
-      // 다른 탭 로그아웃 후 이력 복원에서도 기존 서버 인증을 다시 통과한다.
-      router.refresh();
+      if (pending || document.hidden) return;
+      const controller = new AbortController();
+      pending = controller;
+      const timer = window.setTimeout(() => controller.abort(), 5000);
+      // 화면을 갱신하지 않고 인증 유효성만 확인한다. 네트워크 장애는 세션 만료와 구별한다.
+      void fetch("/api/auth/session", {
+        cache: "no-store", credentials: "same-origin", signal: controller.signal,
+      }).then((response) => {
+        if (!controller.signal.aborted && response.status === 401) router.replace("/auth/login");
+      }).catch(() => {
+        // 오프라인·요청 실패 시 현재 보고서와 입력을 유지한다. 다음 복귀에서 다시 확인한다.
+      }).finally(() => {
+        window.clearTimeout(timer);
+        if (pending === controller) pending = null;
+      });
     }
     function onVisibility() { if (!document.hidden) verifySession(); }
     window.addEventListener("popstate", verifySession);
     window.addEventListener("focus", verifySession);
     document.addEventListener("visibilitychange", onVisibility);
     return () => {
+      pending?.abort();
       window.removeEventListener("popstate", verifySession);
       window.removeEventListener("focus", verifySession);
       document.removeEventListener("visibilitychange", onVisibility);
