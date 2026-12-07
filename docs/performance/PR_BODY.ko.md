@@ -4,4 +4,4 @@
 
 [보고서](REPORT.ko.md), [새 증빙](initial-load-evidence.json), [1차 보고서](PHASE1_REPORT.ko.md). 기존82+추가38 회귀·단위9/lint/build PASS. PDF는 네트워크·세션이 필요하고 오프라인/만료 동작의 한계가 있으며 차트 근사 완료·운영 미검증 범위는 보고서에 명시했습니다.
 
-이전 Editor 검수는 완료됐으나 새 증빙 재검수와 Vera의 C 완료 표시 수정 재검증은 대기입니다. Preview 보호·운영 Supabase 연결을 확인하지 못해 원격 push/PR HOLD를 유지합니다. 실제 PR을 만들지 않았습니다.
+최신 7aeda18의 Editor 수치·문구 재검수 완료(문서 필수 문제 없음), Vera의 C 완료 표시 수정 최종 재검증은 대기입니다. Preview 보호·운영 Supabase 연결을 확인하지 못해 원격 push/PR HOLD를 유지합니다. 실제 PR을 만들지 않았습니다.

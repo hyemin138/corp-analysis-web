@@ -77595,7 +77595,7 @@
   },
   "reviews": {
     "vera": "PENDING recheck of completion-marker fix on 0eca6e5; prior mandatory P2 reproduced and addressed with 8 additional Chrome/Edge streaming assertions",
-    "editor": "PENDING recheck of refreshed post-fix measurements; previous 77d7621 review remains historical"
+    "editor": "COMPLETE on 7aeda18: read-only review of 10 designated files and official page.route documentation. Recomputed 171 summary items, 84 stage medians and 203 report numbers across initial 60 / transition 150 / directC 30 samples; independently summed 70 unique responseBodySize records and confirmed FCP 118 observed / 2 missing with correct n=9/9. No document P0/P1/mandatory P2. No source rehash, code QA, test rerun or production verification."
   },
   "cStreamRegression": {
     "definition": "Real link click in standalone authenticated report and synthetic iframe C to D to forecast hashchanges while C script text is incomplete; never prints source payload",
