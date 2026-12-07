@@ -6,6 +6,8 @@ import crypto from 'node:crypto';
 import assert from 'node:assert/strict';
 const results={environment:{date:new Date().toISOString(),node:process.version,viewport:{width:1600,height:900},network:'loopback, no throttling',authentication:'local Supabase Auth protocol fixture; no production credentials',order:'main 5 / phase1 5 / phase2 5 / phase2 5 / phase1 5 / main 5, sequential',documentMetricsScope:'paint and navigation describe the initial document; longTasks are cumulative while that document is retained, not per-transition metrics',completion:'Approximate readiness: document load + active section + C canvas presence + two animation frames + CSS animations finished + 100ms without instrumented Canvas2D calls on visible canvases; does not guarantee completion of every chart or deferred render'},runs:[],regression:[]};
 const sha=x=>crypto.createHash('sha256').update(x).digest('hex');
+results.environment.httpCache='disabled by page.route API fixture; repeated visits retain parent in-memory modules, not HTTP cache';
+results.environment.traversalReset='await executive URL and iframe detached; final report response counts 50/10/10 asserted';
 async function ready(page,part){
  await page.waitForURL(u=>u.pathname==='/protected/'+part.toLowerCase());
  await page.waitForSelector('iframe.boost-report-frame');
@@ -67,7 +69,11 @@ async function fingerprint(frame,part){
   await login(page,base);
   for(let repeat=offset;repeat<offset+5;repeat++){
    // A fresh authenticated browser context is not needed: report cold starts are produced by leaving analysis.
-   if(repeat>offset)await page.locator('a[href="/protected/executive"]').first().click();
+   if(repeat>offset){
+    await page.locator('a[href="/protected/executive"]').first().click();
+    await page.waitForURL(u=>u.pathname==='/protected/executive');
+    await page.waitForSelector('iframe',{state:'detached'});
+   }
    for(const [from,to]of [['main','A'],['A','B'],['B','C'],['C','D'],['D','A']]){
     const requestsBefore=reportRequests;const started=performance.now();
     await page.locator('a[href="/protected/'+to.toLowerCase()+'"]').first().click();
@@ -91,6 +97,6 @@ async function fingerprint(frame,part){
   for(const label of ['main','phase1','phase2']){const values=results.runs.filter(x=>x.label===label&&x.scenario===scenario).map(x=>x.durationMs).sort((a,b)=>a-b);row[label]={n:values.length,median:(values[4]+values[5])/2,p90:values[8]};}
   row.phase1VsMainPercent=(row.main.median-row.phase1.median)/row.main.median*100;row.phase2VsMainPercent=(row.main.median-row.phase2.median)/row.main.median*100;row.phase2VsPhase1Percent=(row.phase1.median-row.phase2.median)/row.phase1.median*100;summaries.push(row);
  }
- for(const label of ['main','phase1','phase2']){const rows=results.documentResponses.filter(r=>r.label===label);assert.equal(rows.length,results[label].reportRequests);assert.equal(rows.reduce((sum,r)=>sum+r.responseBodySize,0),results[label].reportBodyBytes);}
+ for(const label of ['main','phase1','phase2']){const rows=results.documentResponses.filter(r=>r.label===label);assert.equal(rows.length,results[label].reportRequests);assert.equal(rows.reduce((sum,r)=>sum+r.responseBodySize,0),results[label].reportBodyBytes);assert.equal(rows.length,label==='main'?50:10,'each traversal starts after confirmed analysis unmount');}
  results.summary=summaries;fs.writeFileSync('.performance/transition-three-way.json',JSON.stringify(results,null,2));console.log(JSON.stringify(summaries,null,2));
 })().catch(e=>{fs.writeFileSync('.performance/transition-three-way-partial.json',JSON.stringify(results,null,2));console.error(e);process.exit(1);});

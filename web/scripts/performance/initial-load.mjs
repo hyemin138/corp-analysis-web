@@ -8,6 +8,7 @@ const samples = Number(process.env.PERF_SAMPLES || 10);
 const profiles = process.env.PERF_PROFILE ? [process.env.PERF_PROFILE] : ["loopback", "12Mbps-40ms"];
 const output = process.env.PERF_OUTPUT || ".performance/initial-load-results.json";
 const result = { environment: { date: new Date().toISOString(), viewport: { width: 1600, height: 900 }, samples, profiles, marketFixtureDelayMs: 150, authFixture: "local Supabase Auth protocol; no production credentials", main: "6f82d78", checkpoint: "bb0eb3b", order: "rotated main/phase1/phase2 per sample; browser-cold and same-context warm reported separately", milestones: "real data/plot DOM plus two animation frames; successful period/anchor interactions measured separately; not field INP" }, runs: [] };
+result.environment.httpCache = "disabled by page.route API fixture; warm means same-context reload, not HTTP-cache-warm";
 const sha = (s) => crypto.createHash("sha256").update(s).digest("hex");
 const series = (ids) => ids.map((id, j) => ({ id, label: id, unit: id === "KCCI" ? "pt" : "fixture-unit", observations: Array.from({ length: 365 }, (_, i) => ({ date: new Date(Date.UTC(2025, 11, 8 + i)).toISOString().slice(0, 10), value: 100 + j * 10 + i / 10 })) }));
 const browser = await chromium.launch({ channel: "chrome", headless: true });
@@ -49,8 +50,10 @@ try {
       await page.route("**/api/market/*", async route => { await new Promise(resolve => setTimeout(resolve, 150)); const key = new URL(route.request().url()).pathname.split("/").pop(); await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ success: true, data: { series: series(key === "oil" ? ["RWTC", "RBRTE"] : key === "freight" ? ["KCCI", "KUWI", "KUEI", "KNEI"] : ["EXIM_USDKRW"]) }, source: "fixture", fetchedAt: "2026-12-07T00:00:00Z", error: null }) }); });
       const base = "http://127.0.0.1:" + version.port;
       await page.goto(base + "/"); await page.locator("button[type=submit]").waitFor(); await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
+      await page.waitForFunction(() => performance.getEntriesByName("first-contentful-paint").length > 0);
       const coldLanding = await snapshot(page);
       await page.reload(); await page.locator("button[type=submit]").waitFor(); await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
+      await page.waitForFunction(() => performance.getEntriesByName("first-contentful-paint").length > 0);
       const warmLanding = await snapshot(page);
       await page.locator("input[name=email]").fill("user@fixture.local"); await page.locator("input[name=password]").fill("FixtureOnly123!");
       const beforeAuth = await (await context.request.get("http://127.0.0.1:4319/events")).json();

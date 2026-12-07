@@ -5,7 +5,7 @@ import { pathToFileURL } from "node:url";
 const { chromium } = await import(pathToFileURL(path.resolve(".performance/tools/node_modules/playwright/index.mjs")).href);
 const source = fs.readFileSync("web/features/dashboard/report/report.html", "utf8");
 const completeLength = source.match(/<script id="tgl-code-C"[^>]*>([\s\S]*?)<\/script>/)[1].length;
-const out = { definition: "Real link click in standalone authenticated report and synthetic iframe hashchange while C script text is incomplete; never prints source payload", checks: [], states: [], errors: [] };
+const out = { definition: "Real link click in standalone authenticated report and synthetic iframe C to D to forecast hashchanges while C script text is incomplete; never prints source payload", checks: [], states: [], errors: [] };
 const base = "http://127.0.0.1:4321";
 for (const channel of ["chrome", "msedge"]) {
   const browser = await chromium.launch({ channel, headless: true });
@@ -23,7 +23,11 @@ for (const channel of ["chrome", "msedge"]) {
       const before = await target.evaluate(() => ({ parsedCharacters: document.getElementById("tgl-code-C").textContent.length, ready: window.twCReady === true, documentState: document.readyState }));
       assert.ok(before.parsedCharacters > 0 && before.parsedCharacters < completeLength); assert.equal(before.ready, false);
       if (mode === "standalone-real-click") await page.locator('#tgl-page-D a[href="#C"]:visible').first().click();
-      else await target.evaluate(() => { location.hash = "forecast"; });
+      else {
+        await target.evaluate(() => { location.hash = "D"; });
+        await target.waitForFunction(() => !document.getElementById("tgl-page-D").hidden && !window.twCReady);
+        await target.evaluate(() => { location.hash = "forecast"; });
+      }
       await target.waitForFunction(() => window.twWaitingForC === true && !window.twCReady);
       assert.equal(await target.locator("#root canvas").count(), 0);
       out.checks.push({ name: channel + ": " + mode + " holds incomplete C code without executing it", status: "PASS" });

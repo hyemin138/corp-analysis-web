@@ -4,6 +4,7 @@ import { pathToFileURL } from "node:url";
 const { chromium } = await import(pathToFileURL(path.resolve(".performance/tools/node_modules/playwright/index.mjs")).href);
 const versions = [{ version: "main", port: 4320 }, { version: "phase1", port: 4322 }, { version: "phase2", port: 4321 }];
 const out = { definition: "C first direct entry: document load, active C, canvas presence, two frames, and 100ms quiet for instrumented Canvas2D methods; approximation, not all deferred charts", runs: [] };
+out.httpCache = "disabled by page.route API fixture";
 const browser = await chromium.launch({ channel: "chrome", headless: true });
 try {
   for (const profile of ["loopback", "12Mbps-40ms"]) for (let repeat = 0; repeat < 5; repeat++) for (const version of versions.map((_, i) => versions[(i + repeat) % 3])) {
