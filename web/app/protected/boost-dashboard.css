@@ -1,0 +1,75 @@
+/* BOOST 보호 페이지 디자인
+ * 입력: app/protected/layout.tsx, 대시보드 컴포넌트
+ * 출력: 대시보드 CSS
+ * 주의: 보호 페이지 영역으로 스타일을 한정한다.
+ */
+.boost-shell {
+  --boost-ink: #25283a;
+  --boost-red: #ae3326;
+  --boost-paper: #fcf5f3;
+  --boost-line: #eadedb;
+  --boost-muted: #686a74;
+  --background: 0 0% 100%;
+  --foreground: 232 22% 19%;
+  --card: 0 0% 100%;
+  --card-foreground: 232 22% 19%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 232 22% 19%;
+  --primary: 6 64% 42%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 12 42% 95%;
+  --secondary-foreground: 232 22% 19%;
+  --muted: 12 42% 96%;
+  --muted-foreground: 232 8% 43%;
+  --accent: 12 55% 92%;
+  --accent-foreground: 6 64% 32%;
+  --border: 12 24% 88%;
+  --input: 12 24% 88%;
+  --ring: 6 64% 42%;
+  color: var(--boost-ink); background: var(--boost-paper);
+  min-height: 100dvh; display: flex; flex-direction: column;
+}
+.dark .boost-shell {
+  --boost-ink:#f2e9e6; --boost-paper:#211e24; --boost-line:#4a3c40; --boost-muted:#c8bbbe;
+  --background: 260 12% 15%; --foreground: 12 25% 94%;
+  --card: 260 11% 18%; --card-foreground: 12 25% 94%;
+  --popover: 260 11% 18%; --popover-foreground: 12 25% 94%;
+  --primary: 6 64% 48%; --muted: 260 11% 22%; --muted-foreground: 12 12% 75%;
+  --secondary: 260 11% 22%; --secondary-foreground: 12 25% 94%;
+  --accent: 6 29% 27%; --accent-foreground: 12 25% 94%; --border: 350 12% 28%; --input: 350 12% 28%; --ring: 6 64% 58%;
+}
+.boost-header { background: hsl(var(--background)); border-bottom: 1px solid var(--boost-line); }
+.boost-header-inner { max-width: 1600px; margin: auto; padding: 18px clamp(20px,3.6vw,58px); display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: 24px; }
+.boost-brand { display: inline-flex; align-items: center; gap: 10px; flex-shrink:0; text-decoration:none; }
+.boost-mark { background: #ae3326; width: 30px; height: 30px; border-radius: 6px 16px 6px 16px; display:block; flex:none; }
+.boost-brand strong { display:block;font-size:21px;line-height:1.1;font-weight:800;letter-spacing:.045em; }
+.boost-brand small { display:block;font-size:10px;line-height:1.5;color:var(--boost-muted);white-space:nowrap; }
+.boost-nav-wrap { min-width:0; }
+.boost-nav-group { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:5px; }
+.boost-nav-label { position:absolute; width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap; }
+.boost-nav-link { font-size:13px; font-weight:650; padding:10px 12px; border-radius:8px; white-space:nowrap; color:var(--boost-ink); transition:background .15s,color .15s; }
+.boost-nav-dot { display:none; }
+.boost-nav-link:hover { background:hsl(var(--accent)); color:hsl(var(--accent-foreground)); }
+.boost-nav-link.is-active { background:var(--boost-red);color:#fff;box-shadow:0 4px 12px #ae33261b; }
+.boost-account { display:flex; flex-wrap:wrap; align-items:center;justify-content:flex-end;gap:7px; }
+.boost-account-id { font-size:12px;color:var(--boost-muted);overflow-wrap:anywhere; }
+.boost-content { width:100%;max-width:1600px; margin:0 auto; padding:clamp(16px,2.5vw,40px) clamp(16px,3.6vw,58px); flex:1; min-width:0; }
+.boost-report-frame { border-radius:20px; outline:1px solid var(--boost-line); box-shadow:0 12px 36px #30202a09; }
+.boost-hero { position:relative;overflow:hidden;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,32%);align-items:center;gap:20px;min-height:260px;padding:clamp(24px,4vw,58px);margin-bottom:30px;border:1px solid #eed0c9;border-radius:22px;background:linear-gradient(125deg,#fff9f6 3%,#f7d7ce 60%,#e8a094 100%);color:#25283a; }
+.boost-hero::before { content:"";position:absolute;inset:0;z-index:-1;background:#fff8;clip-path:polygon(0 0,60% 0,40% 100%,0 100%); }
+.boost-hero-copy h1 { font-size:clamp(27px,3.2vw,48px);line-height:1.24;letter-spacing:-.045em;word-break:keep-all; }
+.boost-hero-copy p { color:#66616a;line-height:1.75;max-width:650px; }
+.boost-hero-art { display:block; width:100%;max-width:360px;height:auto;justify-self:end; mask-image:linear-gradient(to right,transparent,#000 10%,#000 90%,transparent),linear-gradient(to bottom,transparent,#000 10%,#000 90%,transparent);mask-composite:intersect; }
+.boost-market-panel { border-color:var(--boost-line); border-radius:20px; box-shadow:0 8px 28px #30202a08; }
+.boost-market-panel h2 { letter-spacing:-.025em;font-weight:750; }
+.boost-metric { background:linear-gradient(140deg,#fff9f6,#f8eae6);border-color:#efded9; }
+.dark .boost-metric { background:hsl(var(--muted));border-color:var(--boost-line); }
+.boost-market-panel button[aria-pressed="true"] { color:white;background:var(--boost-red); }
+.boost-footer { background:#25283a;color:#f5f0ee; }
+.boost-footer-inner { max-width:1600px;margin:0 auto;padding:25px clamp(20px,3.6vw,58px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px; }
+.boost-footer .boost-brand small { color:#b7b6c0; }
+.boost-footer-tools { display:flex;flex-wrap:wrap;align-items:center;gap:15px;font-size:12px; }
+.boost-shell :is(a,button,select,input):focus-visible { outline:2px solid hsl(var(--ring));outline-offset:3px; }
+@media(max-width:1350px){.boost-header-inner{grid-template-columns:auto minmax(0,1fr);gap:12px 20px}.boost-nav-wrap{grid-column:1/-1;grid-row:2}.boost-nav-group{justify-content:flex-start}.boost-account{grid-column:2;grid-row:1}}
+@media(max-width:760px){.boost-header-inner{padding:14px 16px;gap:10px}.boost-account-id{width:100%;text-align:right}.boost-nav-group{gap:4px}.boost-nav-link{font-size:12px;padding:8px 9px}.boost-hero{grid-template-columns:1fr;min-height:0;gap:0}.boost-hero-art{max-width:240px;justify-self:center}.boost-content{padding:14px}.boost-report-frame{border-radius:12px}}
+@media(max-width:440px){.boost-header-inner{grid-template-columns:1fr}.boost-account{grid-column:1;grid-row:2;justify-content:flex-start}.boost-account-id{text-align:left;width:auto}.boost-nav-wrap{grid-row:3}.boost-footer-inner{gap:14px}}
