@@ -4,4 +4,4 @@ A·B·C·D 메뉴를 바꿀 때마다 같은 12.5MB 통합 HTML을 다시 받아
 
 보고서에서는 이동 연결 스크립트를 제외한 HTML·CSS·계산·연구 JSON·PDF가 원본과 동일합니다. Chrome·Edge의 세 PC 해상도에서 불완전한 보고서 복구·쿠키 삭제·오프라인 앵커/이력/포커스·인증 5xx를 포함한 회귀 검사 82개를 통과했고, 기존 인증 테스트 4개·이동 검증 2개·lint·프로덕션 빌드를 통과했습니다. 상세 표본과 제한은 [성능 보고서](https://github.com/hyemin138/corp-analysis-web/blob/feat/web-performance-optimization/docs/performance/REPORT.ko.md), [통합 증빙](https://github.com/hyemin138/corp-analysis-web/blob/feat/web-performance-optimization/docs/performance/evidence.json)에 있습니다.
 
-운영 사이트도 승인된 계정으로 읽기 전용 진단했으나 개선본은 배포하지 않았습니다. Supabase 관리자 검증·실제 회원 관리 작업·운영 배포 후 성능 검증은 별도입니다. 기존 PR #2·#3 및 연구 결과를 변경하지 않습니다. Vera가 확인한 보고서 실패 복구와 세션 확인 보완에 이어, 같은 분석의 앵커 장애도 수정했습니다. Research Editor는 최신 수치·범위를 재검토했고 필수 문제는 없습니다. Vera 최종 코드 재검증은 대기 중입니다.
+운영 사이트도 승인된 계정으로 읽기 전용 진단했으나 개선본은 배포하지 않았습니다. Supabase 관리자 검증·실제 회원 관리 작업·운영 배포 후 성능 검증은 별도입니다. 기존 PR #2·#3 및 연구 결과를 변경하지 않습니다. Vera가 발견한 오류 복구·세션 확인·앵커 장애를 수정했고, 최종 독립 재검증 범위에서 미해결 P0/P1/필수 P2는 없습니다. Research Editor도 최신 수치·범위를 재검토했습니다. 두 검수자의 실행 범위와 운영 미검증 한계는 보고서에 구분했습니다.
