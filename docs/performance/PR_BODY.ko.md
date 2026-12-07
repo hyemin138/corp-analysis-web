@@ -4,4 +4,4 @@
 
 [보고서](REPORT.ko.md), [새 증빙](initial-load-evidence.json), [1차 보고서](PHASE1_REPORT.ko.md). 기존82+추가30 회귀 및 단위9/lint/build PASS. 차트/Canvas 근사 완료와 운영 미검증 범위는 보고서를 따릅니다.
 
-Vera·Research Editor 2차 독립 검수 대기. public 저장소·Vercel 설정 접근 제한으로 Preview 보호/운영 Supabase 연결을 확인하지 못해 push/PR 보류. 실제 PR을 만들지 않았습니다.
+Research Editor의 77d7621 수치·문구 검수 완료(문서 필수 문제 없음), Vera 2차 코드 QA 대기. public 저장소·Vercel 설정 접근 제한으로 Preview 보호/운영 Supabase 연결을 확인하지 못해 push/PR 보류. 실제 PR을 만들지 않았습니다.
