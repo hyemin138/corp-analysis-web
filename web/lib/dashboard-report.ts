@@ -24,10 +24,11 @@ export function readReportAssets(): Promise<ReportAssets> {
     const cCode = html.match(cCodeTag)?.[0];
     const boot = "function boot(k){if(loaded.has(k))return;";
     if (!data || !cCode || !html.includes(boot)) throw new Error("Invalid report bootstrap");
-    const waitForC = 'if(k==="C"&&(!document.getElementById("taewoong-offline-data")||!document.getElementById("tgl-code-C"))){if(!window.twWaitingForC){window.twWaitingForC=true;window.addEventListener("tw-report-assets-ready",()=>{window.twWaitingForC=false;if(route()[0]==="C")render();},{once:true});}return;}';
+    // script 요소는 본문 파싱이 끝나기 전부터 존재하므로 마지막 태그 뒤의 완료 표시만 신뢰한다.
+    const waitForC = 'if(k==="C"&&!window.twCReady){if(!window.twWaitingForC){window.twWaitingForC=true;window.addEventListener("tw-report-assets-ready",()=>{window.twWaitingForC=false;if(route()[0]==="C")render();},{once:true});}return;}';
     html = html.replace(dataTag, "").replace(cCodeTag, "").replace(boot, boot + waitForC);
     html = html.replace(/<script id="tgl-research-pdf-init"/, () =>
-      data + cCode + '<script>window.dispatchEvent(new Event("tw-report-assets-ready"));</script><script id="tgl-research-pdf-init"');
+      data + cCode + '<script>window.twCReady=true;window.dispatchEvent(new Event("tw-report-assets-ready"));</script><script id="tgl-research-pdf-init"');
     return { html, pdf };
   };
   if (process.env.NODE_ENV === "development") return load();

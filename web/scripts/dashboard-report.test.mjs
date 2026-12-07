@@ -32,5 +32,7 @@ test("A boot precedes large C payloads and final health marker follows all asset
   const ready = assets.html.indexOf('window.dispatchEvent(new Event("tw-report-assets-ready"))');
   const end = assets.html.indexOf('<script id="tgl-research-pdf-init"');
   assert.ok(boot >= 0 && boot < data && data < code && code < ready && ready < end);
+  assert.match(assets.html.slice(boot, data), /if\(k==="C"&&!window.twCReady\)/);
+  assert.match(assets.html.slice(code, ready), /<\/script><script>window.twCReady=true;$/);
   assert.match(assets.html, /if\(route\(\)\[0\]===\"C\"\)render\(\)/);
 });

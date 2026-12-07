@@ -59,7 +59,8 @@ async function fingerprint(frame,part){
   const base='http://127.0.0.1:'+port;
   let reportRequests=0,reportBytes=0;const responses=[];
   page.on('response',response=>{if(new URL(response.url()).pathname==='/api/dashboard-report'){
-   reportRequests++;responses.push(response.finished().then(async()=>{reportBytes+=(await response.request().sizes()).responseBodySize;}).catch(e=>console.log('SIZE_UNAVAILABLE',e.message)));
+   const ordinal=++reportRequests;results.documentResponses??=[];
+   responses.push(response.finished().then(async()=>{const bytes=(await response.request().sizes()).responseBodySize;reportBytes+=bytes;results.documentResponses.push({label,groupOffset:offset,ordinal,responseBodySize:bytes});}).catch(e=>console.log('SIZE_UNAVAILABLE',e.message)));
   }});
   // Isolate external market providers; exact same deterministic responses in both builds.
   await page.route('**/api/market/*',route=>route.fulfill({status:502,contentType:'application/json',body:JSON.stringify({success:false,data:null,source:'local fixture',fetchedAt:null,error:'Local comparison: external market service isolated'})}));
@@ -90,5 +91,6 @@ async function fingerprint(frame,part){
   for(const label of ['main','phase1','phase2']){const values=results.runs.filter(x=>x.label===label&&x.scenario===scenario).map(x=>x.durationMs).sort((a,b)=>a-b);row[label]={n:values.length,median:(values[4]+values[5])/2,p90:values[8]};}
   row.phase1VsMainPercent=(row.main.median-row.phase1.median)/row.main.median*100;row.phase2VsMainPercent=(row.main.median-row.phase2.median)/row.main.median*100;row.phase2VsPhase1Percent=(row.phase1.median-row.phase2.median)/row.phase1.median*100;summaries.push(row);
  }
+ for(const label of ['main','phase1','phase2']){const rows=results.documentResponses.filter(r=>r.label===label);assert.equal(rows.length,results[label].reportRequests);assert.equal(rows.reduce((sum,r)=>sum+r.responseBodySize,0),results[label].reportBodyBytes);}
  results.summary=summaries;fs.writeFileSync('.performance/transition-three-way.json',JSON.stringify(results,null,2));console.log(JSON.stringify(summaries,null,2));
 })().catch(e=>{fs.writeFileSync('.performance/transition-three-way-partial.json',JSON.stringify(results,null,2));console.error(e);process.exit(1);});
