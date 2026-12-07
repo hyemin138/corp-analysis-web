@@ -6443,7 +6443,8 @@
   "reviews": {
     "editor": {
       "initialReviewedCommit": "123cecdc0fa2a54c000758225b080f9349f6c02f",
-      "result": "initial mandatory P2 wording issues resolved; final changed evidence awaiting recheck"
+      "finalReviewedCommit": "d853b065e3179716d1fd306835213fcffb200929",
+      "result": "Final 100 samples and document scope independently rechecked; no P0/P1/mandatory P2 in editorial review; no tests rerun or production access"
     },
     "vera": {
       "result": "P1 network failure crash and P2 HTTP error recovery fixed by author; final independent recheck pending"

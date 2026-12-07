@@ -4,4 +4,4 @@ A·B·C·D 메뉴를 바꿀 때마다 같은 12.5MB 통합 HTML을 다시 받아
 
 보고서에서는 이동 연결 스크립트를 제외한 HTML·CSS·계산·연구 JSON·PDF가 원본과 동일합니다. Chrome·Edge의 세 PC 해상도에서 네트워크 실패·500 복구·다른 탭 로그아웃을 포함한 회귀 검사 60개를 통과했고, 기존 인증 테스트 4개·이동 검증 2개·lint·프로덕션 빌드를 통과했습니다. 상세 표본과 제한은 [성능 보고서](https://github.com/hyemin138/corp-analysis-web/blob/feat/web-performance-optimization/docs/performance/REPORT.ko.md), [통합 증빙](https://github.com/hyemin138/corp-analysis-web/blob/feat/web-performance-optimization/docs/performance/evidence.json)에 있습니다.
 
-운영 사이트도 승인된 계정으로 읽기 전용 진단했으나 개선본은 배포하지 않았습니다. Supabase 관리자 검증·실제 회원 관리 작업·운영 배포 후 성능 검증은 별도입니다. 기존 PR #2·#3 및 연구 결과를 변경하지 않습니다. Vera가 처음 발견한 P1과 필수 P2를 수정하고 회귀 검사를 추가했습니다. 최종 수정본의 Vera·Research Editor 재검토는 대기 중입니다.
+운영 사이트도 승인된 계정으로 읽기 전용 진단했으나 개선본은 배포하지 않았습니다. Supabase 관리자 검증·실제 회원 관리 작업·운영 배포 후 성능 검증은 별도입니다. 기존 PR #2·#3 및 연구 결과를 변경하지 않습니다. Vera가 처음 발견한 P1과 필수 P2를 수정하고 회귀 검사를 추가했습니다. Research Editor는 최종 수정본의 수치·범위를 재검토했고 필수 문제는 없습니다. Vera 최종 재검증은 대기 중입니다.
