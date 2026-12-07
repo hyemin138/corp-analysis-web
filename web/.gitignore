@@ -1,0 +1,46 @@
+# Git 추적 제외 규칙
+# 입력: 프로젝트 파일
+# 출력: Git 추적 제외 대상
+# 주의: 환경변수와 빌드 결과물은 업로드하지 않는다.
+# 참고: https://help.github.com/articles/ignoring-files/
+
+# 의존성
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# 테스트 결과
+/coverage
+
+# Next.js 빌드 결과
+/.next/
+/out/
+
+# 배포 빌드
+/build
+
+# 기타 파일
+.DS_Store
+*.pem
+
+# 디버그 로그
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# 환경변수 파일
+.env*.local
+.env
+
+# Vercel 로컬 설정
+.vercel
+
+# TypeScript 생성 파일
+*.tsbuildinfo
+next-env.d.ts
