@@ -2,7 +2,7 @@
 
 **12Mbps·지연 40ms, 각 10회 중앙값: 1차 bb0eb3b 대비 메인 핵심 데이터 941.3→625.4ms(33.6%), 메인 3차트 1015.0→925.5ms(8.8%), A 주요 차트 1500.0→991.0ms(33.9%) 단축.** A의 기존 애니메이션 종료도 2155.5→1603.0ms(25.6%)로 줄었다. 로컬 결과이며 운영 개선율이 아니다.
 
-2026-12-07 · main 6f82d78 · 1차 bb0eb3b · 2차 브랜치 feat/web-initial-load-optimization · 최신 Editor 검수 완료·Vera 최종 재검증 대기 · 원격 push/PR 보류.
+2026-12-07 · main 6f82d78 · 1차 bb0eb3b · 2차 브랜치 feat/web-initial-load-optimization · Editor·Vera 최종 검수 완료 · READY_WITH_LIMITATIONS · 원격 push/PR 보류.
 
 ## 1. 체크포인트와 기존 성과
 
@@ -116,20 +116,17 @@ next/dynamic의 Suspense 기반 차트 후보는 탐색 실행에서 표시가 �
 
 Research Editor(Codex)는 이전 77d7621 검수 후 최신 7aeda18의 지정 10개 파일을 읽기 전용으로 재검토했다. 최초 진입 60개·전환 150개·C 직접 진입 30개 표본에서 요약 171항목, 단계 중앙값 84항목, 보고서 숫자 203항목과 전환 단축률이 모두 일치했고 문서 P0/P1/필수 P2는 없었다. 응답별 responseBodySize 70개의 고유 그룹·순번과 합계를 직접 검증했으며, FCP 실제 관측 118개와 누락 2건·n=9/9 처리도 확인했다. 공식 page.route 문서에서 HTTP 캐시 비활성 조건도 확인했다. 원본 데이터·코드·PDF 독립 재해시, 코드 QA, 테스트 재실행과 운영 설정 확인은 수행하지 않았으며 해당 사항을 작성자 기록으로 구분했다. 이전 검수 기록은 최신 검수와 구분해 보존한다.
 
-Vera(Claude)는 이전 77d7621에서 P0/P1 없이 필수 P2 1건을 발견했다. script 요소가 본문 파싱 전에 생기므로 태그 존재만 확인한 대기 조건이 잘린 C 코드를 실행했다. 인증된 보고서 API를 최상위로 직접 열고 전송 중 C 링크를 클릭하면 Chrome·Edge에서 재현됐으며, 앱 iframe의 마우스 조작만으로는 재현 경로를 찾지 못했다. 0eca6e5에서 마지막 C 태그 뒤 완료 표시로 수정하고 새 8개 재현 검사를 통과했다. Vera의 수정본 독립 재검증은 대기한다. 실제 관리자 변경·실제 두 탭/절전 복귀·장기 메모리·전체 C 모델/필터·실제 Supabase 부하·운영 전체 과거 환율·서버리스 cold start는 미검증이며 429 토큰 갱신 시 세션 삭제 가능성도 유지한다.
+Vera(Claude)는 이전 77d7621에서 P0/P1 없이 필수 P2 1건을 발견했다. script 요소가 본문 파싱 전에 생기므로 태그 존재만 확인한 대기 조건이 잘린 C 코드를 실행했다. 인증된 보고서 API를 최상위로 직접 열고 전송 중 C 링크를 클릭하면 Chrome·Edge에서 재현됐으며, 앱 iframe의 마우스 조작만으로는 재현 경로를 찾지 못했다. 0eca6e5에서 마지막 C 태그 뒤 완료 표시로 수정했다. Vera는 7aeda18에서 원래 실제 클릭과 iframe 해시 변경을 양 브라우저에서 재현해 canvas 10개·오류 0을 확인했고 기존 P2의 해소와 검수 범위의 새 P0/P1/필수 P2 없음을 확인했다.
+
+Vera가 최신본에서 직접 재실행한 정규 회귀는 c-stream 8개와 initial-regression 26개(합계 34개)이며 단위 9개·lint·타입 검사·원본 해시 검사도 통과했다. 잘린 응답 4지점의 A·C 진입과 다음 메뉴 복구를 별도 확인하고 주요 중앙값·p90·전환·응답 수/바이트·FCP 관측수를 증빙에서 재계산했다. 기존 regression 82개와 chart-failure 4개는 최신본에서 직접 재실행하지 않았으므로 작성자 결과로 구분한다. 프로덕션 재빌드·성능 재측정·단계별 CPU/TTFB와 Auth 지연 재계산도 Vera의 이번 실행 범위 밖이다. 두 검수자의 기준은 7aeda18이며 이후 변경은 검수 결과 기록이다.
+
+완료 표시 전에 응답이 끊기면 C는 실행되지 않고 빈 상태로 기다리며 오류 안내는 없다. Vera는 다음 메뉴 이동에서 재요청해 복구됨을 확인했다. 실제 관리자 변경·실제 두 탭/절전 복귀·장기 메모리·전체 C 모델/필터·실제 Supabase 부하·운영 전체 과거 환율·서버리스 cold start는 미검증이며 429 토큰 갱신 시 세션 삭제 가능성도 유지한다.
 
 ## 6. 공개 안전성과 관리자 확인 사항
 
 GitHub 연결 도구에서 저장소 public과 admin/maintain 권한 없음(push 권한만 있음)을 확인했다. 원격 main은 6f82d78 그대로다. Vercel 배포 기록 링크는 로그인으로 이동해 설정을 확인하지 못했다. 성공한 Vercel 연동 기록은 Preview 자동 배포 가능성을 시사할 뿐 실제 브랜치 조건을 증명하지 않는다. 실제 비밀 환경변수는 읽거나 복사하지 않았고 추적 파일의 환경 파일은 .env.example뿐이다. .env, .vercel, 로컬 계정/로그/화면/측정 서버 폴더는 ignore 상태다. 새 증빙에는 계정·쿠키·키·연구 원문을 넣지 않았다. 원본 HTML에 연구 JSON/PDF가 포함돼 있으므로 안전성 확인 없는 외부 게시가 적절하다고 단정하지 않는다.
 
-팀원/관리자에게 확인할 설정은 다음뿐이다.
-
-1. 이 브랜치 push/PR 시 Vercel Preview 자동 생성 조건과 Git 연결의 배포 브랜치 설정.
-2. Preview의 Deployment Protection, 인증 우회 링크, 외부 접근 허용 범위.
-3. Preview 환경변수 scope가 운영 Supabase URL/프로젝트·service-role 키·운영 시장 API 키를 참조하는지, 별도 테스트 자원을 쓰는지. 값 자체를 채팅/보고서에 보내지 않고 설정 여부만 확인.
-4. 인증된 보고서 JSON/PDF와 Preview 자원·빌드 산출물의 공개 허용 범위 및 필요한 접근 통제.
-
-공개 안전성을 확인하지 못해 원격 push와 PR 생성은 계속 보류한다. 운영 DB 변경·main 병합·운영 재배포는 하지 않았다. 이 문서는 게시 승인을 요청하기 위한 미완성 구현이 아니라 로컬 검증 결과이며, 독립 검수 후 상태를 갱신한다. 롤백은 이번 브랜치의 bb0eb3b 이후 변경만 revert하며 1차 체크포인트를 재사용할 수 있다.
+현재 상태는 **READY_WITH_LIMITATIONS**이다. 두 독립 검수 범위에서 미해결 필수 문제는 없으며 운영·게시 안전성은 미검증이다. 공개 안전성을 확인하지 못해 원격 push와 PR 생성은 계속 보류한다. 운영 DB 변경·main 병합·운영 재배포는 하지 않았다. 롤백은 이번 브랜치의 bb0eb3b 이후 변경만 revert하며 1차 체크포인트를 재사용할 수 있다.
 
 ## 7. 재현
 
@@ -152,3 +149,10 @@ npm.cmd --prefix web run build
 ```
 
 web 디렉터리에서 node --experimental-strip-types --test scripts/auth.test.mjs scripts/report-navigation.test.mjs scripts/dashboard-report.test.mjs를 실행한다. initial-load는 기본 각 10회이며 PERF_SAMPLES, PERF_PROFILE, PERF_OUTPUT으로 탐색 측정과 출력 파일을 분리할 수 있다. 익명 운영 단계 관찰 스크립트는 운영 개선율 비교에 필요하지 않으며 정상 이용 수준에서만 별도 실행한다. 성능 원시값은 initial-load-evidence.json, 이전 값은 evidence.json에 분리 보존한다.
+
+## 8. 팀원·관리자 확인 사항
+
+1. 이 브랜치 push/PR 시 Vercel Preview 자동 생성 조건과 Git 연결의 배포 브랜치 설정.
+2. Preview의 Deployment Protection, 인증 우회 링크, 외부 접근 허용 범위.
+3. Preview 환경변수 scope가 운영 Supabase URL/프로젝트·service-role 키·운영 시장 API 키를 참조하는지, 별도 테스트 자원을 쓰는지. 값 자체를 채팅/보고서에 보내지 않고 설정 여부만 확인.
+4. 인증된 보고서 JSON/PDF와 Preview 자원·빌드 산출물의 공개 허용 범위 및 필요한 접근 통제.

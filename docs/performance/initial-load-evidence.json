@@ -77594,7 +77594,7 @@
     "pr": "HOLD"
   },
   "reviews": {
-    "vera": "PENDING recheck of completion-marker fix on 0eca6e5; prior mandatory P2 reproduced and addressed with 8 additional Chrome/Edge streaming assertions",
+    "vera": "COMPLETE on 7aeda18 (app fix 0eca6e5): original mandatory P2 resolved; no new P0/P1/mandatory P2 in reviewed scope. Directly reran original Chrome/Edge partial-stream reproductions, c-stream 8, initial-regression 26, truncated-response recovery at four cut points with A/C entry, unit 9, lint, tsc and source hashes. Recomputed key timing, byte and FCP summaries from evidence. Latest regression 82 and chart-failure 4 remain author results, not independent reruns. No production rebuild, benchmark rerun or production verification. READY_WITH_LIMITATIONS; remote push/PR HOLD.",
     "editor": "COMPLETE on 7aeda18: read-only review of 10 designated files and official page.route documentation. Recomputed 171 summary items, 84 stage medians and 203 report numbers across initial 60 / transition 150 / directC 30 samples; independently summed 70 unique responseBodySize records and confirmed FCP 118 observed / 2 missing with correct n=9/9. No document P0/P1/mandatory P2. No source rehash, code QA, test rerun or production verification."
   },
   "cStreamRegression": {
