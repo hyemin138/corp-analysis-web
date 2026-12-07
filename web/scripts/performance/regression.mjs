@@ -39,11 +39,11 @@ const series=(ids)=>ids.map((id,j)=>({id,label:id,unit:id==='KCCI'?'pt':'fixture
   const downloadWait=page.waitForEvent('download');await oil.getByRole('button',{name:'전체 관측값 CSV'}).click();const download=await downloadWait;const stream=await download.createReadStream();let csv='';for await(const chunk of stream)csv+=chunk;assert.ok(csv.includes('RWTC'));assert.equal(csv.trim().split(/\r?\n/).length,366);pass(channel+': main CSV preserves 365 observations');
   failOil=true;await oil.getByRole('button',{name:'새로고침'}).click();await oil.getByRole('alert').waitFor();failOil=false;await oil.getByRole('button',{name:'새로고침'}).click();await oil.getByRole('alert').waitFor({state:'detached'});pass(channel+': network failure and explicit refresh recovery');
   await page.goto(base+'/protected/admin');await page.waitForURL('**/protected/executive');pass(channel+': user cannot open admin route');
-  for(const failure of ['abort','500']){
+  for(const failure of ['abort','500','partial']){
    await page.goto(base+'/protected/executive');let attempts=0;
-   const failFirst=route=>{attempts++;if(attempts===1)return failure==='abort'?route.abort('connectionfailed'):route.fulfill({status:500,contentType:'text/html',body:'fixture report failure'});return route.continue();};
+   const failFirst=route=>{attempts++;if(attempts===1)return failure==='abort'?route.abort('connectionfailed'):route.fulfill({status:failure==='500'?500:200,contentType:'text/html',body:failure==='partial'?'<section id="tgl-page-A">fixture incomplete report</section>':'fixture report failure'});return route.continue();};
    await page.route('**/api/dashboard-report',failFirst);
-   const failedResponse=failure==='abort'?page.waitForEvent('requestfailed',r=>new URL(r.url()).pathname==='/api/dashboard-report'):page.waitForResponse(r=>new URL(r.url()).pathname==='/api/dashboard-report'&&r.status()===500);
+   const failedResponse=failure==='abort'?page.waitForEvent('requestfailed',r=>new URL(r.url()).pathname==='/api/dashboard-report'):page.waitForResponse(r=>new URL(r.url()).pathname==='/api/dashboard-report'&&r.status()===(failure==='500'?500:200));
    await page.locator('a[href="/protected/a"]').first().click();await failedResponse;await page.waitForTimeout(250);
    assert.equal(attempts,1,'a failed report does not automatically retry');
    await page.locator('a[href="/protected/b"]').first().click();await ready(page,'B');assert.equal(attempts,2);assert.equal(await page.locator('.boost-header').count(),1);
@@ -60,6 +60,19 @@ const series=(ids)=>ids.map((id,j)=>({id,label:id,unit:id==='KCCI'?'pt':'fixture
   await f.evaluate(()=>parent.postMessage({type:'tw:report-navigation',hash:'A/../../admin'},location.origin));await page.waitForTimeout(150);assert.equal(page.url(),current);pass(channel+': forged source and invalid navigation rejected');
   await page.goto(base+'/protected/a');f=await ready(page,'A');const anchor=await f.locator('#tgl-page-A .report-nav a[href^="#"]').first().getAttribute('href');
   const deep='A/'+anchor.slice(1);await page.goto(base+'/protected/a?reportHash='+encodeURIComponent(deep));f=await ready(page,'A');assert.equal(await f.evaluate(()=>decodeURIComponent(location.hash)),'#'+deep);assert.equal(await f.locator('#tgl-page-A').locator(anchor).count(),1);pass(channel+': direct deep link targets existing section');
+  const anchorLinks=await f.locator('#tgl-page-A .report-nav a[href^="#"]').evaluateAll(xs=>xs.map(x=>x.getAttribute('href')).filter((x,i,a)=>a.indexOf(x)===i).slice(0,3));assert.ok(anchorLinks.length>=3);
+  const anchorDocument=await f.evaluate(()=>performance.timeOrigin);
+  async function clickAnchor(href){
+   await f.locator('#tgl-page-A .report-nav a[href="'+href+'"]').click();const expected='A/'+href.slice(1);
+   await page.waitForFunction(expected=>new URL(location.href).searchParams.get('reportHash')===expected,expected);
+   assert.equal(await f.evaluate(()=>decodeURIComponent(location.hash)),'#'+expected);assert.equal(await f.evaluate(()=>performance.timeOrigin),anchorDocument);assert.equal(await page.locator('.boost-header').count(),1);
+  }
+  await context.setOffline(true);await clickAnchor(anchorLinks[1]);await context.setOffline(false);pass(channel+': offline same-analysis anchor preserves frame and shell');
+  let anchorRequests=0;const failAnchorHost=route=>{anchorRequests++;return route.fulfill({status:500,contentType:'text/html',body:'fixture host failure'});};
+  await page.route('**/protected/**',failAnchorHost);await clickAnchor(anchorLinks[2]);await page.waitForTimeout(150);assert.equal(anchorRequests,0);await page.unroute('**/protected/**',failAnchorHost);pass(channel+': same-analysis anchor sends no protected request under host 500');
+  await clickAnchor(anchorLinks[0]);await clickAnchor(anchorLinks[1]);await context.setOffline(true);await page.goBack();
+  await page.waitForFunction(expected=>new URL(location.href).searchParams.get('reportHash')===expected,'A/'+anchorLinks[0].slice(1));assert.equal(await f.evaluate(()=>performance.timeOrigin),anchorDocument);assert.equal(await page.locator('.boost-header').count(),1);
+  await page.goForward();await page.waitForFunction(expected=>new URL(location.href).searchParams.get('reportHash')===expected,'A/'+anchorLinks[1].slice(1));await context.setOffline(false);pass(channel+': offline anchor back/forward preserves frame and URL');
   await page.goto(base+'/protected/a?reportHash=B&reportHash=A');f=await ready(page,'A');assert.equal(await f.evaluate(()=>decodeURIComponent(location.hash)),'#A');pass(channel+': duplicate invalid anchors fall back');
   for(const hash of ['context','compare','forecast']){
    await page.goto(base+'/protected/c?reportHash='+hash);f=await ready(page,'C');assert.equal(await f.evaluate(()=>location.hash),'#'+hash);
@@ -100,6 +113,7 @@ const series=(ids)=>ids.map((id,j)=>({id,label:id,unit:id==='KCCI'?'pt':'fixture
   await login(page,base);await page.locator('a[href="/protected/a"]').first().click();await ready(page,'A');await page.locator('a[href="/protected/b"]').first().click();await ready(page,'B');
   await context.clearCookies();await page.goBack();await page.waitForURL('**/auth/login');assert.equal(await page.locator('iframe').count(),0);pass(channel+': history restore revalidates after another tab removes session');
   await login(page,base);await page.locator('a[href="/protected/a"]').first().click();await ready(page,'A');await context.clearCookies();await page.evaluate(()=>window.dispatchEvent(new Event('focus')));await page.waitForURL('**/auth/login');assert.equal(await page.locator('iframe').count(),0);pass(channel+': focus revalidates removed session');
+  await page.goBack();await page.waitForURL('**/auth/login');assert.equal(await page.locator('.boost-header').count(),0);assert.equal(await page.locator('iframe').count(),0);pass(channel+': back after expired session cannot restore cached shell');
   await login(page,base,'admin');assert.ok(await page.locator('a[href="/protected/admin"]').count());pass(channel+': admin login and menu; member operations not tested');
   await page.getByRole('button',{name:'Logout',exact:true}).click();await page.waitForURL('**/auth/login');await login(page,base);assert.equal(await page.locator('a[href="/protected/admin"]').count(),0);pass(channel+': account switch isolates role');
   await browser.close();

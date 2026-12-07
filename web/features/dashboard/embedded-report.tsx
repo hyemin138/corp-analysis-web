@@ -23,7 +23,8 @@ export function EmbeddedReport() {
     const expected = "#" + encodeURIComponent(hash);
     try {
       // HTTP 오류 문서나 브라우저 네트워크 오류 화면에는 보고서가 없다.
-      if (!target.document.getElementById("tgl-page-A")) throw new Error("Report unavailable");
+      const reportDocument = target.document;
+      if (!reportDocument.getElementById("tgl-page-A") || !reportDocument.getElementById("tgl-research-pdf-init")) throw new Error("Report unavailable");
       if (target.location.hash !== expected) {
         // replace는 iframe 전용 뒤로가기 항목을 추가하지 않는다.
         target.location.replace("/api/dashboard-report" + expected);
@@ -51,7 +52,7 @@ export function EmbeddedReport() {
       void fetch("/api/auth/session", {
         cache: "no-store", credentials: "same-origin", signal: controller.signal,
       }).then((response) => {
-        if (!controller.signal.aborted && response.status === 401) router.replace("/auth/login");
+        if (!controller.signal.aborted && response.status === 401) window.location.replace("/auth/login");
       }).catch(() => {
         // 오프라인·요청 실패 시 현재 보고서와 입력을 유지한다. 다음 복귀에서 다시 확인한다.
       }).finally(() => {
@@ -69,7 +70,7 @@ export function EmbeddedReport() {
       window.removeEventListener("focus", verifySession);
       document.removeEventListener("visibilitychange", onVisibility);
     };
-  }, [router]);
+  }, []);
 
   useEffect(() => {
     function onNavigation(event: MessageEvent) {
@@ -77,6 +78,12 @@ export function EmbeddedReport() {
       if (event.data?.type !== "tw:report-navigation") return;
       const destination = reportDestination(event.data.hash);
       if (!destination || destination === window.location.pathname + window.location.search) return;
+      if (destination.split("?")[0] === window.location.pathname) {
+        // 같은 분석의 섹션 이동은 서버 요청 없이 Next의 URL 상태만 동기화한다.
+        if (event.data.replace === true) window.history.replaceState(null, "", destination);
+        else window.history.pushState(null, "", destination);
+        return;
+      }
       // iframe 자체 해시 이동은 이미 브라우저 이력에 있으므로 현재 항목을 맞춘다.
       if (event.data.replace === true) router.replace(destination, { scroll: false });
       else router.push(destination, { scroll: false });
