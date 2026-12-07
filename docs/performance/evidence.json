@@ -1,0 +1,6347 @@
+{
+  "scope": "local production comparison and separate read-only production baseline; no deployment performed",
+  "benchmark": {
+    "environment": {
+      "date": "2026-12-07T10:09:39.952Z",
+      "node": "v24.19.0",
+      "viewport": {
+        "width": 1600,
+        "height": 900
+      },
+      "network": "loopback, no throttling",
+      "authentication": "local Supabase Auth protocol fixture; no production credentials",
+      "completion": "document load + active section + charts + two animation frames + CSS animations finished + visible canvas drawing quiet for 100ms",
+      "chrome": "158.0.8127.108"
+    },
+    "runs": [
+      {
+        "label": "baseline",
+        "repeat": 0,
+        "scenario": "main→A",
+        "durationMs": 1122.5646000000002,
+        "reportRequests": 1,
+        "timeOrigin": 1796638181240.2,
+        "heap": 12379701,
+        "dom": 1994,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 216
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 216
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 47.400000005960464,
+            "duration": 129
+          },
+          {
+            "startTime": 332.5,
+            "duration": 127
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 490.30000001192093
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 0,
+        "scenario": "A→B",
+        "durationMs": 574.4569000000001,
+        "reportRequests": 1,
+        "timeOrigin": 1796638182612,
+        "heap": 16243516,
+        "dom": 3530,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 76
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 76
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 146.60000002384186,
+            "duration": 131
+          },
+          {
+            "startTime": 338.40000000596046,
+            "duration": 116
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 459
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 0,
+        "scenario": "B→C",
+        "durationMs": 1239.592,
+        "reportRequests": 1,
+        "timeOrigin": 1796638183529,
+        "heap": 36970539,
+        "dom": 3869,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 84
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 84
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 141.90000000596046,
+            "duration": 120
+          },
+          {
+            "startTime": 276.40000000596046,
+            "duration": 113
+          },
+          {
+            "startTime": 426.90000000596046,
+            "duration": 182
+          },
+          {
+            "startTime": 660.3000000119209,
+            "duration": 96
+          },
+          {
+            "startTime": 766.5,
+            "duration": 223
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 765.8000000119209
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 0,
+        "scenario": "C→D",
+        "durationMs": 486.83060000000023,
+        "reportRequests": 1,
+        "timeOrigin": 1796638185121.3,
+        "heap": 87130254,
+        "dom": 1858,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 140
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 140
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 159,
+            "duration": 68
+          },
+          {
+            "startTime": 264.59999999403954,
+            "duration": 144
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 412.19999998807907
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 0,
+        "scenario": "D→A",
+        "durationMs": 897.8051999999998,
+        "reportRequests": 1,
+        "timeOrigin": 1796638185976.3,
+        "heap": 98553952,
+        "dom": 1994,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 120
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 120
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 183.59999999403954,
+            "duration": 112
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 320.59999999403954
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 1,
+        "scenario": "main→A",
+        "durationMs": 848.0801000000001,
+        "reportRequests": 1,
+        "timeOrigin": 1796638187231.2,
+        "heap": 110215321,
+        "dom": 1994,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 84
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 84
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 181.39999997615814,
+            "duration": 113
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 319.89999997615814
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 1,
+        "scenario": "A→B",
+        "durationMs": 571.3562000000002,
+        "reportRequests": 1,
+        "timeOrigin": 1796638188089.7,
+        "heap": 122767444,
+        "dom": 3530,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 64
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 64
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 233.59999999403954,
+            "duration": 170
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 407.2999999821186
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 1,
+        "scenario": "B→C",
+        "durationMs": 747.7978999999996,
+        "reportRequests": 1,
+        "timeOrigin": 1796638188668.5,
+        "heap": 69647416,
+        "dom": 3869,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 76
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 76
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 159.59999999403954,
+            "duration": 81
+          },
+          {
+            "startTime": 292.90000000596046,
+            "duration": 121
+          },
+          {
+            "startTime": 425.30000001192093,
+            "duration": 91
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 521.0999999940395
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 1,
+        "scenario": "C→D",
+        "durationMs": 447.1718000000001,
+        "reportRequests": 1,
+        "timeOrigin": 1796638189415.6,
+        "heap": 103118408,
+        "dom": 1858,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 76
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 76
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 210.80000001192093,
+            "duration": 114
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 351.90000000596046
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 1,
+        "scenario": "D→A",
+        "durationMs": 848.9324000000015,
+        "reportRequests": 1,
+        "timeOrigin": 1796638189852.2,
+        "heap": 114507285,
+        "dom": 1994,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 68
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 68
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 180.60000002384186,
+            "duration": 113
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 321.10000002384186
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 2,
+        "scenario": "main→A",
+        "durationMs": 848.1795999999995,
+        "reportRequests": 1,
+        "timeOrigin": 1796638190738.6,
+        "heap": 126185930,
+        "dom": 1994,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 88
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 88
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 200.10000002384186,
+            "duration": 112
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 338.40000000596046
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 2,
+        "scenario": "A→B",
+        "durationMs": 482.78939999999966,
+        "reportRequests": 1,
+        "timeOrigin": 1796638191599.3,
+        "heap": 138564180,
+        "dom": 3530,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 80
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 80
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 238.39999997615814,
+            "duration": 111
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 352.69999998807907
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 2,
+        "scenario": "B→C",
+        "durationMs": 730.2119999999995,
+        "reportRequests": 1,
+        "timeOrigin": 1796638192081,
+        "heap": 188341384,
+        "dom": 3869,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 80
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 80
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 164.2000000178814,
+            "duration": 78
+          },
+          {
+            "startTime": 291.09999999403954,
+            "duration": 121
+          },
+          {
+            "startTime": 422.40000000596046,
+            "duration": 81
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 508
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 2,
+        "scenario": "C→D",
+        "durationMs": 433.9916000000012,
+        "reportRequests": 1,
+        "timeOrigin": 1796638192808.8,
+        "heap": 203465559,
+        "dom": 1858,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 88
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 88
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 197.09999999403954,
+            "duration": 112
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 333.69999998807907
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 2,
+        "scenario": "D→A",
+        "durationMs": 865.6502999999993,
+        "reportRequests": 1,
+        "timeOrigin": 1796638193243.4,
+        "heap": 212375111,
+        "dom": 1994,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 88
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 88
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 206.59999999403954,
+            "duration": 109
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 342.59999999403954
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 3,
+        "scenario": "main→A",
+        "durationMs": 842.0547000000006,
+        "reportRequests": 1,
+        "timeOrigin": 1796638194146.4,
+        "heap": 224177209,
+        "dom": 1994,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 68
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 68
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 187,
+            "duration": 110
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 322.09999999403954
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 3,
+        "scenario": "A→B",
+        "durationMs": 519.9911999999986,
+        "reportRequests": 1,
+        "timeOrigin": 1796638194991.8,
+        "heap": 236442123,
+        "dom": 3530,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 68
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 68
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 244.40000000596046,
+            "duration": 148
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 396.09999999403954
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 3,
+        "scenario": "B→C",
+        "durationMs": 767.6628000000001,
+        "reportRequests": 1,
+        "timeOrigin": 1796638195527,
+        "heap": 59682425,
+        "dom": 3869,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 72
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 72
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 150.5,
+            "duration": 80
+          },
+          {
+            "startTime": 287.30000001192093,
+            "duration": 123
+          },
+          {
+            "startTime": 420.80000001192093,
+            "duration": 116
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 576
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 3,
+        "scenario": "C→D",
+        "durationMs": 485.64320000000225,
+        "reportRequests": 1,
+        "timeOrigin": 1796638196291.9,
+        "heap": 96213354,
+        "dom": 1858,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 96
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 96
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 195.09999999403954,
+            "duration": 149
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 372.40000000596046
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 3,
+        "scenario": "D→A",
+        "durationMs": 865.630000000001,
+        "reportRequests": 1,
+        "timeOrigin": 1796638196768.5,
+        "heap": 106029799,
+        "dom": 1994,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 88
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 88
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 200.60000002384186,
+            "duration": 111
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 337.40000000596046
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 4,
+        "scenario": "main→A",
+        "durationMs": 842.0835999999981,
+        "reportRequests": 1,
+        "timeOrigin": 1796638197676.7,
+        "heap": 117709854,
+        "dom": 1994,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 60
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 60
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 190,
+            "duration": 111
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 327.40000000596046
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 4,
+        "scenario": "A→B",
+        "durationMs": 482.9601999999977,
+        "reportRequests": 1,
+        "timeOrigin": 1796638198525.2,
+        "heap": 130024708,
+        "dom": 3530,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 80
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 80
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 235,
+            "duration": 113
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 351.59999999403954
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 4,
+        "scenario": "B→C",
+        "durationMs": 729.5195999999996,
+        "reportRequests": 1,
+        "timeOrigin": 1796638199000.7,
+        "heap": 179657696,
+        "dom": 3869,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 68
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 68
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 147.19999998807907,
+            "duration": 69
+          },
+          {
+            "startTime": 266,
+            "duration": 138
+          },
+          {
+            "startTime": 417.40000000596046,
+            "duration": 84
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 506.40000000596046
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 4,
+        "scenario": "C→D",
+        "durationMs": 444.6296000000002,
+        "reportRequests": 1,
+        "timeOrigin": 1796638199744.5,
+        "heap": 194842627,
+        "dom": 1858,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 92
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 92
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 207.2000000178814,
+            "duration": 113
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 343.90000000596046
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 4,
+        "scenario": "D→A",
+        "durationMs": 869.3083999999981,
+        "reportRequests": 1,
+        "timeOrigin": 1796638200183.4,
+        "heap": 78914785,
+        "dom": 1994,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 64
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 64
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 211.69999998807907,
+            "duration": 109
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 346
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 5,
+        "scenario": "main→A",
+        "durationMs": 859.3787999999986,
+        "reportRequests": 1,
+        "timeOrigin": 1796638201091.1,
+        "heap": 91223735,
+        "dom": 1994,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 80
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 80
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 191.09999999403954,
+            "duration": 111
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 328.80000001192093
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 5,
+        "scenario": "A→B",
+        "durationMs": 465.0642000000007,
+        "reportRequests": 1,
+        "timeOrigin": 1796638201948.1,
+        "heap": 103587400,
+        "dom": 3530,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 68
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 68
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 232.2000000178814,
+            "duration": 112
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 349.40000000596046
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 5,
+        "scenario": "B→C",
+        "durationMs": 709.3940999999977,
+        "reportRequests": 1,
+        "timeOrigin": 1796638202413.5,
+        "heap": 66553877,
+        "dom": 3869,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 68
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 68
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 149.59999999403954,
+            "duration": 79
+          },
+          {
+            "startTime": 277.80000001192093,
+            "duration": 120
+          },
+          {
+            "startTime": 408.59999999403954,
+            "duration": 84
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 497.90000000596046
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 5,
+        "scenario": "C→D",
+        "durationMs": 450.813900000001,
+        "reportRequests": 1,
+        "timeOrigin": 1796638203137.8,
+        "heap": 102132467,
+        "dom": 1858,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 72
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 72
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 199.90000000596046,
+            "duration": 112
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 335.2999999821186
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 5,
+        "scenario": "D→A",
+        "durationMs": 864.1038000000008,
+        "reportRequests": 1,
+        "timeOrigin": 1796638203579.4,
+        "heap": 113572992,
+        "dom": 1994,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 80
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 80
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 195.59999999403954,
+            "duration": 110
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 336.30000001192093
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 6,
+        "scenario": "main→A",
+        "durationMs": 857.8867000000027,
+        "reportRequests": 1,
+        "timeOrigin": 1796638204485.2,
+        "heap": 125350115,
+        "dom": 1994,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 76
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 76
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 188.5,
+            "duration": 111
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 325.09999999403954
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 6,
+        "scenario": "A→B",
+        "durationMs": 481.91820000000007,
+        "reportRequests": 1,
+        "timeOrigin": 1796638205341.1,
+        "heap": 137541009,
+        "dom": 3530,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 84
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 84
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 237.60000002384186,
+            "duration": 114
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 355.30000001192093
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 6,
+        "scenario": "B→C",
+        "durationMs": 713.2135000000017,
+        "reportRequests": 1,
+        "timeOrigin": 1796638205824.5,
+        "heap": 187429632,
+        "dom": 3869,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 84
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 84
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 153.80000001192093,
+            "duration": 80
+          },
+          {
+            "startTime": 292.30000001192093,
+            "duration": 120
+          },
+          {
+            "startTime": 413.7000000178814,
+            "duration": 78
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 498.2000000178814
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 6,
+        "scenario": "C→D",
+        "durationMs": 444.8406000000032,
+        "reportRequests": 1,
+        "timeOrigin": 1796638206548.2,
+        "heap": 202442663,
+        "dom": 1858,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 76
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 76
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 186.2000000178814,
+            "duration": 112
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 322.30000001192093
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 6,
+        "scenario": "D→A",
+        "durationMs": 868.5529000000024,
+        "reportRequests": 1,
+        "timeOrigin": 1796638206986.7,
+        "heap": 211463423,
+        "dom": 1994,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 64
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 64
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 196.5,
+            "duration": 115
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 337.89999997615814
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 7,
+        "scenario": "main→A",
+        "durationMs": 864.0881999999983,
+        "reportRequests": 1,
+        "timeOrigin": 1796638207891.9,
+        "heap": 223110233,
+        "dom": 1994,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 80
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 80
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 190.59999999403954,
+            "duration": 112
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 327.90000000596046
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 7,
+        "scenario": "A→B",
+        "durationMs": 504.23289999999906,
+        "reportRequests": 1,
+        "timeOrigin": 1796638208756.6,
+        "heap": 91377001,
+        "dom": 3530,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 84
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 84
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 229.7000000178814,
+            "duration": 111
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 344.5
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 7,
+        "scenario": "B→C",
+        "durationMs": 733.5456999999988,
+        "reportRequests": 1,
+        "timeOrigin": 1796638209264.2,
+        "heap": 141860901,
+        "dom": 3869,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 84
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 84
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 163.7999999821186,
+            "duration": 79
+          },
+          {
+            "startTime": 291.69999998807907,
+            "duration": 121
+          },
+          {
+            "startTime": 423.69999998807907,
+            "duration": 81
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 511.19999998807907
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 7,
+        "scenario": "C→D",
+        "durationMs": 462.35659999999916,
+        "reportRequests": 1,
+        "timeOrigin": 1796638209996.3,
+        "heap": 156962099,
+        "dom": 1858,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 84
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 84
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 209.2999999821186,
+            "duration": 110
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 346.89999997615814
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 7,
+        "scenario": "D→A",
+        "durationMs": 864.1254000000008,
+        "reportRequests": 1,
+        "timeOrigin": 1796638210465.4,
+        "heap": 165969416,
+        "dom": 1994,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 60
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 60
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 183.40000000596046,
+            "duration": 111
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 322.19999998807907
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 8,
+        "scenario": "main→A",
+        "durationMs": 869.1085999999996,
+        "reportRequests": 1,
+        "timeOrigin": 1796638211359.5,
+        "heap": 177472911,
+        "dom": 1994,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 68
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 68
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 193.09999999403954,
+            "duration": 111
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 330.80000001192093
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 8,
+        "scenario": "A→B",
+        "durationMs": 501.773199999996,
+        "reportRequests": 1,
+        "timeOrigin": 1796638212239.8,
+        "heap": 65472947,
+        "dom": 3530,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 64
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 64
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 215.7999999821186,
+            "duration": 111
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 330.39999997615814
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 8,
+        "scenario": "B→C",
+        "durationMs": 748.9060000000027,
+        "reportRequests": 1,
+        "timeOrigin": 1796638212744.6,
+        "heap": 136834653,
+        "dom": 3869,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 80
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 80
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 162.5,
+            "duration": 76
+          },
+          {
+            "startTime": 288.7000000178814,
+            "duration": 120
+          },
+          {
+            "startTime": 420.40000000596046,
+            "duration": 96
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 522.6000000238419
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 8,
+        "scenario": "C→D",
+        "durationMs": 426.7924999999959,
+        "reportRequests": 1,
+        "timeOrigin": 1796638213495.8,
+        "heap": 152180471,
+        "dom": 1858,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 76
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 76
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 193.19999998807907,
+            "duration": 116
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 332.09999999403954
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 8,
+        "scenario": "D→A",
+        "durationMs": 863.3247999999949,
+        "reportRequests": 1,
+        "timeOrigin": 1796638213921.1,
+        "heap": 161177520,
+        "dom": 1994,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 80
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 80
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 193.5,
+            "duration": 113
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 333.2000000178814
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 9,
+        "scenario": "main→A",
+        "durationMs": 848.9406999999992,
+        "reportRequests": 1,
+        "timeOrigin": 1796638214817.2,
+        "heap": 172911699,
+        "dom": 1994,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 68
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 68
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 189.39999997615814,
+            "duration": 127
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 348.19999998807907
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 9,
+        "scenario": "A→B",
+        "durationMs": 496.62710000000516,
+        "reportRequests": 1,
+        "timeOrigin": 1796638215680.7,
+        "heap": 185146517,
+        "dom": 3530,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 72
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 72
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 243.09999999403954,
+            "duration": 113
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 359.89999997615814
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 9,
+        "scenario": "B→C",
+        "durationMs": 730.4717999999993,
+        "reportRequests": 1,
+        "timeOrigin": 1796638216167.2,
+        "heap": 106768988,
+        "dom": 3869,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 68
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 68
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 161.69999998807907,
+            "duration": 81
+          },
+          {
+            "startTime": 291.59999999403954,
+            "duration": 121
+          },
+          {
+            "startTime": 423.19999998807907,
+            "duration": 79
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 507.5
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 9,
+        "scenario": "C→D",
+        "durationMs": 444.5685000000012,
+        "reportRequests": 1,
+        "timeOrigin": 1796638216911.2,
+        "heap": 138336757,
+        "dom": 1858,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 72
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 72
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 193.90000000596046,
+            "duration": 110
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 328.2000000178814
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "repeat": 9,
+        "scenario": "D→A",
+        "durationMs": 866.4835000000021,
+        "reportRequests": 1,
+        "timeOrigin": 1796638217350.9,
+        "heap": 149647282,
+        "dom": 1994,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 80
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 80
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 182.69999998807907,
+            "duration": 114
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580748,
+            "encodedBodySize": 2580448,
+            "decodedBodySize": 12516739,
+            "duration": 323.30000001192093
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 0,
+        "scenario": "main→A",
+        "durationMs": 1324.924500000001,
+        "reportRequests": 1,
+        "timeOrigin": 1796638219237.6,
+        "heap": 12417184,
+        "dom": 1994,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 232
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 232
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 68.7000000178814,
+            "duration": 128
+          },
+          {
+            "startTime": 307.7000000178814,
+            "duration": 125
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 462.80000001192093
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 0,
+        "scenario": "A→B",
+        "durationMs": 224.8987999999954,
+        "reportRequests": 0,
+        "timeOrigin": 1796638219237.6,
+        "heap": 25331065,
+        "dom": 3667,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 232
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 232
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 68.7000000178814,
+            "duration": 128
+          },
+          {
+            "startTime": 307.7000000178814,
+            "duration": 125
+          },
+          {
+            "startTime": 1322.4000000059605,
+            "duration": 119
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 462.80000001192093
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 0,
+        "scenario": "B→C",
+        "durationMs": 662.1520999999993,
+        "reportRequests": 0,
+        "timeOrigin": 1796638219237.6,
+        "heap": 50078797,
+        "dom": 5679,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 232
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 232
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 68.7000000178814,
+            "duration": 128
+          },
+          {
+            "startTime": 307.7000000178814,
+            "duration": 125
+          },
+          {
+            "startTime": 1322.4000000059605,
+            "duration": 119
+          },
+          {
+            "startTime": 1900.2000000178814,
+            "duration": 145
+          },
+          {
+            "startTime": 2162.800000011921,
+            "duration": 166
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 462.80000001192093
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 0,
+        "scenario": "C→D",
+        "durationMs": 179.46399999999994,
+        "reportRequests": 0,
+        "timeOrigin": 1796638219237.6,
+        "heap": 66410725,
+        "dom": 5680,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 232
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 232
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 68.7000000178814,
+            "duration": 128
+          },
+          {
+            "startTime": 307.7000000178814,
+            "duration": 125
+          },
+          {
+            "startTime": 1322.4000000059605,
+            "duration": 119
+          },
+          {
+            "startTime": 1900.2000000178814,
+            "duration": 145
+          },
+          {
+            "startTime": 2162.800000011921,
+            "duration": 166
+          },
+          {
+            "startTime": 2897.100000023842,
+            "duration": 66
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 462.80000001192093
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 0,
+        "scenario": "D→A",
+        "durationMs": 713.530700000003,
+        "reportRequests": 0,
+        "timeOrigin": 1796638219237.6,
+        "heap": 67033134,
+        "dom": 5680,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 232
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 232
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 68.7000000178814,
+            "duration": 128
+          },
+          {
+            "startTime": 307.7000000178814,
+            "duration": 125
+          },
+          {
+            "startTime": 1322.4000000059605,
+            "duration": 119
+          },
+          {
+            "startTime": 1900.2000000178814,
+            "duration": 145
+          },
+          {
+            "startTime": 2162.800000011921,
+            "duration": 166
+          },
+          {
+            "startTime": 2897.100000023842,
+            "duration": 66
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 462.80000001192093
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 1,
+        "scenario": "main→A",
+        "durationMs": 843.9975999999951,
+        "reportRequests": 1,
+        "timeOrigin": 1796638223753.3,
+        "heap": 76533134,
+        "dom": 1994,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 68
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 68
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 187.2999999821186,
+            "duration": 125
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 339.19999998807907
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 1,
+        "scenario": "A→B",
+        "durationMs": 156.61239999999816,
+        "reportRequests": 0,
+        "timeOrigin": 1796638223753.3,
+        "heap": 78153183,
+        "dom": 3667,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 68
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 68
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 187.2999999821186,
+            "duration": 125
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 339.19999998807907
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 1,
+        "scenario": "B→C",
+        "durationMs": 427.1565000000046,
+        "reportRequests": 0,
+        "timeOrigin": 1796638223753.3,
+        "heap": 52495346,
+        "dom": 5679,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 68
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 68
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 187.2999999821186,
+            "duration": 125
+          },
+          {
+            "startTime": 1014,
+            "duration": 77
+          },
+          {
+            "startTime": 1129.4000000059605,
+            "duration": 82
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 339.19999998807907
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 1,
+        "scenario": "C→D",
+        "durationMs": 141.08209999999963,
+        "reportRequests": 0,
+        "timeOrigin": 1796638223753.3,
+        "heap": 55554753,
+        "dom": 5680,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 68
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 68
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 187.2999999821186,
+            "duration": 125
+          },
+          {
+            "startTime": 1014,
+            "duration": 77
+          },
+          {
+            "startTime": 1129.4000000059605,
+            "duration": 82
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 339.19999998807907
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 1,
+        "scenario": "D→A",
+        "durationMs": 721.3674000000028,
+        "reportRequests": 0,
+        "timeOrigin": 1796638223753.3,
+        "heap": 56095090,
+        "dom": 5680,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 68
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 68
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 187.2999999821186,
+            "duration": 125
+          },
+          {
+            "startTime": 1014,
+            "duration": 77
+          },
+          {
+            "startTime": 1129.4000000059605,
+            "duration": 82
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 339.19999998807907
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 2,
+        "scenario": "main→A",
+        "durationMs": 855.6566999999995,
+        "reportRequests": 1,
+        "timeOrigin": 1796638226095.5,
+        "heap": 96890830,
+        "dom": 1994,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 80
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 80
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 190.40000000596046,
+            "duration": 115
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 332
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 2,
+        "scenario": "A→B",
+        "durationMs": 141.79469999999856,
+        "reportRequests": 0,
+        "timeOrigin": 1796638226095.5,
+        "heap": 98468698,
+        "dom": 3667,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 80
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 80
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 190.40000000596046,
+            "duration": 115
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 332
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 2,
+        "scenario": "B→C",
+        "durationMs": 425.06439999999566,
+        "reportRequests": 0,
+        "timeOrigin": 1796638226095.5,
+        "heap": 103494149,
+        "dom": 5679,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 80
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 80
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 190.40000000596046,
+            "duration": 115
+          },
+          {
+            "startTime": 1002.5999999940395,
+            "duration": 78
+          },
+          {
+            "startTime": 1120.5,
+            "duration": 84
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 332
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 2,
+        "scenario": "C→D",
+        "durationMs": 142.4131999999954,
+        "reportRequests": 0,
+        "timeOrigin": 1796638226095.5,
+        "heap": 108534312,
+        "dom": 5680,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 80
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 80
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 190.40000000596046,
+            "duration": 115
+          },
+          {
+            "startTime": 1002.5999999940395,
+            "duration": 78
+          },
+          {
+            "startTime": 1120.5,
+            "duration": 84
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 332
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 2,
+        "scenario": "D→A",
+        "durationMs": 715.7642999999953,
+        "reportRequests": 0,
+        "timeOrigin": 1796638226095.5,
+        "heap": 109040447,
+        "dom": 5680,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 80
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 80
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 190.40000000596046,
+            "duration": 115
+          },
+          {
+            "startTime": 1002.5999999940395,
+            "duration": 78
+          },
+          {
+            "startTime": 1120.5,
+            "duration": 84
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 332
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 3,
+        "scenario": "main→A",
+        "durationMs": 861.3861000000034,
+        "reportRequests": 1,
+        "timeOrigin": 1796638228416.8,
+        "heap": 142286127,
+        "dom": 1994,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 68
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 68
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 198.09999999403954,
+            "duration": 110
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 333.7999999821186
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 3,
+        "scenario": "A→B",
+        "durationMs": 159.54369999999471,
+        "reportRequests": 0,
+        "timeOrigin": 1796638228416.8,
+        "heap": 143851758,
+        "dom": 3667,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 68
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 68
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 198.09999999403954,
+            "duration": 110
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 333.7999999821186
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 3,
+        "scenario": "B→C",
+        "durationMs": 425.87630000000354,
+        "reportRequests": 0,
+        "timeOrigin": 1796638228416.8,
+        "heap": 132817931,
+        "dom": 5679,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 68
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 68
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 198.09999999403954,
+            "duration": 110
+          },
+          {
+            "startTime": 1031.7999999821186,
+            "duration": 82
+          },
+          {
+            "startTime": 1151.5999999940395,
+            "duration": 81
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 333.7999999821186
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 3,
+        "scenario": "C→D",
+        "durationMs": 142.07310000000143,
+        "reportRequests": 0,
+        "timeOrigin": 1796638228416.8,
+        "heap": 137817062,
+        "dom": 5680,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 68
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 68
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 198.09999999403954,
+            "duration": 110
+          },
+          {
+            "startTime": 1031.7999999821186,
+            "duration": 82
+          },
+          {
+            "startTime": 1151.5999999940395,
+            "duration": 81
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 333.7999999821186
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 3,
+        "scenario": "D→A",
+        "durationMs": 723.6112999999968,
+        "reportRequests": 0,
+        "timeOrigin": 1796638228416.8,
+        "heap": 138291893,
+        "dom": 5680,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 68
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 68
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 198.09999999403954,
+            "duration": 110
+          },
+          {
+            "startTime": 1031.7999999821186,
+            "duration": 82
+          },
+          {
+            "startTime": 1151.5999999940395,
+            "duration": 81
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 333.7999999821186
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 4,
+        "scenario": "main→A",
+        "durationMs": 843.2495000000054,
+        "reportRequests": 1,
+        "timeOrigin": 1796638230777.8,
+        "heap": 171742361,
+        "dom": 1994,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 64
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 64
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 178.89999997615814,
+            "duration": 112
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 317.5
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 4,
+        "scenario": "A→B",
+        "durationMs": 177.26920000000246,
+        "reportRequests": 0,
+        "timeOrigin": 1796638230777.8,
+        "heap": 173213064,
+        "dom": 3667,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 64
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 64
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 178.89999997615814,
+            "duration": 112
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 317.5
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 4,
+        "scenario": "B→C",
+        "durationMs": 442.67029999999795,
+        "reportRequests": 0,
+        "timeOrigin": 1796638230777.8,
+        "heap": 43893021,
+        "dom": 5679,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 64
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 64
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 178.89999997615814,
+            "duration": 112
+          },
+          {
+            "startTime": 1030,
+            "duration": 83
+          },
+          {
+            "startTime": 1151.0999999940395,
+            "duration": 81
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 317.5
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 4,
+        "scenario": "C→D",
+        "durationMs": 142.08320000000094,
+        "reportRequests": 0,
+        "timeOrigin": 1796638230777.8,
+        "heap": 42523250,
+        "dom": 5680,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 64
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 64
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 178.89999997615814,
+            "duration": 112
+          },
+          {
+            "startTime": 1030,
+            "duration": 83
+          },
+          {
+            "startTime": 1151.0999999940395,
+            "duration": 81
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 317.5
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 4,
+        "scenario": "D→A",
+        "durationMs": 723.6942999999956,
+        "reportRequests": 0,
+        "timeOrigin": 1796638230777.8,
+        "heap": 43087379,
+        "dom": 5680,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 64
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 64
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 178.89999997615814,
+            "duration": 112
+          },
+          {
+            "startTime": 1030,
+            "duration": 83
+          },
+          {
+            "startTime": 1151.0999999940395,
+            "duration": 81
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 317.5
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 5,
+        "scenario": "main→A",
+        "durationMs": 845.013300000006,
+        "reportRequests": 1,
+        "timeOrigin": 1796638233150.5,
+        "heap": 83933647,
+        "dom": 1994,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 84
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 84
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 182.59999999403954,
+            "duration": 109
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 318.09999999403954
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 5,
+        "scenario": "A→B",
+        "durationMs": 142.518799999998,
+        "reportRequests": 0,
+        "timeOrigin": 1796638233150.5,
+        "heap": 85511115,
+        "dom": 3667,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 84
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 84
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 182.59999999403954,
+            "duration": 109
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 318.09999999403954
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 5,
+        "scenario": "B→C",
+        "durationMs": 423.70700000000215,
+        "reportRequests": 0,
+        "timeOrigin": 1796638233150.5,
+        "heap": 90475088,
+        "dom": 5679,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 84
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 84
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 182.59999999403954,
+            "duration": 109
+          },
+          {
+            "startTime": 997,
+            "duration": 79
+          },
+          {
+            "startTime": 1115,
+            "duration": 79
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 318.09999999403954
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 5,
+        "scenario": "C→D",
+        "durationMs": 141.17299999999523,
+        "reportRequests": 0,
+        "timeOrigin": 1796638233150.5,
+        "heap": 95496755,
+        "dom": 5680,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 84
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 84
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 182.59999999403954,
+            "duration": 109
+          },
+          {
+            "startTime": 997,
+            "duration": 79
+          },
+          {
+            "startTime": 1115,
+            "duration": 79
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 318.09999999403954
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 5,
+        "scenario": "D→A",
+        "durationMs": 718.8119000000006,
+        "reportRequests": 0,
+        "timeOrigin": 1796638233150.5,
+        "heap": 96077922,
+        "dom": 5680,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 84
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 84
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 182.59999999403954,
+            "duration": 109
+          },
+          {
+            "startTime": 997,
+            "duration": 79
+          },
+          {
+            "startTime": 1115,
+            "duration": 79
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 318.09999999403954
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 6,
+        "scenario": "main→A",
+        "durationMs": 839.0968999999968,
+        "reportRequests": 1,
+        "timeOrigin": 1796638235463.5,
+        "heap": 129266294,
+        "dom": 1994,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 68
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 68
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 190,
+            "duration": 110
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 326.09999999403954
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 6,
+        "scenario": "A→B",
+        "durationMs": 160.83260000000155,
+        "reportRequests": 0,
+        "timeOrigin": 1796638235463.5,
+        "heap": 130819217,
+        "dom": 3667,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 68
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 68
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 190,
+            "duration": 110
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 326.09999999403954
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 6,
+        "scenario": "B→C",
+        "durationMs": 424.6010000000024,
+        "reportRequests": 0,
+        "timeOrigin": 1796638235463.5,
+        "heap": 42392083,
+        "dom": 5679,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 68
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 68
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 190,
+            "duration": 110
+          },
+          {
+            "startTime": 1003.5999999940395,
+            "duration": 82
+          },
+          {
+            "startTime": 1124.2000000178814,
+            "duration": 88
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 326.09999999403954
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 6,
+        "scenario": "C→D",
+        "durationMs": 161.02990000000136,
+        "reportRequests": 0,
+        "timeOrigin": 1796638235463.5,
+        "heap": 43368876,
+        "dom": 5680,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 68
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 68
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 190,
+            "duration": 110
+          },
+          {
+            "startTime": 1003.5999999940395,
+            "duration": 82
+          },
+          {
+            "startTime": 1124.2000000178814,
+            "duration": 88
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 326.09999999403954
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 6,
+        "scenario": "D→A",
+        "durationMs": 717.2194999999992,
+        "reportRequests": 0,
+        "timeOrigin": 1796638235463.5,
+        "heap": 43936565,
+        "dom": 5680,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 68
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 68
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 190,
+            "duration": 110
+          },
+          {
+            "startTime": 1003.5999999940395,
+            "duration": 82
+          },
+          {
+            "startTime": 1124.2000000178814,
+            "duration": 88
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 326.09999999403954
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 7,
+        "scenario": "main→A",
+        "durationMs": 868.0708999999988,
+        "reportRequests": 1,
+        "timeOrigin": 1796638237821.4,
+        "heap": 84606581,
+        "dom": 1994,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 96
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 96
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 208.30000001192093,
+            "duration": 113
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 348.19999998807907
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 7,
+        "scenario": "A→B",
+        "durationMs": 141.5384999999951,
+        "reportRequests": 0,
+        "timeOrigin": 1796638237821.4,
+        "heap": 86195085,
+        "dom": 3667,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 96
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 96
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 208.30000001192093,
+            "duration": 113
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 348.19999998807907
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 7,
+        "scenario": "B→C",
+        "durationMs": 439.8715999999986,
+        "reportRequests": 0,
+        "timeOrigin": 1796638237821.4,
+        "heap": 91181252,
+        "dom": 5679,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 96
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 96
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 208.30000001192093,
+            "duration": 113
+          },
+          {
+            "startTime": 1013.3000000119209,
+            "duration": 81
+          },
+          {
+            "startTime": 1132.5,
+            "duration": 82
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 348.19999998807907
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 7,
+        "scenario": "C→D",
+        "durationMs": 142.35989999999583,
+        "reportRequests": 0,
+        "timeOrigin": 1796638237821.4,
+        "heap": 96184975,
+        "dom": 5680,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 96
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 96
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 208.30000001192093,
+            "duration": 113
+          },
+          {
+            "startTime": 1013.3000000119209,
+            "duration": 81
+          },
+          {
+            "startTime": 1132.5,
+            "duration": 82
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 348.19999998807907
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 7,
+        "scenario": "D→A",
+        "durationMs": 714.0924999999988,
+        "reportRequests": 0,
+        "timeOrigin": 1796638237821.4,
+        "heap": 96667306,
+        "dom": 5680,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 96
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 96
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 208.30000001192093,
+            "duration": 113
+          },
+          {
+            "startTime": 1013.3000000119209,
+            "duration": 81
+          },
+          {
+            "startTime": 1132.5,
+            "duration": 82
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 348.19999998807907
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 8,
+        "scenario": "main→A",
+        "durationMs": 834.9717000000019,
+        "reportRequests": 1,
+        "timeOrigin": 1796638240164.1,
+        "heap": 130115578,
+        "dom": 1994,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 84
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 84
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 186.2000000178814,
+            "duration": 112
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 324
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 8,
+        "scenario": "A→B",
+        "durationMs": 142.0862999999954,
+        "reportRequests": 0,
+        "timeOrigin": 1796638240164.1,
+        "heap": 131563137,
+        "dom": 3667,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 84
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 84
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 186.2000000178814,
+            "duration": 112
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 324
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 8,
+        "scenario": "B→C",
+        "durationMs": 424.5120999999999,
+        "reportRequests": 0,
+        "timeOrigin": 1796638240164.1,
+        "heap": 78282873,
+        "dom": 5679,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 84
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 84
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 186.2000000178814,
+            "duration": 112
+          },
+          {
+            "startTime": 989.3000000119209,
+            "duration": 83
+          },
+          {
+            "startTime": 1110.5999999940395,
+            "duration": 78
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 324
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 8,
+        "scenario": "C→D",
+        "durationMs": 142.37439999999333,
+        "reportRequests": 0,
+        "timeOrigin": 1796638240164.1,
+        "heap": 79323794,
+        "dom": 5680,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 84
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 84
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 186.2000000178814,
+            "duration": 112
+          },
+          {
+            "startTime": 989.3000000119209,
+            "duration": 83
+          },
+          {
+            "startTime": 1110.5999999940395,
+            "duration": 78
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 324
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 8,
+        "scenario": "D→A",
+        "durationMs": 721.0503000000026,
+        "reportRequests": 0,
+        "timeOrigin": 1796638240164.1,
+        "heap": 79976899,
+        "dom": 5680,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 84
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 84
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 186.2000000178814,
+            "duration": 112
+          },
+          {
+            "startTime": 989.3000000119209,
+            "duration": 83
+          },
+          {
+            "startTime": 1110.5999999940395,
+            "duration": 78
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 324
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 9,
+        "scenario": "main→A",
+        "durationMs": 862.1638000000021,
+        "reportRequests": 1,
+        "timeOrigin": 1796638242477.3,
+        "heap": 120466907,
+        "dom": 1994,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 84
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 84
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 190.09999999403954,
+            "duration": 114
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 329.69999998807907
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 9,
+        "scenario": "A→B",
+        "durationMs": 141.29269999999815,
+        "reportRequests": 0,
+        "timeOrigin": 1796638242477.3,
+        "heap": 121942883,
+        "dom": 3667,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 84
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 84
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 190.09999999403954,
+            "duration": 114
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 329.69999998807907
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 9,
+        "scenario": "B→C",
+        "durationMs": 424.071100000001,
+        "reportRequests": 0,
+        "timeOrigin": 1796638242477.3,
+        "heap": 125458848,
+        "dom": 5679,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 84
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 84
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 190.09999999403954,
+            "duration": 114
+          },
+          {
+            "startTime": 1013.3000000119209,
+            "duration": 81
+          },
+          {
+            "startTime": 1131.9000000059605,
+            "duration": 80
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 329.69999998807907
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 9,
+        "scenario": "C→D",
+        "durationMs": 142.90009999999893,
+        "reportRequests": 0,
+        "timeOrigin": 1796638242477.3,
+        "heap": 130471601,
+        "dom": 5680,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 84
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 84
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 190.09999999403954,
+            "duration": 114
+          },
+          {
+            "startTime": 1013.3000000119209,
+            "duration": 81
+          },
+          {
+            "startTime": 1131.9000000059605,
+            "duration": 80
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 329.69999998807907
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "repeat": 9,
+        "scenario": "D→A",
+        "durationMs": 722.5331000000006,
+        "reportRequests": 0,
+        "timeOrigin": 1796638242477.3,
+        "heap": 131048368,
+        "dom": 5680,
+        "paint": [
+          {
+            "name": "first-paint",
+            "startTime": 84
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 84
+          }
+        ],
+        "longTasks": [
+          {
+            "startTime": 190.09999999403954,
+            "duration": 114
+          },
+          {
+            "startTime": 1013.3000000119209,
+            "duration": 81
+          },
+          {
+            "startTime": 1131.9000000059605,
+            "duration": 80
+          }
+        ],
+        "resources": [
+          {
+            "transferSize": 2580498,
+            "encodedBodySize": 2580198,
+            "decodedBodySize": 12516204,
+            "duration": 329.69999998807907
+          }
+        ]
+      }
+    ],
+    "regression": [
+      {
+        "label": "baseline",
+        "part": "A",
+        "textSha": "4b2a61f11e08d7943d90b0fb6c12080d47a7521d98a6939c7a87391254d2093c",
+        "dataSha": "64d1d424fbb52b2ab7dd679831b868584db7d2ccc10fe21359fbc479779807eb",
+        "pdfSha": "9e3488778ce6f5c8092fba067d018e7c8766ee16849c14bd7787b0533c4d17e9",
+        "svg": 1,
+        "canvas": 0,
+        "inputs": [
+          {
+            "id": "radar-year",
+            "value": "2025"
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "part": "B",
+        "textSha": "01522840c7cd6802e72e05ca8aeaa44f03ee90b2fe114fdb3f126161da855902",
+        "dataSha": "64d1d424fbb52b2ab7dd679831b868584db7d2ccc10fe21359fbc479779807eb",
+        "pdfSha": "9e3488778ce6f5c8092fba067d018e7c8766ee16849c14bd7787b0533c4d17e9",
+        "svg": 12,
+        "canvas": 0,
+        "inputs": []
+      },
+      {
+        "label": "baseline",
+        "part": "C",
+        "textSha": "9901dd23a3d6acf2030744d8d2427a3b456061e55883c62f50a01c0685b5a487",
+        "dataSha": "64d1d424fbb52b2ab7dd679831b868584db7d2ccc10fe21359fbc479779807eb",
+        "pdfSha": "9e3488778ce6f5c8092fba067d018e7c8766ee16849c14bd7787b0533c4d17e9",
+        "svg": 15,
+        "canvas": 10,
+        "inputs": [
+          {
+            "id": "",
+            "value": "2025-11-09"
+          },
+          {
+            "id": "",
+            "value": "2026-11-09"
+          },
+          {
+            "id": "",
+            "value": "2026-11-09"
+          },
+          {
+            "id": "",
+            "value": "KCCI"
+          },
+          {
+            "id": "",
+            "value": "KCCI"
+          },
+          {
+            "id": "",
+            "value": "high|sideways"
+          },
+          {
+            "id": "",
+            "value": "2026-11-02"
+          },
+          {
+            "id": "",
+            "value": "2024-02-19"
+          },
+          {
+            "id": "",
+            "value": "RIDGE"
+          },
+          {
+            "id": "",
+            "value": "ALL"
+          },
+          {
+            "id": "",
+            "value": "2026-10-12"
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "part": "D",
+        "textSha": "1998fa007af0c306d2664cb30d9248ae97ab8bd4cc385ca4cf3863755e89be74",
+        "dataSha": "64d1d424fbb52b2ab7dd679831b868584db7d2ccc10fe21359fbc479779807eb",
+        "pdfSha": "9e3488778ce6f5c8092fba067d018e7c8766ee16849c14bd7787b0533c4d17e9",
+        "svg": 0,
+        "canvas": 0,
+        "inputs": [
+          {
+            "id": "d-share",
+            "value": "20"
+          },
+          {
+            "id": "d-margin",
+            "value": "0.5"
+          },
+          {
+            "id": "d-cost",
+            "value": "100"
+          },
+          {
+            "id": "d-pass",
+            "value": "50"
+          },
+          {
+            "id": "d-credit",
+            "value": "80"
+          },
+          {
+            "id": "d-days",
+            "value": "5"
+          },
+          {
+            "id": "d-overhead",
+            "value": "100"
+          },
+          {
+            "id": "d-saving",
+            "value": "5"
+          }
+        ]
+      },
+      {
+        "label": "baseline",
+        "part": "A",
+        "textSha": "4b2a61f11e08d7943d90b0fb6c12080d47a7521d98a6939c7a87391254d2093c",
+        "dataSha": "64d1d424fbb52b2ab7dd679831b868584db7d2ccc10fe21359fbc479779807eb",
+        "pdfSha": "9e3488778ce6f5c8092fba067d018e7c8766ee16849c14bd7787b0533c4d17e9",
+        "svg": 1,
+        "canvas": 0,
+        "inputs": [
+          {
+            "id": "radar-year",
+            "value": "2025"
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "part": "A",
+        "textSha": "4b2a61f11e08d7943d90b0fb6c12080d47a7521d98a6939c7a87391254d2093c",
+        "dataSha": "64d1d424fbb52b2ab7dd679831b868584db7d2ccc10fe21359fbc479779807eb",
+        "pdfSha": "9e3488778ce6f5c8092fba067d018e7c8766ee16849c14bd7787b0533c4d17e9",
+        "svg": 1,
+        "canvas": 0,
+        "inputs": [
+          {
+            "id": "radar-year",
+            "value": "2025"
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "part": "B",
+        "textSha": "01522840c7cd6802e72e05ca8aeaa44f03ee90b2fe114fdb3f126161da855902",
+        "dataSha": "64d1d424fbb52b2ab7dd679831b868584db7d2ccc10fe21359fbc479779807eb",
+        "pdfSha": "9e3488778ce6f5c8092fba067d018e7c8766ee16849c14bd7787b0533c4d17e9",
+        "svg": 12,
+        "canvas": 0,
+        "inputs": []
+      },
+      {
+        "label": "candidate",
+        "part": "C",
+        "textSha": "9901dd23a3d6acf2030744d8d2427a3b456061e55883c62f50a01c0685b5a487",
+        "dataSha": "64d1d424fbb52b2ab7dd679831b868584db7d2ccc10fe21359fbc479779807eb",
+        "pdfSha": "9e3488778ce6f5c8092fba067d018e7c8766ee16849c14bd7787b0533c4d17e9",
+        "svg": 15,
+        "canvas": 10,
+        "inputs": [
+          {
+            "id": "",
+            "value": "2025-11-09"
+          },
+          {
+            "id": "",
+            "value": "2026-11-09"
+          },
+          {
+            "id": "",
+            "value": "2026-11-09"
+          },
+          {
+            "id": "",
+            "value": "KCCI"
+          },
+          {
+            "id": "",
+            "value": "KCCI"
+          },
+          {
+            "id": "",
+            "value": "high|sideways"
+          },
+          {
+            "id": "",
+            "value": "2026-11-02"
+          },
+          {
+            "id": "",
+            "value": "2024-02-19"
+          },
+          {
+            "id": "",
+            "value": "RIDGE"
+          },
+          {
+            "id": "",
+            "value": "ALL"
+          },
+          {
+            "id": "",
+            "value": "2026-10-12"
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "part": "D",
+        "textSha": "1998fa007af0c306d2664cb30d9248ae97ab8bd4cc385ca4cf3863755e89be74",
+        "dataSha": "64d1d424fbb52b2ab7dd679831b868584db7d2ccc10fe21359fbc479779807eb",
+        "pdfSha": "9e3488778ce6f5c8092fba067d018e7c8766ee16849c14bd7787b0533c4d17e9",
+        "svg": 0,
+        "canvas": 0,
+        "inputs": [
+          {
+            "id": "d-share",
+            "value": "20"
+          },
+          {
+            "id": "d-margin",
+            "value": "0.5"
+          },
+          {
+            "id": "d-cost",
+            "value": "100"
+          },
+          {
+            "id": "d-pass",
+            "value": "50"
+          },
+          {
+            "id": "d-credit",
+            "value": "80"
+          },
+          {
+            "id": "d-days",
+            "value": "5"
+          },
+          {
+            "id": "d-overhead",
+            "value": "100"
+          },
+          {
+            "id": "d-saving",
+            "value": "5"
+          }
+        ]
+      },
+      {
+        "label": "candidate",
+        "part": "A",
+        "textSha": "4b2a61f11e08d7943d90b0fb6c12080d47a7521d98a6939c7a87391254d2093c",
+        "dataSha": "64d1d424fbb52b2ab7dd679831b868584db7d2ccc10fe21359fbc479779807eb",
+        "pdfSha": "9e3488778ce6f5c8092fba067d018e7c8766ee16849c14bd7787b0533c4d17e9",
+        "svg": 1,
+        "canvas": 0,
+        "inputs": [
+          {
+            "id": "radar-year",
+            "value": "2025"
+          }
+        ]
+      }
+    ],
+    "baseline": {
+      "reportRequests": 50,
+      "reportBodyBytes": 129086500,
+      "pageErrors": []
+    },
+    "candidate": {
+      "reportRequests": 10,
+      "reportBodyBytes": 25814800,
+      "pageErrors": []
+    },
+    "summary": [
+      {
+        "scenario": "main→A",
+        "baseline": {
+          "n": 10,
+          "median": 853.413700000001,
+          "p90": 869.1085999999996
+        },
+        "candidate": {
+          "n": 10,
+          "median": 850.3350000000028,
+          "p90": 868.0708999999988
+        },
+        "improvementPercent": 0.36075118081631496
+      },
+      {
+        "scenario": "A→B",
+        "baseline": {
+          "n": 10,
+          "median": 499.2001500000006,
+          "p90": 571.3562000000002
+        },
+        "candidate": {
+          "n": 10,
+          "median": 149.56559999999808,
+          "p90": 177.26920000000246
+        },
+        "improvementPercent": 70.03895131041168
+      },
+      {
+        "scenario": "B→C",
+        "baseline": {
+          "n": 10,
+          "median": 732.008749999999,
+          "p90": 767.6628000000001
+        },
+        "candidate": {
+          "n": 10,
+          "median": 425.4703499999996,
+          "p90": 442.67029999999795
+        },
+        "improvementPercent": 41.87633003020795
+      },
+      {
+        "scenario": "C→D",
+        "baseline": {
+          "n": 10,
+          "median": 446.0062000000016,
+          "p90": 485.64320000000225
+        },
+        "candidate": {
+          "n": 10,
+          "median": 142.36714999999458,
+          "p90": 161.02990000000136
+        },
+        "improvementPercent": 68.07955808686201
+      },
+      {
+        "scenario": "D→A",
+        "baseline": {
+          "n": 10,
+          "median": 865.6401500000002,
+          "p90": 869.3083999999981
+        },
+        "candidate": {
+          "n": 10,
+          "median": 719.9311000000016,
+          "p90": 723.6112999999968
+        },
+        "improvementPercent": 16.832519840952216
+      }
+    ]
+  },
+  "sourceAudit": {
+    "mainSha": "6f82d78a97b309b703daf6bf222554106e2ea14f",
+    "onlyNavigationBridgeChanged": true,
+    "baselineReportBytes": 12516739,
+    "candidateReportBytes": 12516204,
+    "baselineReportGzip": 2580441,
+    "candidateReportGzip": 2580191,
+    "baselineScripts": [
+      {
+        "attributes": " id=\"tw-embedded-navigation\"",
+        "bytes": 2216,
+        "sha256": "15e36c19813ce3f816c51957b3b8154618ea36ca1ea341f4944f044d709a0f50"
+      },
+      {
+        "attributes": " id=\"taewoong-offline-data\" type=\"application/json\"",
+        "bytes": 8300025,
+        "sha256": "64d1d424fbb52b2ab7dd679831b868584db7d2ccc10fe21359fbc479779807eb"
+      },
+      {
+        "attributes": " id=\"tgl-code-A\" type=\"text/plain\"",
+        "bytes": 11772,
+        "sha256": "6c73c0ba29bdd067fc2f8dd742f45f3625dd8b379c9153e078b9e714ad18b2fd"
+      },
+      {
+        "attributes": " id=\"tgl-code-B\" type=\"text/plain\"",
+        "bytes": 52501,
+        "sha256": "6aa782b475d2e986d4f9842c6acb8129bdc643e4ac826fe2b7c067455cdb8f88"
+      },
+      {
+        "attributes": " id=\"tgl-code-C\" type=\"text/plain\"",
+        "bytes": 1072456,
+        "sha256": "0217bd33fd479174af0321a20f45a657909a55f968525d169566c1bcc1645f98"
+      },
+      {
+        "attributes": " id=\"tgl-code-D\" type=\"text/plain\"",
+        "bytes": 2781,
+        "sha256": "d0b4ad23c285a09b402a1824222558dce603cf2bca8cd9ec912d27f957f920eb"
+      },
+      {
+        "attributes": "",
+        "bytes": 3155,
+        "sha256": "3f1f6e132105b817f85fcd07258834f8c571f0cee37f0f16785350b8386eea05"
+      },
+      {
+        "attributes": " id=\"tgl-a-toc-follow\"",
+        "bytes": 799,
+        "sha256": "779957155e3716f5ae4206f285761dd222725272b51690aeb0ef672bec652256"
+      },
+      {
+        "attributes": " id=\"tgl-c-one-scroll\"",
+        "bytes": 928,
+        "sha256": "c357af01ae1630eba78f8aab26a7aa79b207903ed93432da9ecb7a25502d049a"
+      },
+      {
+        "attributes": " id=\"tgl-research-pdf\" type=\"application/octet-stream\"",
+        "bytes": 2754040,
+        "sha256": "9e3488778ce6f5c8092fba067d018e7c8766ee16849c14bd7787b0533c4d17e9"
+      },
+      {
+        "attributes": " id=\"tgl-research-pdf-init\"",
+        "bytes": 332,
+        "sha256": "28ce0a28e3b8769d345d91650e1560964d223ab3153a322ec1a53eb1c69dab56"
+      }
+    ],
+    "candidateScripts": [
+      {
+        "attributes": " id=\"tw-embedded-navigation\"",
+        "bytes": 1681,
+        "sha256": "bbc40afebae6f6e8e35f36aea61d0246fdaeaaac71b60518170ff2eebf2dbf65"
+      },
+      {
+        "attributes": " id=\"taewoong-offline-data\" type=\"application/json\"",
+        "bytes": 8300025,
+        "sha256": "64d1d424fbb52b2ab7dd679831b868584db7d2ccc10fe21359fbc479779807eb"
+      },
+      {
+        "attributes": " id=\"tgl-code-A\" type=\"text/plain\"",
+        "bytes": 11772,
+        "sha256": "6c73c0ba29bdd067fc2f8dd742f45f3625dd8b379c9153e078b9e714ad18b2fd"
+      },
+      {
+        "attributes": " id=\"tgl-code-B\" type=\"text/plain\"",
+        "bytes": 52501,
+        "sha256": "6aa782b475d2e986d4f9842c6acb8129bdc643e4ac826fe2b7c067455cdb8f88"
+      },
+      {
+        "attributes": " id=\"tgl-code-C\" type=\"text/plain\"",
+        "bytes": 1072456,
+        "sha256": "0217bd33fd479174af0321a20f45a657909a55f968525d169566c1bcc1645f98"
+      },
+      {
+        "attributes": " id=\"tgl-code-D\" type=\"text/plain\"",
+        "bytes": 2781,
+        "sha256": "d0b4ad23c285a09b402a1824222558dce603cf2bca8cd9ec912d27f957f920eb"
+      },
+      {
+        "attributes": "",
+        "bytes": 3155,
+        "sha256": "3f1f6e132105b817f85fcd07258834f8c571f0cee37f0f16785350b8386eea05"
+      },
+      {
+        "attributes": " id=\"tgl-a-toc-follow\"",
+        "bytes": 799,
+        "sha256": "779957155e3716f5ae4206f285761dd222725272b51690aeb0ef672bec652256"
+      },
+      {
+        "attributes": " id=\"tgl-c-one-scroll\"",
+        "bytes": 928,
+        "sha256": "c357af01ae1630eba78f8aab26a7aa79b207903ed93432da9ecb7a25502d049a"
+      },
+      {
+        "attributes": " id=\"tgl-research-pdf\" type=\"application/octet-stream\"",
+        "bytes": 2754040,
+        "sha256": "9e3488778ce6f5c8092fba067d018e7c8766ee16849c14bd7787b0533c4d17e9"
+      },
+      {
+        "attributes": " id=\"tgl-research-pdf-init\"",
+        "bytes": 332,
+        "sha256": "28ce0a28e3b8769d345d91650e1560964d223ab3153a322ec1a53eb1c69dab56"
+      }
+    ],
+    "bundles": {
+      "baseline": {
+        "files": 19,
+        "totalBytes": 1498591,
+        "gzipBytes": 446352
+      },
+      "candidate": {
+        "files": 20,
+        "totalBytes": 1500436,
+        "gzipBytes": 447457
+      }
+    },
+    "dataShape": {
+      "market": {
+        "routes": {
+          "rows": 201
+        },
+        "china": {
+          "rows": 0
+        },
+        "features": {
+          "rows": 201
+        },
+        "states": {
+          "rows": 201
+        },
+        "runs": {
+          "rows": 62
+        },
+        "transitions": {
+          "rows": 53
+        },
+        "transit": {
+          "rows": 7064
+        },
+        "predictions": {
+          "rows": 2660
+        },
+        "metrics": {
+          "rows": 76
+        },
+        "targets": {
+          "rows": 201
+        },
+        "thresholds": "object",
+        "meta": "object"
+      },
+      "cross-analysis": {
+        "schemaVersion": "string",
+        "approval": "string",
+        "researchStatus": "string",
+        "datasets": "object",
+        "fields": "object",
+        "sources": {
+          "rows": 19
+        },
+        "limitations": {
+          "rows": 7
+        }
+      },
+      "conclusion": {
+        "schemaVersion": "string",
+        "researchStatus": "string",
+        "reviewDate": "string",
+        "values": "object",
+        "sources": {
+          "rows": 25
+        },
+        "checks": "object"
+      }
+    },
+    "renderedChecks": [
+      {
+        "part": "A",
+        "textIdentical": true,
+        "dataIdentical": true,
+        "pdfIdentical": true,
+        "svg": [
+          1,
+          1
+        ],
+        "canvas": [
+          0,
+          0
+        ]
+      },
+      {
+        "part": "B",
+        "textIdentical": true,
+        "dataIdentical": true,
+        "pdfIdentical": true,
+        "svg": [
+          12,
+          12
+        ],
+        "canvas": [
+          0,
+          0
+        ]
+      },
+      {
+        "part": "C",
+        "textIdentical": true,
+        "dataIdentical": true,
+        "pdfIdentical": true,
+        "svg": [
+          15,
+          15
+        ],
+        "canvas": [
+          10,
+          10
+        ]
+      },
+      {
+        "part": "D",
+        "textIdentical": true,
+        "dataIdentical": true,
+        "pdfIdentical": true,
+        "svg": [
+          0,
+          0
+        ],
+        "canvas": [
+          0,
+          0
+        ]
+      },
+      {
+        "part": "A",
+        "textIdentical": true,
+        "dataIdentical": true,
+        "pdfIdentical": true,
+        "svg": [
+          1,
+          1
+        ],
+        "canvas": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "regression": {
+    "date": "2026-12-07T10:12:14.258Z",
+    "checks": [
+      {
+        "name": "chrome: unauthenticated page/API denied",
+        "status": "PASS"
+      },
+      {
+        "name": "chrome: login and three main charts",
+        "status": "PASS"
+      },
+      {
+        "name": "chrome: main period and freight series filters",
+        "status": "PASS"
+      },
+      {
+        "name": "chrome: main CSV preserves 365 observations",
+        "status": "PASS"
+      },
+      {
+        "name": "chrome: network failure and explicit refresh recovery",
+        "status": "PASS"
+      },
+      {
+        "name": "chrome: user cannot open admin route",
+        "status": "PASS"
+      },
+      {
+        "name": "chrome: A/B/C/D keep the same document",
+        "status": "PASS"
+      },
+      {
+        "name": "chrome: report footer uses host client navigation",
+        "status": "PASS"
+      },
+      {
+        "name": "chrome: host back and forward synchronize frame",
+        "status": "PASS"
+      },
+      {
+        "name": "chrome: forged source and invalid navigation rejected",
+        "status": "PASS"
+      },
+      {
+        "name": "chrome: direct deep link targets existing section",
+        "status": "PASS"
+      },
+      {
+        "name": "chrome: duplicate invalid anchors fall back",
+        "status": "PASS"
+      },
+      {
+        "name": "chrome: C context charts",
+        "status": "PASS",
+        "detail": 10
+      },
+      {
+        "name": "chrome: C compare charts",
+        "status": "PASS",
+        "detail": 10
+      },
+      {
+        "name": "chrome: C forecast charts",
+        "status": "PASS",
+        "detail": 10
+      },
+      {
+        "name": "chrome: D simulation formula",
+        "status": "PASS"
+      },
+      {
+        "name": "chrome: revisit preserves simulation input",
+        "status": "PASS"
+      },
+      {
+        "name": "chrome: rapid navigation settles on final destination",
+        "status": "PASS"
+      },
+      {
+        "name": "chrome: 60 repeated transitions complete",
+        "status": "PASS"
+      },
+      {
+        "name": "chrome: four reports at 1920",
+        "status": "PASS"
+      },
+      {
+        "name": "chrome: four reports at 1600",
+        "status": "PASS"
+      },
+      {
+        "name": "chrome: four reports at 1366",
+        "status": "PASS"
+      },
+      {
+        "name": "chrome: account page unmounts report",
+        "status": "PASS"
+      },
+      {
+        "name": "chrome: logout clears authenticated report access",
+        "status": "PASS"
+      },
+      {
+        "name": "chrome: admin login and menu; member operations not tested",
+        "status": "PASS"
+      },
+      {
+        "name": "chrome: account switch isolates role",
+        "status": "PASS"
+      },
+      {
+        "name": "msedge: unauthenticated page/API denied",
+        "status": "PASS"
+      },
+      {
+        "name": "msedge: login and three main charts",
+        "status": "PASS"
+      },
+      {
+        "name": "msedge: main period and freight series filters",
+        "status": "PASS"
+      },
+      {
+        "name": "msedge: main CSV preserves 365 observations",
+        "status": "PASS"
+      },
+      {
+        "name": "msedge: network failure and explicit refresh recovery",
+        "status": "PASS"
+      },
+      {
+        "name": "msedge: user cannot open admin route",
+        "status": "PASS"
+      },
+      {
+        "name": "msedge: A/B/C/D keep the same document",
+        "status": "PASS"
+      },
+      {
+        "name": "msedge: report footer uses host client navigation",
+        "status": "PASS"
+      },
+      {
+        "name": "msedge: host back and forward synchronize frame",
+        "status": "PASS"
+      },
+      {
+        "name": "msedge: forged source and invalid navigation rejected",
+        "status": "PASS"
+      },
+      {
+        "name": "msedge: direct deep link targets existing section",
+        "status": "PASS"
+      },
+      {
+        "name": "msedge: duplicate invalid anchors fall back",
+        "status": "PASS"
+      },
+      {
+        "name": "msedge: C context charts",
+        "status": "PASS",
+        "detail": 10
+      },
+      {
+        "name": "msedge: C compare charts",
+        "status": "PASS",
+        "detail": 10
+      },
+      {
+        "name": "msedge: C forecast charts",
+        "status": "PASS",
+        "detail": 10
+      },
+      {
+        "name": "msedge: D simulation formula",
+        "status": "PASS"
+      },
+      {
+        "name": "msedge: revisit preserves simulation input",
+        "status": "PASS"
+      },
+      {
+        "name": "msedge: rapid navigation settles on final destination",
+        "status": "PASS"
+      },
+      {
+        "name": "msedge: 60 repeated transitions complete",
+        "status": "PASS"
+      },
+      {
+        "name": "msedge: four reports at 1920",
+        "status": "PASS"
+      },
+      {
+        "name": "msedge: four reports at 1600",
+        "status": "PASS"
+      },
+      {
+        "name": "msedge: four reports at 1366",
+        "status": "PASS"
+      },
+      {
+        "name": "msedge: account page unmounts report",
+        "status": "PASS"
+      },
+      {
+        "name": "msedge: logout clears authenticated report access",
+        "status": "PASS"
+      },
+      {
+        "name": "msedge: admin login and menu; member operations not tested",
+        "status": "PASS"
+      },
+      {
+        "name": "msedge: account switch isolates role",
+        "status": "PASS"
+      }
+    ],
+    "errors": [],
+    "memory": [
+      {
+        "channel": "chrome",
+        "cycles": 5,
+        "documents": 6,
+        "nodes": 11586,
+        "jsEventListeners": 1412,
+        "bootedScripts": 5
+      },
+      {
+        "channel": "chrome",
+        "cycles": 10,
+        "documents": 3,
+        "nodes": 11574,
+        "jsEventListeners": 1412,
+        "bootedScripts": 5
+      },
+      {
+        "channel": "chrome",
+        "cycles": 15,
+        "documents": 3,
+        "nodes": 11574,
+        "jsEventListeners": 1412,
+        "bootedScripts": 5
+      },
+      {
+        "channel": "msedge",
+        "cycles": 5,
+        "documents": 6,
+        "nodes": 11586,
+        "jsEventListeners": 1412,
+        "bootedScripts": 5
+      },
+      {
+        "channel": "msedge",
+        "cycles": 10,
+        "documents": 3,
+        "nodes": 11574,
+        "jsEventListeners": 1412,
+        "bootedScripts": 5
+      },
+      {
+        "channel": "msedge",
+        "cycles": 15,
+        "documents": 3,
+        "nodes": 11574,
+        "jsEventListeners": 1412,
+        "bootedScripts": 5
+      }
+    ]
+  },
+  "production": {
+    "environment": {
+      "date": "2026-12-07T10:03:36.394Z",
+      "viewport": {
+        "width": 1600,
+        "height": 900
+      },
+      "network": "unthrottled, Seoul local machine",
+      "scope": "production read-only normal usage; no load testing",
+      "chrome": "158.0.8127.108"
+    },
+    "landing": [
+      {
+        "iteration": 0,
+        "cache": "cold-context",
+        "navigation": [
+          {
+            "ttfb": 7.799999982118607,
+            "duration": 2286.600000023842,
+            "transferSize": 4878
+          }
+        ],
+        "paints": [
+          {
+            "name": "first-paint",
+            "startTime": 2268
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 2404
+          }
+        ],
+        "observers": {
+          "lcp": [
+            {
+              "startTime": 2404,
+              "duration": 0
+            }
+          ],
+          "shifts": [],
+          "longtasks": []
+        },
+        "js": [
+          {
+            "duration": 35.099999994039536,
+            "transferSize": 45321,
+            "encodedBodySize": 45021,
+            "decodedBodySize": 159585
+          },
+          {
+            "duration": 44.39999997615814,
+            "transferSize": 9012,
+            "encodedBodySize": 8712,
+            "decodedBodySize": 30945
+          },
+          {
+            "duration": 56.599999994039536,
+            "transferSize": 73464,
+            "encodedBodySize": 73164,
+            "decodedBodySize": 229538
+          },
+          {
+            "duration": 43.400000005960464,
+            "transferSize": 4389,
+            "encodedBodySize": 4089,
+            "decodedBodySize": 9974
+          },
+          {
+            "duration": 44.79999998211861,
+            "transferSize": 5293,
+            "encodedBodySize": 4993,
+            "decodedBodySize": 17285
+          },
+          {
+            "duration": 45.900000005960464,
+            "transferSize": 10742,
+            "encodedBodySize": 10442,
+            "decodedBodySize": 27120
+          },
+          {
+            "duration": 29.69999998807907,
+            "transferSize": 7492,
+            "encodedBodySize": 7192,
+            "decodedBodySize": 18002
+          },
+          {
+            "duration": 27.19999998807907,
+            "transferSize": 70052,
+            "encodedBodySize": 69752,
+            "decodedBodySize": 261229
+          },
+          {
+            "duration": 13.800000011920929,
+            "transferSize": 9854,
+            "encodedBodySize": 9554,
+            "decodedBodySize": 29828
+          },
+          {
+            "duration": 10.599999994039536,
+            "transferSize": 1750,
+            "encodedBodySize": 1450,
+            "decodedBodySize": 3191
+          }
+        ]
+      },
+      {
+        "iteration": 1,
+        "cache": "warm-reload",
+        "navigation": [
+          {
+            "ttfb": 7.300000011920929,
+            "duration": 419.2000000178814,
+            "transferSize": 4878
+          }
+        ],
+        "paints": [
+          {
+            "name": "first-paint",
+            "startTime": 432
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 432
+          }
+        ],
+        "observers": {
+          "lcp": [
+            {
+              "startTime": 432,
+              "duration": 0
+            }
+          ],
+          "shifts": [],
+          "longtasks": []
+        },
+        "js": [
+          {
+            "duration": 0,
+            "transferSize": 0,
+            "encodedBodySize": 8712,
+            "decodedBodySize": 30945
+          },
+          {
+            "duration": 0,
+            "transferSize": 0,
+            "encodedBodySize": 73164,
+            "decodedBodySize": 229538
+          },
+          {
+            "duration": 0,
+            "transferSize": 0,
+            "encodedBodySize": 45021,
+            "decodedBodySize": 159585
+          },
+          {
+            "duration": 0,
+            "transferSize": 0,
+            "encodedBodySize": 4089,
+            "decodedBodySize": 9974
+          },
+          {
+            "duration": 0,
+            "transferSize": 0,
+            "encodedBodySize": 4993,
+            "decodedBodySize": 17285
+          },
+          {
+            "duration": 0,
+            "transferSize": 0,
+            "encodedBodySize": 10442,
+            "decodedBodySize": 27120
+          },
+          {
+            "duration": 0,
+            "transferSize": 0,
+            "encodedBodySize": 1450,
+            "decodedBodySize": 3191
+          },
+          {
+            "duration": 0,
+            "transferSize": 0,
+            "encodedBodySize": 9554,
+            "decodedBodySize": 29828
+          },
+          {
+            "duration": 0,
+            "transferSize": 0,
+            "encodedBodySize": 69752,
+            "decodedBodySize": 261229
+          },
+          {
+            "duration": 0,
+            "transferSize": 0,
+            "encodedBodySize": 7192,
+            "decodedBodySize": 18002
+          }
+        ]
+      },
+      {
+        "iteration": 2,
+        "cache": "warm-reload",
+        "navigation": [
+          {
+            "ttfb": 7.4000000059604645,
+            "duration": 354.5,
+            "transferSize": 4878
+          }
+        ],
+        "paints": [
+          {
+            "name": "first-paint",
+            "startTime": 364
+          },
+          {
+            "name": "first-contentful-paint",
+            "startTime": 364
+          }
+        ],
+        "observers": {
+          "lcp": [
+            {
+              "startTime": 364,
+              "duration": 0
+            },
+            {
+              "startTime": 380,
+              "duration": 0
+            }
+          ],
+          "shifts": [],
+          "longtasks": []
+        },
+        "js": [
+          {
+            "duration": 0,
+            "transferSize": 0,
+            "encodedBodySize": 8712,
+            "decodedBodySize": 30945
+          },
+          {
+            "duration": 0,
+            "transferSize": 0,
+            "encodedBodySize": 73164,
+            "decodedBodySize": 229538
+          },
+          {
+            "duration": 0,
+            "transferSize": 0,
+            "encodedBodySize": 45021,
+            "decodedBodySize": 159585
+          },
+          {
+            "duration": 0,
+            "transferSize": 0,
+            "encodedBodySize": 4089,
+            "decodedBodySize": 9974
+          },
+          {
+            "duration": 0,
+            "transferSize": 0,
+            "encodedBodySize": 4993,
+            "decodedBodySize": 17285
+          },
+          {
+            "duration": 0,
+            "transferSize": 0,
+            "encodedBodySize": 10442,
+            "decodedBodySize": 27120
+          },
+          {
+            "duration": 0,
+            "transferSize": 0,
+            "encodedBodySize": 1450,
+            "decodedBodySize": 3191
+          },
+          {
+            "duration": 0,
+            "transferSize": 0,
+            "encodedBodySize": 9554,
+            "decodedBodySize": 29828
+          },
+          {
+            "duration": 0,
+            "transferSize": 0,
+            "encodedBodySize": 69752,
+            "decodedBodySize": 261229
+          },
+          {
+            "duration": 0,
+            "transferSize": 0,
+            "encodedBodySize": 7192,
+            "decodedBodySize": 18002
+          }
+        ]
+      }
+    ],
+    "transitions": [
+      {
+        "repeat": 0,
+        "part": "A",
+        "durationMs": 3855.7004000000015,
+        "requests": [
+          {
+            "path": "/protected/a",
+            "status": 200,
+            "type": "fetch"
+          },
+          {
+            "path": "/api/market/exchange-rates",
+            "status": 200,
+            "type": "fetch"
+          },
+          {
+            "path": "/favicon.ico",
+            "status": 200,
+            "type": "other"
+          },
+          {
+            "path": "/api/dashboard-report",
+            "status": 200,
+            "type": "document"
+          }
+        ],
+        "document": {
+          "navigation": [
+            {
+              "ttfb": 7.800000011920929,
+              "duration": 2726.2000000178814,
+              "transferSize": 2638859,
+              "encodedBodySize": 2638559,
+              "decodedBodySize": 12513503
+            }
+          ],
+          "paint": [
+            {
+              "name": "first-paint",
+              "startTime": 1612
+            },
+            {
+              "name": "first-contentful-paint",
+              "startTime": 1612
+            }
+          ],
+          "heap": 47579156,
+          "longtasks": [
+            {
+              "startTime": 2584.0999999940395,
+              "duration": 137
+            }
+          ]
+        }
+      },
+      {
+        "repeat": 0,
+        "part": "B",
+        "durationMs": 3554.5717000000004,
+        "requests": [
+          {
+            "path": "/protected/b",
+            "status": 200,
+            "type": "fetch"
+          },
+          {
+            "path": "/favicon.ico",
+            "status": 200,
+            "type": "other"
+          },
+          {
+            "path": "/api/dashboard-report",
+            "status": 200,
+            "type": "document"
+          }
+        ],
+        "document": {
+          "navigation": [
+            {
+              "ttfb": 7.800000011920929,
+              "duration": 2443.800000011921,
+              "transferSize": 2638818,
+              "encodedBodySize": 2638518,
+              "decodedBodySize": 12513503
+            }
+          ],
+          "paint": [
+            {
+              "name": "first-paint",
+              "startTime": 808
+            },
+            {
+              "name": "first-contentful-paint",
+              "startTime": 808
+            }
+          ],
+          "heap": 80520377,
+          "longtasks": [
+            {
+              "startTime": 2083.0999999940395,
+              "duration": 120
+            },
+            {
+              "startTime": 2317.800000011921,
+              "duration": 121
+            }
+          ]
+        }
+      },
+      {
+        "repeat": 0,
+        "part": "C",
+        "durationMs": 3606.495200000005,
+        "requests": [
+          {
+            "path": "/protected/c",
+            "status": 200,
+            "type": "fetch"
+          },
+          {
+            "path": "/favicon.ico",
+            "status": 200,
+            "type": "other"
+          },
+          {
+            "path": "/api/dashboard-report",
+            "status": 200,
+            "type": "document"
+          }
+        ],
+        "document": {
+          "navigation": [
+            {
+              "ttfb": 9.800000011920929,
+              "duration": 2574.2000000178814,
+              "transferSize": 2637774,
+              "encodedBodySize": 2637474,
+              "decodedBodySize": 12513503
+            }
+          ],
+          "paint": [
+            {
+              "name": "first-paint",
+              "startTime": 988
+            },
+            {
+              "name": "first-contentful-paint",
+              "startTime": 988
+            }
+          ],
+          "heap": 40343745,
+          "longtasks": [
+            {
+              "startTime": 1848.4000000059605,
+              "duration": 75
+            },
+            {
+              "startTime": 1937.1000000238419,
+              "duration": 72
+            },
+            {
+              "startTime": 2048.100000023842,
+              "duration": 70
+            },
+            {
+              "startTime": 2119.100000023842,
+              "duration": 190
+            },
+            {
+              "startTime": 2390.5,
+              "duration": 159
+            }
+          ]
+        }
+      },
+      {
+        "repeat": 0,
+        "part": "D",
+        "durationMs": 3238.2924000000057,
+        "requests": [
+          {
+            "path": "/protected/d",
+            "status": 200,
+            "type": "fetch"
+          },
+          {
+            "path": "/favicon.ico",
+            "status": 200,
+            "type": "other"
+          },
+          {
+            "path": "/api/dashboard-report",
+            "status": 200,
+            "type": "document"
+          }
+        ],
+        "document": {
+          "navigation": [
+            {
+              "ttfb": 6.799999982118607,
+              "duration": 2239.2999999821186,
+              "transferSize": 2639600,
+              "encodedBodySize": 2639300,
+              "decodedBodySize": 12513503
+            }
+          ],
+          "paint": [
+            {
+              "name": "first-paint",
+              "startTime": 992
+            },
+            {
+              "name": "first-contentful-paint",
+              "startTime": 992
+            }
+          ],
+          "heap": 82252738,
+          "longtasks": [
+            {
+              "startTime": 1861.5,
+              "duration": 67
+            },
+            {
+              "startTime": 2036.2999999821186,
+              "duration": 162
+            }
+          ]
+        }
+      },
+      {
+        "repeat": 0,
+        "part": "A",
+        "durationMs": 2941.0215000000026,
+        "requests": [
+          {
+            "path": "/protected/a",
+            "status": 200,
+            "type": "fetch"
+          },
+          {
+            "path": "/favicon.ico",
+            "status": 200,
+            "type": "other"
+          },
+          {
+            "path": "/api/dashboard-report",
+            "status": 200,
+            "type": "document"
+          }
+        ],
+        "document": {
+          "navigation": [
+            {
+              "ttfb": 8.300000011920929,
+              "duration": 1862.4000000059605,
+              "transferSize": 2639456,
+              "encodedBodySize": 2639156,
+              "decodedBodySize": 12513503
+            }
+          ],
+          "paint": [
+            {
+              "name": "first-paint",
+              "startTime": 772
+            },
+            {
+              "name": "first-contentful-paint",
+              "startTime": 772
+            }
+          ],
+          "heap": 27342797,
+          "longtasks": [
+            {
+              "startTime": 1706.5999999940395,
+              "duration": 148
+            }
+          ]
+        }
+      },
+      {
+        "repeat": 1,
+        "part": "A",
+        "durationMs": 87.70130000000063,
+        "requests": [],
+        "document": {
+          "navigation": [
+            {
+              "ttfb": 8.300000011920929,
+              "duration": 1862.4000000059605,
+              "transferSize": 2639456,
+              "encodedBodySize": 2639156,
+              "decodedBodySize": 12513503
+            }
+          ],
+          "paint": [
+            {
+              "name": "first-paint",
+              "startTime": 772
+            },
+            {
+              "name": "first-contentful-paint",
+              "startTime": 772
+            }
+          ],
+          "heap": 23429221,
+          "longtasks": [
+            {
+              "startTime": 1706.5999999940395,
+              "duration": 148
+            }
+          ]
+        }
+      },
+      {
+        "repeat": 1,
+        "part": "B",
+        "durationMs": 2857.1500000000087,
+        "requests": [
+          {
+            "path": "/protected/a",
+            "status": 200,
+            "type": "fetch"
+          },
+          {
+            "path": "/protected/b",
+            "status": 200,
+            "type": "fetch"
+          },
+          {
+            "path": "/favicon.ico",
+            "status": 200,
+            "type": "other"
+          },
+          {
+            "path": "/api/dashboard-report",
+            "status": 200,
+            "type": "document"
+          }
+        ],
+        "document": {
+          "navigation": [
+            {
+              "ttfb": 6.800000011920929,
+              "duration": 2196.9000000059605,
+              "transferSize": 2639399,
+              "encodedBodySize": 2639099,
+              "decodedBodySize": 12513503
+            }
+          ],
+          "paint": [
+            {
+              "name": "first-paint",
+              "startTime": 788
+            },
+            {
+              "name": "first-contentful-paint",
+              "startTime": 788
+            }
+          ],
+          "heap": 68772239,
+          "longtasks": [
+            {
+              "startTime": 2070.5,
+              "duration": 121
+            }
+          ]
+        }
+      },
+      {
+        "repeat": 1,
+        "part": "C",
+        "durationMs": 3159.2163,
+        "requests": [
+          {
+            "path": "/protected/c",
+            "status": 200,
+            "type": "fetch"
+          },
+          {
+            "path": "/favicon.ico",
+            "status": 200,
+            "type": "other"
+          },
+          {
+            "path": "/api/dashboard-report",
+            "status": 200,
+            "type": "document"
+          }
+        ],
+        "document": {
+          "navigation": [
+            {
+              "ttfb": 6.399999976158142,
+              "duration": 2499.5999999940395,
+              "transferSize": 2639527,
+              "encodedBodySize": 2639227,
+              "decodedBodySize": 12513503
+            }
+          ],
+          "paint": [
+            {
+              "name": "first-paint",
+              "startTime": 1172
+            },
+            {
+              "name": "first-contentful-paint",
+              "startTime": 1172
+            }
+          ],
+          "heap": 45702121,
+          "longtasks": [
+            {
+              "startTime": 2064.5,
+              "duration": 89
+            },
+            {
+              "startTime": 2195.5,
+              "duration": 84
+            },
+            {
+              "startTime": 2366,
+              "duration": 127
+            }
+          ]
+        }
+      },
+      {
+        "repeat": 1,
+        "part": "D",
+        "durationMs": 4104.328300000008,
+        "requests": [
+          {
+            "path": "/protected/d",
+            "status": 200,
+            "type": "fetch"
+          },
+          {
+            "path": "/favicon.ico",
+            "status": 200,
+            "type": "other"
+          },
+          {
+            "path": "/api/dashboard-report",
+            "status": 200,
+            "type": "document"
+          }
+        ],
+        "document": {
+          "navigation": [
+            {
+              "ttfb": 7.5999999940395355,
+              "duration": 3061.5,
+              "transferSize": 2639193,
+              "encodedBodySize": 2638893,
+              "decodedBodySize": 12513503
+            }
+          ],
+          "paint": [
+            {
+              "name": "first-paint",
+              "startTime": 1436
+            },
+            {
+              "name": "first-contentful-paint",
+              "startTime": 1436
+            }
+          ],
+          "heap": 85254908,
+          "longtasks": [
+            {
+              "startTime": 2897.300000011921,
+              "duration": 133
+            }
+          ]
+        }
+      },
+      {
+        "repeat": 1,
+        "part": "A",
+        "durationMs": 3380.4823000000033,
+        "requests": [
+          {
+            "path": "/protected/a",
+            "status": 200,
+            "type": "fetch"
+          },
+          {
+            "path": "/favicon.ico",
+            "status": 200,
+            "type": "other"
+          },
+          {
+            "path": "/api/dashboard-report",
+            "status": 200,
+            "type": "document"
+          }
+        ],
+        "document": {
+          "navigation": [
+            {
+              "ttfb": 6.699999988079071,
+              "duration": 2264.2000000178814,
+              "transferSize": 2640143,
+              "encodedBodySize": 2639843,
+              "decodedBodySize": 12513503
+            }
+          ],
+          "paint": [
+            {
+              "name": "first-paint",
+              "startTime": 1032
+            },
+            {
+              "name": "first-contentful-paint",
+              "startTime": 1032
+            }
+          ],
+          "heap": 31030694,
+          "longtasks": [
+            {
+              "startTime": 2101.9000000059605,
+              "duration": 156
+            }
+          ]
+        }
+      }
+    ],
+    "requests": [
+      {
+        "path": "/",
+        "status": 307,
+        "type": "document"
+      },
+      {
+        "path": "/auth/login",
+        "status": 200,
+        "type": "document"
+      },
+      {
+        "path": "/_next/static/immutable/chunks/37bxrdhqtk02k.css",
+        "status": 200,
+        "type": "stylesheet"
+      },
+      {
+        "path": "/_next/image",
+        "status": 200,
+        "type": "image"
+      },
+      {
+        "path": "/_next/static/immutable/media/605ce01b664af129-s.p.0zr6hhvz-h9nw.woff2",
+        "status": 200,
+        "type": "font"
+      },
+      {
+        "path": "/_next/static/immutable/chunks/2moeie6vepfwc.js",
+        "status": 200,
+        "type": "script"
+      },
+      {
+        "path": "/_next/static/immutable/chunks/049ffyo8q0m8z.css",
+        "status": 200,
+        "type": "stylesheet"
+      },
+      {
+        "path": "/_next/static/immutable/chunks/turbopack-3xd-7z66s-4wg.js",
+        "status": 200,
+        "type": "script"
+      },
+      {
+        "path": "/_next/static/immutable/chunks/1bycbhqb1iisy.js",
+        "status": 200,
+        "type": "script"
+      },
+      {
+        "path": "/_next/static/immutable/chunks/2-nhyi79nfupa.js",
+        "status": 200,
+        "type": "script"
+      },
+      {
+        "path": "/_next/static/immutable/chunks/3bovbn8aw1ngs.js",
+        "status": 200,
+        "type": "script"
+      },
+      {
+        "path": "/_next/static/immutable/chunks/2gezhsgp7e8pz.js",
+        "status": 200,
+        "type": "script"
+      },
+      {
+        "path": "/_next/static/immutable/chunks/07u5z3jlzj7ro.js",
+        "status": 200,
+        "type": "script"
+      },
+      {
+        "path": "/favicon.ico",
+        "status": 200,
+        "type": "other"
+      },
+      {
+        "path": "/auth/forgot-password",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/auth/sign-up",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/auth/forgot-password",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/_next/static/immutable/chunks/2lh4yxtztshxq.js",
+        "status": 200,
+        "type": "script"
+      },
+      {
+        "path": "/auth/sign-up",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/_next/static/immutable/chunks/2c1bgad4r-wdm.js",
+        "status": 200,
+        "type": "script"
+      },
+      {
+        "path": "/_next/static/immutable/chunks/0ai2toz2w5nep.js",
+        "status": 200,
+        "type": "script"
+      },
+      {
+        "path": "/_next/static/immutable/chunks/23l_oyev3j_pb.js",
+        "status": 200,
+        "type": "script"
+      },
+      {
+        "path": "/auth/admin",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/auth/admin",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/auth/login",
+        "status": 200,
+        "type": "document"
+      },
+      {
+        "path": "/_next/static/immutable/media/605ce01b664af129-s.p.0zr6hhvz-h9nw.woff2",
+        "status": 200,
+        "type": "font"
+      },
+      {
+        "path": "/_next/static/immutable/chunks/37bxrdhqtk02k.css",
+        "status": 200,
+        "type": "stylesheet"
+      },
+      {
+        "path": "/_next/static/immutable/chunks/049ffyo8q0m8z.css",
+        "status": 200,
+        "type": "stylesheet"
+      },
+      {
+        "path": "/_next/static/immutable/chunks/1bycbhqb1iisy.js",
+        "status": 200,
+        "type": "script"
+      },
+      {
+        "path": "/_next/static/immutable/chunks/2gezhsgp7e8pz.js",
+        "status": 200,
+        "type": "script"
+      },
+      {
+        "path": "/_next/static/immutable/chunks/07u5z3jlzj7ro.js",
+        "status": 200,
+        "type": "script"
+      },
+      {
+        "path": "/_next/static/immutable/chunks/2moeie6vepfwc.js",
+        "status": 200,
+        "type": "script"
+      },
+      {
+        "path": "/_next/static/immutable/chunks/turbopack-3xd-7z66s-4wg.js",
+        "status": 200,
+        "type": "script"
+      },
+      {
+        "path": "/_next/static/immutable/chunks/2-nhyi79nfupa.js",
+        "status": 200,
+        "type": "script"
+      },
+      {
+        "path": "/_next/static/immutable/chunks/3bovbn8aw1ngs.js",
+        "status": 200,
+        "type": "script"
+      },
+      {
+        "path": "/_next/image",
+        "status": 304,
+        "type": "image"
+      },
+      {
+        "path": "/favicon.ico",
+        "status": 200,
+        "type": "other"
+      },
+      {
+        "path": "/auth/sign-up",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/auth/forgot-password",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/auth/sign-up",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/_next/static/immutable/chunks/23l_oyev3j_pb.js",
+        "status": 200,
+        "type": "script"
+      },
+      {
+        "path": "/_next/static/immutable/chunks/2lh4yxtztshxq.js",
+        "status": 200,
+        "type": "script"
+      },
+      {
+        "path": "/_next/static/immutable/chunks/2c1bgad4r-wdm.js",
+        "status": 200,
+        "type": "script"
+      },
+      {
+        "path": "/auth/forgot-password",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/_next/static/immutable/chunks/0ai2toz2w5nep.js",
+        "status": 200,
+        "type": "script"
+      },
+      {
+        "path": "/auth/admin",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/auth/admin",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/auth/login",
+        "status": 200,
+        "type": "document"
+      },
+      {
+        "path": "/_next/static/immutable/media/605ce01b664af129-s.p.0zr6hhvz-h9nw.woff2",
+        "status": 200,
+        "type": "font"
+      },
+      {
+        "path": "/_next/static/immutable/chunks/37bxrdhqtk02k.css",
+        "status": 200,
+        "type": "stylesheet"
+      },
+      {
+        "path": "/_next/static/immutable/chunks/049ffyo8q0m8z.css",
+        "status": 200,
+        "type": "stylesheet"
+      },
+      {
+        "path": "/_next/static/immutable/chunks/1bycbhqb1iisy.js",
+        "status": 200,
+        "type": "script"
+      },
+      {
+        "path": "/_next/static/immutable/chunks/2gezhsgp7e8pz.js",
+        "status": 200,
+        "type": "script"
+      },
+      {
+        "path": "/_next/static/immutable/chunks/07u5z3jlzj7ro.js",
+        "status": 200,
+        "type": "script"
+      },
+      {
+        "path": "/_next/static/immutable/chunks/2moeie6vepfwc.js",
+        "status": 200,
+        "type": "script"
+      },
+      {
+        "path": "/_next/static/immutable/chunks/turbopack-3xd-7z66s-4wg.js",
+        "status": 200,
+        "type": "script"
+      },
+      {
+        "path": "/_next/static/immutable/chunks/2-nhyi79nfupa.js",
+        "status": 200,
+        "type": "script"
+      },
+      {
+        "path": "/_next/static/immutable/chunks/3bovbn8aw1ngs.js",
+        "status": 200,
+        "type": "script"
+      },
+      {
+        "path": "/_next/image",
+        "status": 304,
+        "type": "image"
+      },
+      {
+        "path": "/favicon.ico",
+        "status": 200,
+        "type": "other"
+      },
+      {
+        "path": "/auth/sign-up",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/auth/forgot-password",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/auth/sign-up",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/_next/static/immutable/chunks/23l_oyev3j_pb.js",
+        "status": 200,
+        "type": "script"
+      },
+      {
+        "path": "/_next/static/immutable/chunks/2lh4yxtztshxq.js",
+        "status": 200,
+        "type": "script"
+      },
+      {
+        "path": "/_next/static/immutable/chunks/2c1bgad4r-wdm.js",
+        "status": 200,
+        "type": "script"
+      },
+      {
+        "path": "/auth/forgot-password",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/_next/static/immutable/chunks/0ai2toz2w5nep.js",
+        "status": 200,
+        "type": "script"
+      },
+      {
+        "path": "/auth/admin",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/auth/admin",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/auth/login",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/_next/static/immutable/chunks/29g_p4nbcshvh.css",
+        "status": 200,
+        "type": "stylesheet"
+      },
+      {
+        "path": "/_next/static/immutable/chunks/3x_f5v3y4ch3c.js",
+        "status": 200,
+        "type": "script"
+      },
+      {
+        "path": "/_next/static/immutable/chunks/2ogpa4aihfy0o.js",
+        "status": 200,
+        "type": "script"
+      },
+      {
+        "path": "/_next/static/immutable/chunks/0-5umtif0ri5u.js",
+        "status": 200,
+        "type": "script"
+      },
+      {
+        "path": "/_next/static/immutable/chunks/1u6t8ienbvjal.js",
+        "status": 200,
+        "type": "script"
+      },
+      {
+        "path": "/_next/image",
+        "status": 200,
+        "type": "image"
+      },
+      {
+        "path": "/favicon.ico",
+        "status": 200,
+        "type": "other"
+      },
+      {
+        "path": "/auth/sign-up",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/auth/forgot-password",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/auth/login",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/protected/a",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/protected/b",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/auth/admin",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/protected/c",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/protected/d",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/protected/a",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/protected/c",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/protected/b",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/protected/d",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/protected/account",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/protected/account",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/api/market/oil",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/api/market/exchange-rates",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/api/market/freight",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/api/market/exchange-rates",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/api/market/exchange-rates",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/api/market/exchange-rates",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/api/market/exchange-rates",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/api/market/exchange-rates",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/api/market/exchange-rates",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/api/market/exchange-rates",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/api/market/exchange-rates",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/api/market/exchange-rates",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/api/market/exchange-rates",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/api/market/exchange-rates",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/api/market/exchange-rates",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/api/market/exchange-rates",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/api/market/exchange-rates",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/api/market/exchange-rates",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/api/market/exchange-rates",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/api/market/exchange-rates",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/api/market/exchange-rates",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/api/market/exchange-rates",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/api/market/exchange-rates",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/api/market/exchange-rates",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/api/market/exchange-rates",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/api/market/exchange-rates",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/api/market/exchange-rates",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/api/market/exchange-rates",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/api/market/exchange-rates",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/api/market/exchange-rates",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/api/market/exchange-rates",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/api/market/exchange-rates",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/api/market/exchange-rates",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/protected/a",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/api/market/exchange-rates",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/favicon.ico",
+        "status": 200,
+        "type": "other"
+      },
+      {
+        "path": "/api/dashboard-report",
+        "status": 200,
+        "type": "document"
+      },
+      {
+        "path": "/protected/b",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/favicon.ico",
+        "status": 200,
+        "type": "other"
+      },
+      {
+        "path": "/api/dashboard-report",
+        "status": 200,
+        "type": "document"
+      },
+      {
+        "path": "/protected/c",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/favicon.ico",
+        "status": 200,
+        "type": "other"
+      },
+      {
+        "path": "/api/dashboard-report",
+        "status": 200,
+        "type": "document"
+      },
+      {
+        "path": "/protected/d",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/favicon.ico",
+        "status": 200,
+        "type": "other"
+      },
+      {
+        "path": "/api/dashboard-report",
+        "status": 200,
+        "type": "document"
+      },
+      {
+        "path": "/protected/a",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/favicon.ico",
+        "status": 200,
+        "type": "other"
+      },
+      {
+        "path": "/api/dashboard-report",
+        "status": 200,
+        "type": "document"
+      },
+      {
+        "path": "/protected/a",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/protected/b",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/favicon.ico",
+        "status": 200,
+        "type": "other"
+      },
+      {
+        "path": "/api/dashboard-report",
+        "status": 200,
+        "type": "document"
+      },
+      {
+        "path": "/protected/c",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/favicon.ico",
+        "status": 200,
+        "type": "other"
+      },
+      {
+        "path": "/api/dashboard-report",
+        "status": 200,
+        "type": "document"
+      },
+      {
+        "path": "/protected/d",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/favicon.ico",
+        "status": 200,
+        "type": "other"
+      },
+      {
+        "path": "/api/dashboard-report",
+        "status": 200,
+        "type": "document"
+      },
+      {
+        "path": "/protected/a",
+        "status": 200,
+        "type": "fetch"
+      },
+      {
+        "path": "/favicon.ico",
+        "status": 200,
+        "type": "other"
+      },
+      {
+        "path": "/api/dashboard-report",
+        "status": 200,
+        "type": "document"
+      },
+      {
+        "path": "/protected/a",
+        "status": 200,
+        "type": "fetch"
+      }
+    ],
+    "main": {
+      "charts": 3,
+      "errors": []
+    },
+    "logout": "PASS",
+    "pageErrors": [],
+    "initialLoginWait": {
+      "status": "DISCARDED",
+      "reason": "The first script also waited on ongoing history notices. The separate initial-usable measurement below replaces it."
+    },
+    "mainTiming": {
+      "date": "2026-12-07T10:06:39.100Z",
+      "navigationMs": 1850.6743999999999,
+      "usableMs": 4359.192999999999,
+      "state": {
+        "charts": 3,
+        "pendingNotices": [
+          "",
+          "이전 환율을 최근 날짜부터 불러오는 중입니다.",
+          "",
+          ""
+        ],
+        "errors": []
+      },
+      "responses": [
+        {
+          "path": "/api/market/freight",
+          "status": 200
+        },
+        {
+          "path": "/api/market/oil",
+          "status": 200
+        },
+        {
+          "path": "/api/market/exchange-rates",
+          "status": 200
+        }
+      ],
+      "definition": "click → all three initial fetch states settled + two animation frames; historyPending recorded separately"
+    }
+  },
+  "validation": {
+    "authTests": 4,
+    "navigationTests": 2,
+    "lint": "PASS",
+    "productionBuild": "PASS",
+    "typecheck": "PASS (next build)"
+  }
+}
