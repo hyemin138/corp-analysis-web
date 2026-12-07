@@ -43,7 +43,9 @@ def report_run(path):
         write()
 
 
-def verify_inputs(work, area='all', phase='delivered'):
+def verify_inputs(work, area='c', phase='delivered'):
+    if area != 'c':
+        raise ValueError('This runner submits C research only')
     with report_run(work/('input_verification_'+area+'_'+phase+'.json')) as report:
         return _verify_inputs(work,area,phase,report)
 
@@ -51,7 +53,7 @@ def verify_inputs(work, area='all', phase='delivered'):
 def _verify_inputs(work,area,phase,report):
     from research.guards import forecast_lock
     results = []
-    lock_kind = forecast_lock(work/'forecast') if area != 'a' else 'NOT_USED'
+    lock_kind = forecast_lock(work/'forecast')
     report.update(phase=phase,lock_kind=lock_kind,results=results)
     for item in specification()['inputs']:
         if area != 'all' and item['area'] != area:
@@ -92,7 +94,9 @@ def compare_frames(actual, reference, ignored_reference=(), allowed_extra=()):
             raise ValueError('Output column differs: '+c)
 
 
-def compare(work, reference, area='all'):
+def compare(work, reference, area='c'):
+    if area != 'c':
+        raise ValueError('This runner submits C research only')
     with report_run(work/('comparison_'+area+'.json')) as report:
         return _compare(work,reference,area,report)
 

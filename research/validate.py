@@ -7,39 +7,6 @@ import pandas as pd
 from research.runtime import area_root
 
 
-def validate_a(a,check,near):
-    from analysis.a_company.validation.source_cells import run
-    from research.reproduce import compare_frames
-    from research.guards import a_cfo
-    check('extracted CSVs versus final panel 252 cells', run() == 252)
-    compare_frames(pd.read_csv(a/'results/financial_panel.csv'),pd.read_csv(a/'inputs/financial_panel.csv'))
-    check('generated normalized panel versus adopted panel all columns', True)
-    compare_frames(pd.read_csv(a/'legacy_panel/peer_panel.csv'),pd.read_csv(a/'metric_inputs/legacy_peer_panel.csv'))
-    check('generated four-firm panel versus adopted legacy panel all columns', True)
-    a_cfo(a)
-    check('CFO labels, rounding bounds and frozen 511 KRW', True)
-    panel = pd.read_csv(a/'inputs/financial_panel.csv')
-    check('normalized panel 110 unique company/period/scope rows', len(panel) == 110 and not panel.duplicated(['company_id','period','scope']).any())
-    check('analysis panel consolidated only', panel.scope.eq('consolidated').all())
-    bridge = pd.read_csv(a/'inputs/finance_bridges.csv')
-    b = bridge[(bridge.company == '태웅로직스') & (bridge.prior == 'FY24')].iloc[0]
-    for key, expected in [('delta_gp',-13960488808), ('delta_bad_debt',11492156000),
-                          ('delta_other_sga',13120447842), ('delta_op',-38573092650)]:
-        near('FY2024→2025 '+key+' KRW', b[key], expected, atol=.01)
-    near('OP identity; bad debt included once', b.delta_gp-b.delta_bad_debt-b.delta_other_sga, b.delta_op, atol=.01)
-    g = pd.read_csv(a/'A_GROSS_PROFIT_DECOMPOSITION.csv')
-    check('gross-profit decompositions zero residuals', g.sequential_residual.dropna().eq(0).all() and g.symmetric_residual.dropna().eq(0).all())
-    med = pd.read_csv(a/'logs/financial_peer_medians.csv')
-    near('six-company individual OPM-change median pp', med[med.metric.eq('delta_opm_pp')]['median'].iloc[0], -.3648047205016658)
-    for period, year, typ, expected in [('FY2025',2025,'FY',30264509935), ('2025M9',2025,'M9',7903164736), ('2026M9',2026,'M9',-16167668004)]:
-        # Period spelling comes from the adopted normalized panel.
-        row = panel[(panel.company_id == 'taewoong') & (panel.year == year) & (panel.period_type == typ)]
-        check(period+' exactly one row', len(row) == 1)
-        if len(row) == 1:
-            near(period+' CFO KRW', row.cfo.iloc[0], expected, atol=.01)
-    cf = pd.read_csv(a/'logs/financial_cfo_bridge.csv')
-    near('same 9m WC contribution KRW', cf[cf.component.str.contains('영업활동관련자산')].delta_krw.iloc[0], -46412173000, atol=.01)
-    near('same 9m CFO change KRW including 511 KRW reconciliation', cf.delta_krw.sum(), -24070832740, atol=.01)
 
 
 def validate_c(c,f,check,near):
@@ -65,21 +32,16 @@ def validate_c(c,f,check,near):
 
 
 def _run(area):
-    a, c, f = [area_root(x) for x in ['a_company','regime','forecast']]
+    c, f = [area_root(x) for x in ['regime','forecast']]
     checks = []
     def check(name, passed):
         checks.append({'check':name, 'passed':bool(passed)})
     def near(name, actual, expected, atol=1e-7):
         check(name, np.isclose(actual,expected,rtol=0,atol=atol))
-    if area in ['a','all']:
-        validate_a(a,check,near)
-    if area in ['c','all']:
-        validate_c(c,f,check,near)
+    validate_c(c,f,check,near)
     repo = Path(__file__).resolve().parent.parent
     manifest = json.loads((repo/'research/SOURCE_CODE_MANIFEST.json').read_text(encoding='utf8'))
     for entry in manifest:
-        if area == 'a' and '/a_company/' not in entry['destination']:
-            continue
         if area == 'c' and '/c_external/' not in entry['destination']:
             continue
         check('transported file hash '+entry['destination'], hashlib.sha256((repo/entry['destination']).read_bytes()).hexdigest() == entry['destination_sha256'])
@@ -90,9 +52,11 @@ def _run(area):
     return output
 
 
-def main(area='all'):
+def main(area='c'):
+    if area != 'c':
+        raise ValueError('This runner submits C research only')
     from research.reproduce import report_run
-    with report_run(area_root('a_company').parent/('validation_'+area+'.json')) as report:
+    with report_run(area_root('regime').parent/('validation_'+area+'.json')) as report:
         report.update(_run(area))
 
 

@@ -1,7 +1,16 @@
-# Credentials and private research workspaces
+# 환경변수
 .env
 .env.*
 !.env.example
+
+# Python
+__pycache__/
+*.pyc
+
+# 데이터 (팀 공유 ZIP을 로컬 data/에 풀어 사용, 저장소에 올리지 않음)
+data/
+
+# Private C reproduction inputs, outputs and environments (not submitted).
 _local/
 _artifacts/
 .venv/
@@ -10,11 +19,3 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 *.egg-info/
-# 데이터 (팀 공유 ZIP을 로컬 data/에 풀어 사용, 저장소에 올리지 않음)
-data/
-preprocessing/b_customer/output/
-preprocessing/b_customer/dart_pdfs/
-preprocessing/b_customer/*.csv
-analysis/b_customer/output/
-analysis/b_customer/dart_pdfs/
-analysis/b_customer/*.csv

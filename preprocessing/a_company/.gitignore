@@ -1,0 +1,19 @@
+# 인증키 및 로컬 실행 결과 제외
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+*.sqlite3
+*.sqlite3-*
+collector.lock
+data/
+state/
+logs/
+reports/
+output/
+handoff_output/
+__temp__/
+~$*
+*.log

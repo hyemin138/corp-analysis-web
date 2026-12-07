@@ -9,10 +9,9 @@ def main():
     root = Path(__file__).resolve().parent
     failures = []
     files = [p for p in root.rglob('*') if p.is_file() and '__pycache__' not in p.parts]
-    for relative in ['preprocessing/a_company','preprocessing/c_external','analysis/a_company','analysis/c_external']:
+    for relative in ['preprocessing/c_external','analysis/c_external']:
         files += [p for p in (root.parent/relative).rglob('*') if p.is_file() and '__pycache__' not in p.parts]
-    files += [root.parent/'prototype/build_submission.py',root.parent/'prototype/requirements.txt',root.parent/'prototype/test_submission.py']
-    files += [root.parent/name for name in ['.env.example','.gitignore','.gitattributes','README.md'] if (root.parent/name).is_file()]
+    files += [root.parent/name for name in ['.gitignore','.gitattributes','README.md'] if (root.parent/name).is_file()]
     forbidden_suffixes = {'.csv','.xls','.xlsx','.parquet','.pkl','.pickle','.joblib','.zip','.html','.pdf'}
     forbidden_names = ('abc_', 'bc_', 'margin_corr_', 'volatility_outlier_sensitivity')
     for p in files:
@@ -38,7 +37,7 @@ def main():
             if meta.get('schema') != 'research-reproduction-metadata-v1':
                 failures.append(relative+': unexpected metadata schema')
             for entry in meta['inputs']:
-                if set(entry) != {'area','path','bytes','sha256','lock_only','generated_by'} or not re.fullmatch('[0-9a-f]{64}',entry['sha256']):
+                if entry.get('area') != 'c' or set(entry) != {'area','path','bytes','sha256','lock_only','generated_by'} or not re.fullmatch('[0-9a-f]{64}',entry['sha256']):
                     failures.append(relative+': input metadata keys/digest invalid')
             for entry in meta['comparisons']:
                 if set(entry) != {'area','output','reference_source','reference_sha256','rows','ignored_reference_columns','allowed_extra_columns'} or not re.fullmatch('[0-9a-f]{64}',entry['reference_sha256']):

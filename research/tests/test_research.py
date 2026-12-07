@@ -1,47 +1,11 @@
 import unittest
-from unittest.mock import patch
 import numpy as np
 import pandas as pd
-from preprocessing.a_company import dart, metrics
 from analysis.c_external.regime.engine import label, continuity
 from preprocessing.c_external.market_inputs import weekly_flows, PORTS
 from preprocessing.c_external.weekly import align, native_features
 
 
-class FinancialTests(unittest.TestCase):
-    def test_raw_amount_missing_zero_negative(self):
-        self.assertIsNone(dart.number(''))
-        self.assertEqual(dart.number('-'), 0)
-        self.assertEqual(dart.number('(1,234)'), -1234)
-        self.assertEqual(dart.number('−10'), -10)
-        with self.assertRaises(ValueError):
-            dart.number('unknown')
-
-    def test_sign_scope_missing_and_nonpositive_prior(self):
-        rows = []
-        for year, scope in [(2024,'consolidated'), (2025,'consolidated'), (2025,'separate')]:
-            r = dict.fromkeys(metrics.RAW, 20.)
-            r.update(company_id='fixture',company='synthetic',year=year,period=f'FY{year}',
-                     scope=scope,currency='KRW',role='primary',revenue=100.,cogs=-70.,
-                     gp=30.,sga_face=-35.,op=-5.,bad_debt=np.nan,
-                     filed='20260101',edition='synthetic',statement_filed='20260101',
-                     statement_edition='synthetic',statement_source_id='fixture',
-                     cogs_sign_convention='reported signed expense (negative)')
-            rows.append(r)
-        panel = pd.DataFrame(rows)
-        legacy = panel.iloc[:0].assign(period_type='M9')
-        with patch.object(metrics, 'read', side_effect=lambda name: panel.copy() if name=='financial_panel.csv' else legacy.copy()), \
-             patch.object(metrics, 'peer_table', return_value=pd.DataFrame([{'company_id':'fixture','analysis_included':True}])), \
-             patch.object(metrics, 'freeze', return_value={'classes':{'fixture':'primary'}}):
-            result = metrics.build_metrics()
-        self.assertEqual(len(result), 2)
-        self.assertTrue(result.cogs_expense.eq(70).all())
-        self.assertTrue(result.sga_expense.eq(35).all())
-        self.assertTrue(result.bad_debt_margin.isna().all())
-        self.assertTrue(result.sga_operating.isna().all())
-        self.assertEqual(result.iloc[-1].op_growth_status, 'prior_nonpositive_growth_NA')
-        self.assertTrue(np.isnan(result.iloc[-1].op_growth))
-        self.assertTrue(np.allclose(metrics.bridges(result).bridge_residual, 0))
 
 
 class MarketTests(unittest.TestCase):

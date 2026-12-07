@@ -1,9 +1,4 @@
-# Portable hashes must survive Windows Git checkout.
+# C reproducibility digests use LF across platforms.
 research/** text eol=lf
-analysis/a_company/** text eol=lf
 analysis/c_external/** text eol=lf
-preprocessing/a_company/** text eol=lf
 preprocessing/c_external/** text eol=lf
-prototype/build_submission.py text eol=lf
-prototype/requirements.txt text eol=lf
-prototype/b_customer.html -text
