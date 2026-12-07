@@ -2,8 +2,10 @@
 import http from 'node:http';
 import crypto from 'node:crypto';
 const counts = {};
+const events = [];
 const users = new Map();
 let authFailure = 0;
+let authDelay = 0;
 const encode = o => Buffer.from(JSON.stringify(o)).toString('base64url');
 function token(user) {
   const body = encode({alg:'HS256',typ:'JWT'})+'.'+encode({sub:user.id,email:user.email,role:'authenticated',aud:'authenticated',iat:Math.floor(Date.now()/1000),exp:Math.floor(Date.now()/1000)+3600});
@@ -12,9 +14,13 @@ function token(user) {
 }
 http.createServer(async (req,res) => {
   const pathname = new URL(req.url,'http://localhost').pathname;
+  const started=Date.now();
+  res.once('finish',()=>{if(pathname.startsWith('/auth/')){events.push({method:req.method,path:pathname,start:started,durationMs:Date.now()-started,status:res.statusCode});if(events.length>20000)events.shift();}});
   counts[req.method+' '+pathname] = (counts[req.method+' '+pathname]||0)+1;
   res.setHeader('Content-Type','application/json');
   if (pathname==='/counts') return res.end(JSON.stringify(counts));
+  if (pathname==='/events') return res.end(JSON.stringify(events));
+  if (pathname==='/fixture/auth-delay') {authDelay=Math.max(0,Math.min(1000,Number(new URL(req.url,'http://localhost').searchParams.get('ms'))||0));return res.end(JSON.stringify({delayMs:authDelay}));}
   if (pathname==='/fixture/auth-failure') {
     authFailure=Number(new URL(req.url,'http://localhost').searchParams.get('status'))||0;
     return res.end(JSON.stringify({status:authFailure}));
@@ -27,6 +33,7 @@ http.createServer(async (req,res) => {
     return res.end(JSON.stringify({access_token:token(user),refresh_token:crypto.randomUUID(),expires_in:3600,token_type:'bearer',user}));
   }
   if(pathname==='/auth/v1/user') {
+    if(authDelay)await new Promise(resolve=>setTimeout(resolve,authDelay));
     if(authFailure){res.statusCode=authFailure;return res.end(JSON.stringify({message:'Fixture auth provider failure',code:'unexpected_failure'}));}
     const user=users.get((req.headers.authorization||'').replace('Bearer ',''));
     if(!user)res.statusCode=401;

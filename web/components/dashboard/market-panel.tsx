@@ -6,9 +6,9 @@
 "use client";
 
 import { Download, RefreshCw } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { MarketSeries } from "@/lib/market-data/types";
-import { MarketChart } from "./market-chart";
+import { DeferredMarketChart, preloadMarketChart } from "./market-chart-loader";
 
 const ranges = [
   { label: "1개월", days: 30 }, { label: "3개월", days: 90 },
@@ -56,6 +56,8 @@ export function MarketPanel({ title, series, source, fetchedAt, sourceUrl, loadi
   // 1. 조회 기간과 운임 지표 선택 상태 관리
   const [days, setDays] = useState(90);
   const [showComposite, setShowComposite] = useState(false);
+  // 인증된 메인에서만 데이터 조회와 차트 모듈 로딩을 겹친다.
+  useEffect(() => { void preloadMarketChart().catch(() => {}); }, []);
   const chartSeries = isFreight ? series.filter(({ id }) => (id === "KCCI") === showComposite) : series;
   const dateLabel = isExchange ? "고시 기준일" : isFreight ? "공표 기준일" : "관측일";
   const changeLabel = isFreight ? "전주 대비" : "직전 관측일 대비";
@@ -147,7 +149,7 @@ export function MarketPanel({ title, series, source, fetchedAt, sourceUrl, loadi
               </select>
             </div>
           )}
-          <MarketChart series={chartSeries} days={days} weekly={isFreight} />
+          <DeferredMarketChart series={chartSeries} days={days} weekly={isFreight} />
           <div className="mt-4 rounded-lg border p-3">
             <h3 className="text-sm font-medium">최근 관측값</h3>
             <div className="overflow-x-auto">
