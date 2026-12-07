@@ -6528,7 +6528,8 @@
     "editor": {
       "initialReviewedCommit": "123cecdc0fa2a54c000758225b080f9349f6c02f",
       "previousReviewedCommit": "988487cfc9c71eebb99e5539ffdf461f9f5b88d3",
-      "result": "prior evidence and mandatory wording fixes independently rechecked; latest changed evidence awaiting recheck"
+      "finalReviewedCommit": "230d360dccbf4e2051d373f25f7d81a319181279",
+      "result": "Latest 100 performance samples, 82 regression records and scope independently rechecked; no P0/P1/mandatory P2 in editorial review; no tests or production checks rerun"
     },
     "vera": {
       "previousReviewedCommit": "988487cfc9c71eebb99e5539ffdf461f9f5b88d3",
