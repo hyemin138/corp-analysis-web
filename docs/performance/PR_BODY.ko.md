@@ -71,4 +71,17 @@ Vera는 `7aeda18`에서 원래 C 부분 전송 결함의 해소를 양 브라우
 - [최신 원시 증빙](https://github.com/hyemin138/corp-analysis-web/blob/7041e65a23eef71ef54f068f326de681981c2b27/docs/performance/initial-load-evidence.json)
 - [1차 보고서](https://github.com/hyemin138/corp-analysis-web/blob/7041e65a23eef71ef54f068f326de681981c2b27/docs/performance/PHASE1_REPORT.ko.md)
 
-위 링크는 보존 커밋 기준이며 해당 브랜치를 push한 후 원격에서 확인합니다. 공개 안전성에 대한 관리자 확인 전에는 push·PR 생성을 보류합니다. 확인 후 확인자·일시·허용 범위를 PR에 기록하고 **Ready for review인 별도 PR 하나**만 생성합니다. PR 생성 승인은 main 병합·운영 배포·Supabase DB 변경 승인이 아닙니다.
+위 링크는 변경하지 않은 검증 완료 커밋 기준입니다. 이번 제출은 아래 브랜치 한정 자동 배포 차단을 포함합니다. 관리자 접근 보호 설정을 확인받았거나 데이터 재배포를 승인받았다는 뜻은 아닙니다. main 병합·운영 배포·Supabase DB 변경은 수행하지 않습니다.
+
+
+## 2026-12-10 최신 main 통합·공개 안전성
+
+- 최신 원격 main은 6f82d78 그대로이며 이미 이 브랜치의 조상입니다. 충돌이나 팀원 변경 덮어쓰기는 없습니다. C파트 PR #3은 수정하지 않습니다.
+- 7041e65와 bb0eb3b를 이력에 보존합니다. 이번 제출에서 기존 최적화 구현을 재작성하지 않았고 web 구현 차이는 배포 차단 설정뿐입니다.
+- Vercel 공식 git.deploymentEnabled로 **이 PR 브랜치만 자동 배포를 금지**합니다. 저장소 루트/web의 동일 vercel.json에 정확한 head 브랜치 하나만 false로 지정합니다. main 및 다른 브랜치의 배포 동작, 운영 프로젝트 설정·Supabase는 변경하지 않습니다.
+- 공식 근거: [Git 배포 브랜치 제외](https://vercel.com/docs/project-configuration/git-configuration), [프로젝트 루트 설정](https://vercel.com/docs/project-configuration/project-settings).
+- **새 연구 원자료·PDF·환경파일·인증정보를 추가하지 않았습니다.** 다만 기존 main의 report.html에는 연구 JSON/PDF가 이미 포함돼 있습니다. 이번 변경의 연구 payload는 main과 동일하며 이를 저장소 전체의 데이터 부재나 재배포 허가로 표현하지 않습니다.
+- 실제 Preview를 사용하려면 [관리자 확인 요청문](https://github.com/hyemin138/corp-analysis-web/blob/feat/web-initial-load-optimization/docs/performance/ADMIN_REVIEW_REQUEST.ko.md)의 접근 보호·Preview/Production 환경 분리·자료 허용 범위를 먼저 확인해야 합니다. 현재 프로젝트 관리자 설정 자체는 미확인입니다.
+- 이번 로컬 재검증: lint, 프로덕션 build/TypeScript, 단위9개 PASS. Chrome/Edge 기능 회귀82+26+4+8=120개 PASS, 페이지 오류0. 메뉴·이력·입력 유지·권한·오프라인/잘린 응답 복구·PDF 세션 검증·C 부분 전송·차트 청크 실패/복구를 재확인했습니다. 운영 성능을 새로 측정하거나 기존 측정치를 갱신하지 않았습니다.
+
+배포 차단 절차와 한계: [게시 계획](https://github.com/hyemin138/corp-analysis-web/blob/feat/web-initial-load-optimization/docs/performance/PUBLICATION_PLAN.ko.md). 최종 main 병합은 팀 검토 후 수행해야 합니다.
