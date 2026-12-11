@@ -9,6 +9,7 @@ const nextConfig: NextConfig = {
   cacheComponents: false,
   outputFileTracingIncludes: {
     "/api/dashboard-report": ["./features/dashboard/report/report.html"],
+    "/api/dashboard-report/pdf": ["./features/dashboard/report/report.html"],
   },
 };
 

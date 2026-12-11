@@ -7,8 +7,9 @@ export const dynamic = "force-dynamic";
 
 import { LoginScreen } from "@/components/login-screen";
 import { authMode } from "@/lib/auth/session";
+import { safeReturnPath } from '@/lib/auth/return-path';
 
 // 사용자 로그인 페이지를 표시한다.
-export default function Page() {
-  return <LoginScreen role="user" mode={authMode()} />;
+export default async function Page({ searchParams }: { searchParams: Promise<{ next?: string }> }) {
+  return <LoginScreen role="user" mode={authMode()} returnTo={safeReturnPath((await searchParams).next)} />;
 }

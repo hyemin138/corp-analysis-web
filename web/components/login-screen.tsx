@@ -50,6 +50,6 @@ export function AuthScreen({ role, children }: {
 }
 
 // 공통 레이아웃에 로그인 폼을 연결한다.
-export function LoginScreen({ role, mode }: { role: Role; mode: "demo" | "supabase" | "unconfigured" }) {
-  return <AuthScreen role={role}><LoginForm role={role} mode={mode} /></AuthScreen>;
+export function LoginScreen({ role, mode, returnTo }: { role: Role; mode: "demo" | "supabase" | "unconfigured"; returnTo?: string }) {
+  return <AuthScreen role={role}><LoginForm role={role} mode={mode} returnTo={returnTo} /></AuthScreen>;
 }

@@ -1,40 +1,79 @@
-/* ABCD 분석 HTML 삽입 컴포넌트
- * 입력: 분석 구분, 앵커, /api/dashboard-report
- * 출력: 인증된 iframe 화면
- * 주의: 허용된 앵커만 사용한다.
- */
-type ReportPart = "A" | "B" | "C" | "D";
+"use client";
+import { useReportSession } from "./use-report-session";
 
-const titles: Record<ReportPart, string> = {
-  A: "A. 재무진단",
-  B: "B. 고객산업",
-  C: "C. 외부시장",
-  D: "D. 경영전략 및 실행방안",
-};
+import { useCallback, useEffect, useRef, useState } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { reportDestination, reportHash, reportTitles, type ReportPart } from "@/lib/report-navigation";
 
-const cRoutes = new Set(["market", "context", "compare", "forecast", "cross", "conclusion"]);
+// 분석 전용 공유 레이아웃에서 한 문서를 유지한다. HTTP 캐시나 계정 데이터 캐시는 만들지 않는다.
+export function EmbeddedReport({ initialVersion }: { initialVersion: string }) {
+  useReportSession(initialVersion);
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const router = useRouter();
+  const part = pathname.slice(-1).toUpperCase() as ReportPart;
+  const anchors = searchParams.getAll("reportHash");
+  const hash = reportHash(part, anchors.length === 1 ? anchors[0] : null);
+  const frame = useRef<HTMLIFrameElement>(null);
+  const loaded = useRef(false);
+  const initialSrc = useRef("/api/dashboard-report#" + encodeURIComponent(hash));
+  const [recovery, setRecovery] = useState(0);
 
-// 요청한 앵커가 해당 분석 페이지에 허용되는지 검사한다.
-function reportHash(part: ReportPart, requested?: string | string[]) {
-  if (typeof requested !== "string" || requested.length > 200) return part;
-  if (requested === part) return part;
-  if (part === "C" && cRoutes.has(requested)) return requested;
-  if (part !== "C" && requested.startsWith(part + "/") && /^[A-D]\/[-\w]+$/.test(requested)) {
-    return requested;
-  }
-  return part;
-}
+  const synchronize = useCallback((recoverOnFailure = true) => {
+    const target = frame.current?.contentWindow;
+    if (!loaded.current || !target) return;
+    const expected = "#" + encodeURIComponent(hash);
+    try {
+      // HTTP 오류 문서나 브라우저 네트워크 오류 화면에는 보고서가 없다.
+      const reportDocument = target.document;
+      if (!reportDocument.getElementById("tgl-page-A") || !reportDocument.getElementById("tgl-research-pdf-init")) throw new Error("Report unavailable");
+      if (target.location.hash !== expected) {
+        // replace는 iframe 전용 뒤로가기 항목을 추가하지 않는다.
+        target.location.replace("/api/dashboard-report" + expected);
+      }
+    } catch {
+      // 오류 화면은 다른 출처일 수 있다. 다음 이동에서만 다시 요청하며 자동 재시도하지 않는다.
+      if (recoverOnFailure) {
+        loaded.current = false;
+        initialSrc.current = "/api/dashboard-report" + expected;
+        setRecovery((current) => current + 1);
+      }
+    }
+  }, [hash]);
 
-// 인증된 보고서 URL을 iframe으로 표시한다.
-export function EmbeddedReport({ part, anchor }: { part: ReportPart; anchor?: string | string[] }) {
-  const hash = reportHash(part, anchor);
-  return (
-    <iframe
-      key={part + ":" + hash}
-      title={titles[part]}
-      src={"/api/dashboard-report#" + encodeURIComponent(hash)}
-      className="boost-report-frame block w-full min-w-0 border-0"
-      style={{ height: "max(560px, calc(100dvh - 105px))", background: "#fcf5f3" }}
-    />
-  );
+  useEffect(() => synchronize(), [synchronize]);
+
+  useEffect(() => {
+    function onNavigation(event: MessageEvent) {
+      if (event.origin !== window.location.origin || event.source !== frame.current?.contentWindow) return;
+      if (event.data?.type !== "tw:report-navigation") return;
+      const destination = reportDestination(event.data.hash);
+      if (!destination || destination === window.location.pathname + window.location.search) return;
+      if (destination.split("?")[0] === window.location.pathname) {
+        // 같은 분석의 섹션 이동은 서버 요청 없이 Next의 URL 상태만 동기화한다.
+        if (event.data.replace === true) window.history.replaceState(null, "", destination);
+        else window.history.pushState(null, "", destination);
+        return;
+      }
+      // iframe 자체 해시 이동은 이미 브라우저 이력에 있으므로 현재 항목을 맞춘다.
+      if (event.data.replace === true) router.replace(destination, { scroll: false });
+      else router.push(destination, { scroll: false });
+    }
+    window.addEventListener("message", onNavigation);
+    return () => window.removeEventListener("message", onNavigation);
+  }, [router]);
+
+  return <iframe
+    key={recovery}
+    ref={frame}
+    title={reportTitles[part]}
+    src={initialSrc.current}
+    onLoad={(event) => {
+      if (event.currentTarget !== frame.current) return;
+      loaded.current = true;
+      synchronize(false);
+    }}
+    className="boost-report-frame block w-full min-w-0 border-0"
+    style={{ height: "max(560px, calc(100dvh - 105px))", background: "#fcf5f3" }}
+  />;
 }

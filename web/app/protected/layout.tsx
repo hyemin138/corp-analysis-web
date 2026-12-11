@@ -27,7 +27,7 @@ export default async function ProtectedLayout({ children }: { children: React.Re
             <span className="boost-account-id">{session.role === "admin" ? "관리자" : "사용자"} · {session.email}</span>
             <Button asChild size="sm" variant="outline"><Link href="/protected/account">설정</Link></Button>
             {session.role === "admin" && <Button asChild size="sm" variant="outline"><Link href="/protected/admin">관리자</Link></Button>}
-            <form action={logout}><Button size="sm" type="submit">Logout</Button></form>
+            <form action={logout} data-auth-action="logout"><Button size="sm" type="submit">Logout</Button></form>
           </div>
         </div>
       </header>

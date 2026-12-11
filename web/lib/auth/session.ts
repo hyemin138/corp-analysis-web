@@ -7,6 +7,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { readDemoToken, type Session } from "./demo-token";
+import { cache } from 'react';
 
 export const DEMO_COOKIE = "tw_demo_session";
 // 환경변수와 실행 환경으로 인증 모드를 결정한다.
@@ -16,7 +17,7 @@ export function authMode() {
   return "unconfigured";
 }
 // 쿠키 또는 Supabase에서 유효한 로그인 세션을 확인한다.
-export async function getSession(): Promise<Session | null> {
+export const getSession = cache(async function getSession(): Promise<Session | null> {
   // 1. 인증 모드 및 데모 세션 검사
   const mode = authMode();
   if (mode === "demo") {
@@ -36,7 +37,7 @@ export async function getSession(): Promise<Session | null> {
     return null;
   }
   return { email: data.user.email ?? "", role: data.user.app_metadata?.role === "admin" ? "admin" : "user", demo: false };
-}
+});
 // 세션이 없으면 로그인 페이지로 이동한다.
 export async function requireSession() {
   const session = await getSession();

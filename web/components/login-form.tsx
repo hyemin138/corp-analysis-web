@@ -5,20 +5,23 @@
  */
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
 import Link from "next/link";
 import { login } from "@/lib/auth/actions";
 import type { Role } from "@/lib/auth/demo-token";
 import styles from "./login-screen.module.css";
+import { notifySessionChange } from '@/lib/auth/session-probe';
 
 // 계정 유형별 로그인 폼과 처리 상태를 표시한다.
-export function LoginForm({ role, mode }: {
+export function LoginForm({ role, mode, returnTo }: {
   role: Role;
   mode: "demo" | "supabase" | "unconfigured";
+  returnTo?: string;
 }) {
   const [error, action, pending] = useActionState(login, null);
   const [visible, setVisible] = useState(false);
   const admin = role === "admin";
+  useEffect(() => { notifySessionChange(); }, []);
 
   return (
     <section className={styles.card}>
@@ -35,7 +38,8 @@ export function LoginForm({ role, mode }: {
           className={admin ? styles.active : undefined}>관리자</Link>
       </nav>
       {admin && <p className={styles.notice}>관리자 권한이 부여된 계정만 로그인할 수 있습니다.</p>}
-      <form action={action} className={styles.form}>
+      <form action={action} onSubmit={notifySessionChange} className={styles.form}>
+        <input type="hidden" name="next" value={returnTo ?? '/protected/executive'} />
         <input type="hidden" name="role" value={role} />
         <div className={styles.field}>
           <label htmlFor="email">{admin ? "관리자 이메일" : "회사 이메일"} <span>*</span></label>

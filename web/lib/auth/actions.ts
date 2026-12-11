@@ -10,6 +10,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { authMode, DEMO_COOKIE } from "./session";
 import { demoLogin, issueDemoToken } from "./demo-token";
+import { safeReturnPath } from './return-path';
 
 // 입력값과 계정 권한을 확인한 뒤 로그인한다.
 export async function login(_previous: string | null, form: FormData): Promise<string | null> {
@@ -37,7 +38,7 @@ export async function login(_previous: string | null, form: FormData): Promise<s
     }
   } else return "인증 설정이 필요합니다. README를 확인해 주세요.";
   // 3. 인증 성공 후 경영진 화면 이동
-  redirect("/protected/executive");
+  redirect(safeReturnPath(form.get('next')));
 }
 // 로그인 세션을 종료하고 로그인 화면으로 이동한다.
 export async function logout() {

@@ -3,9 +3,8 @@
  * 출력: HTML HTTP 응답
  * 주의: 인증과 동일 출처 iframe 제한을 유지한다.
  */
-import { readFile } from "node:fs/promises";
-import path from "node:path";
 import { getSession } from "@/lib/auth/session";
+import { readReportAssets } from "@/lib/dashboard-report";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -19,11 +18,9 @@ export async function GET() {
   }
 
   // 2. HTML 파일 읽기
-  const report = await readFile(
-    path.join(process.cwd(), "features/dashboard/report/report.html")
-  );
+  const { html } = await readReportAssets();
   // 3. 보안 헤더와 HTML 응답 반환
-  return new Response(new Uint8Array(report), {
+  return new Response(html, {
     headers: {
       "Content-Type": "text/html; charset=utf-8",
       "Cache-Control": "private, no-store",

@@ -12,6 +12,9 @@ export async function updateSession(request: NextRequest) {
   let supabaseResponse = NextResponse.next({
     request,
   });
+  // These two handlers perform getUser and cookie refresh themselves, once per request.
+  // Avoid an earlier getClaims refresh clearing cookies on a transient Auth failure.
+  if (['/api/auth/session', '/api/dashboard-report/pdf'].includes(request.nextUrl.pathname)) return supabaseResponse;
 
   // 환경변수가 없으면 세션 갱신을 건너뛴다.
   // 1. Supabase 환경변수 확인
