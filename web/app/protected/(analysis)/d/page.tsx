@@ -4,15 +4,9 @@
  * 주의: 로그인을 확인하고 기존 분석 보고서를 표시한다.
  */
 import { requireSession } from "@/lib/auth/session";
-import { EmbeddedReport } from "@/features/dashboard/embedded-report";
 
 // D 경영전략 분석 페이지를 표시한다.
-export default async function Page({
-  searchParams,
-}: {
-  searchParams: Promise<{ reportHash?: string | string[] }>;
-}) {
+export default async function Page() {
   await requireSession();
-  const { reportHash } = await searchParams;
-  return <EmbeddedReport part="D" anchor={reportHash} />;
+  return null;
 }

@@ -1287,56 +1287,32 @@ main .caption,main .page-footer,main .snapshot-strip{color:#526985;font-size:14p
 .tgl-shell{display:none!important}
 </style>
 <script id="tw-embedded-navigation">
-/* 상위 페이지와 보고서 해시 이동 연결 */
-
+/* 동일 출처 호스트에 이동을 요청한다. 분석 데이터와 차트 코드는 그대로 둔다. */
 (() => {
-  const routeParts = new Set(["A", "B", "C", "D"]);
+  const parts = new Set(["A", "B", "C", "D"]);
   const cRoutes = new Set(["market", "context", "compare", "forecast", "cross", "conclusion"]);
-  const readHash = /* URL 해시를 안전하게 읽는다. */ () => {
-    try { return decodeURIComponent(location.hash.slice(1)); }
-    catch { return ""; }
-  };
-  const partOf = /* 해시에서 분석 구분을 확인한다. */ (hash) => {
-    if (cRoutes.has(hash)) return "C";
-    const part = hash.split("/")[0];
-    return routeParts.has(part) ? part : "A";
-  };
-  const initialPart = partOf(readHash());
-  // 상위 Next.js 분석 페이지로 이동한다.
-  function openHost(hash) {
-    const part = partOf(hash);
-    const route = "/protected/" + part.toLowerCase();
-    const suffix = hash === part ? "" : "?reportHash=" + encodeURIComponent(hash);
-    window.parent.location.assign(route + suffix);
-  }
+  const partOf = hash => cRoutes.has(hash) ? "C" : hash.split("/")[0];
+  const readHash = () => { try { return decodeURIComponent(location.hash.slice(1)); } catch { return ""; } };
+  const send = (hash, replace) => window.parent.postMessage({ type: "tw:report-navigation", hash, replace }, location.origin);
   if (window.parent !== window) {
-    // 다른 보고서로 이동할 때 상위 앱 경로를 사용한다.
-    document.addEventListener("click", (event) => {
+    document.addEventListener("click", event => {
       const link = event.target.closest?.("a");
-      if (!link) return;
+      if (!link || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       const href = link.getAttribute("href") || "";
       const part = link.dataset.tgl;
-      if (routeParts.has(part) && part !== initialPart) {
-        event.preventDefault();
-        event.stopImmediatePropagation();
-        openHost(part);
-      } else if (href.startsWith("#") && routeParts.has(href.slice(1)) && href.slice(1) !== initialPart) {
-        event.preventDefault();
-        event.stopImmediatePropagation();
-        openHost(href.slice(1));
+      const current = partOf(readHash());
+      if (parts.has(part) && part !== current) {
+        event.preventDefault(); event.stopImmediatePropagation(); send(part, false);
+      } else if (href.startsWith("#") && parts.has(href.slice(1)) && href.slice(1) !== current) {
+        event.preventDefault(); event.stopImmediatePropagation(); send(href.slice(1), false);
       }
     }, true);
-    window.addEventListener("hashchange", () => {
-      const hash = readHash();
-      if (partOf(hash) !== initialPart) openHost(hash);
-    });
+    window.addEventListener("hashchange", () => send(readHash(), true));
   }
-  // 출처 문서는 대시보드를 벗어나지 않고 열 수 있게 한다.
-  document.addEventListener("click", (event) => {
+  document.addEventListener("click", event => {
     const link = event.target.closest?.("a");
     if (link && /^(https?:|blob:)/i.test(link.getAttribute("href") || "") && !link.target) {
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
+      link.target = "_blank"; link.rel = "noopener noreferrer";
     }
   }, true);
 })();
