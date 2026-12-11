@@ -12,5 +12,3 @@ data/
 
 # 로컬 성능 비교 서버·의존성·화면 증빙 (통합 결과만 별도 보존)
 .performance/
-inspect-report.cjs
-update-navigation.cjs
