@@ -1,4 +1,5 @@
 "use client";
+import { useReportSession } from "./use-report-session";
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
@@ -6,6 +7,7 @@ import { reportDestination, reportHash, reportTitles, type ReportPart } from "@/
 
 // 분석 전용 공유 레이아웃에서 한 문서를 유지한다. HTTP 캐시나 계정 데이터 캐시는 만들지 않는다.
 export function EmbeddedReport() {
+  useReportSession();
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -40,37 +42,6 @@ export function EmbeddedReport() {
   }, [hash]);
 
   useEffect(() => synchronize(), [synchronize]);
-
-  useEffect(() => {
-    let pending: AbortController | null = null;
-    function verifySession() {
-      if (pending || document.hidden) return;
-      const controller = new AbortController();
-      pending = controller;
-      const timer = window.setTimeout(() => controller.abort(), 5000);
-      // 화면을 갱신하지 않고 인증 유효성만 확인한다. 네트워크 장애는 세션 만료와 구별한다.
-      void fetch("/api/auth/session", {
-        cache: "no-store", credentials: "same-origin", signal: controller.signal,
-      }).then((response) => {
-        if (!controller.signal.aborted && response.status === 401) window.location.replace("/auth/login");
-      }).catch(() => {
-        // 오프라인·요청 실패 시 현재 보고서와 입력을 유지한다. 다음 복귀에서 다시 확인한다.
-      }).finally(() => {
-        window.clearTimeout(timer);
-        if (pending === controller) pending = null;
-      });
-    }
-    function onVisibility() { if (!document.hidden) verifySession(); }
-    window.addEventListener("popstate", verifySession);
-    window.addEventListener("focus", verifySession);
-    document.addEventListener("visibilitychange", onVisibility);
-    return () => {
-      pending?.abort();
-      window.removeEventListener("popstate", verifySession);
-      window.removeEventListener("focus", verifySession);
-      document.removeEventListener("visibilitychange", onVisibility);
-    };
-  }, []);
 
   useEffect(() => {
     function onNavigation(event: MessageEvent) {

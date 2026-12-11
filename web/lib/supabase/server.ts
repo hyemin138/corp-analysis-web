@@ -8,13 +8,14 @@ import { cookies } from "next/headers";
 
 // 요청마다 새 클라이언트를 생성한다.
 // 현재 실행 환경에 맞는 Supabase 클라이언트를 생성한다.
-export async function createClient() {
+export async function createClient(transport?: { fetch: typeof fetch; preserveCookies?: () => boolean }) {
   const cookieStore = await cookies();
 
   return createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY!,
     {
+      ...(transport ? { global: { fetch: transport.fetch } } : {}),
       cookies: {
         // 현재 요청의 쿠키를 반환한다.
         getAll() {
@@ -22,6 +23,7 @@ export async function createClient() {
         },
         // 갱신된 쿠키를 반영한다.
         setAll(cookiesToSet) {
+          if (transport?.preserveCookies?.()) return;
           try {
             cookiesToSet.forEach(({ name, value, options }) =>
               cookieStore.set(name, value, options),

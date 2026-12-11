@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { pdfActions } from './report-pdf-script.mjs';
 
 type ReportAssets = { html: string; pdf: Buffer };
 let pending: Promise<ReportAssets> | undefined;
@@ -16,7 +17,7 @@ export function readReportAssets(): Promise<ReportAssets> {
     if (pdf.subarray(0, 5).toString() !== "%PDF-") throw new Error("Invalid report PDF");
     // PDF 링크·다운로드 기능을 보존하고 최초 화면에서 쓰지 않는 바이트만 별도 인증 경로로 옮긴다.
     let html = original.replace(pdfTag, "$1$3").replace(initTag, (_match, open, close) =>
-      open + 'document.querySelectorAll("[data-tgl-report]").forEach(a=>a.href="/api/dashboard-report/pdf");' + close);
+      open + pdfActions + close);
     // C 자료는 모두 같은 응답에 보존하되 A·B·D의 실제 초기화를 먼저 실행한다.
     const dataTag = /<script id="taewoong-offline-data"[^>]*>[\s\S]*?<\/script>/;
     const cCodeTag = /<script id="tgl-code-C"[^>]*>[\s\S]*?<\/script>/;

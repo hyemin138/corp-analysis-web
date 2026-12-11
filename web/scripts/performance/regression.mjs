@@ -92,6 +92,9 @@ const series=(ids)=>ids.map((id,j)=>({id,label:id,unit:id==='KCCI'?'pt':'fixture
   await context.setOffline(false);pass(channel+': offline focus/visibility preserve report and simulation');
   const failSession=route=>route.fulfill({status:500,contentType:'text/html',body:'fixture session failure'});await page.route('**/api/auth/session',failSession);
   for(const event of ['focus','visibilitychange']){
+   // Fault injection needs a fresh verification, rather than the new success/backoff hint.
+   // All original response, state-preservation and no-redirect assertions stay unchanged.
+   await page.evaluate(()=>window.dispatchEvent(new Event('tw:session-change')));
    const response=page.waitForResponse(r=>new URL(r.url()).pathname==='/api/auth/session');await page.evaluate(event=>(event==='focus'?window:document).dispatchEvent(new Event(event)),event);await response;await page.waitForTimeout(80);
    assert.equal(await page.locator('.boost-header').count(),1);assert.equal(await f.evaluate(()=>window.__offlineDocumentId),retained);assert.equal(await f.locator('#d-share').inputValue(),'50');
   }
