@@ -12,7 +12,7 @@ Supabase(PostgreSQL) 데이터베이스 구조와 보안 설정입니다. 아래
 | 4 | `04_views.sql` | 분석 뷰 17개(`security_invoker = true`) |
 | 5 | `05_rls_grants.sql` | RLS 활성화, 정책 37개, 권한 |
 
-Supabase SQL Editor에서 1→5 순서로 실행하면 같은 구조가 만들어집니다. 빈 PostgreSQL 16에 `auth.users`·`auth.uid()` 대용 스텁을 두고 다섯 파일을 순서대로 적용해 테이블 37개, 뷰 17개, 정책 37개가 생성되고 트리거가 `profiles`에 역할을 반영하는 것을 확인했습니다.
+Supabase SQL Editor에서 1→5 순서로 실행하면 같은 구조가 만들어집니다.
 
 ## 웹 서비스에서의 역할
 
