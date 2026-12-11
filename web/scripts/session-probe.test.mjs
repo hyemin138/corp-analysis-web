@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createSessionProbe } from '../lib/auth/session-probe.ts';
 import { safeReturnPath } from '../lib/auth/return-path.ts';
+import { authFailureStatus } from '../lib/auth/failure-status.mjs';
 
 test('concurrent callers share one request and healthy focus bursts use a 30s UX hint', async () => {
  let calls=0,clock=1000,finish;const p=createSessionProbe(()=>{calls++;return new Promise(r=>finish=r)},()=>clock);
@@ -44,4 +45,10 @@ test('a changed server identity/role version is detected without authorizing fro
 test('login return paths are a strict internal allowlist',()=>{
  for(const value of ['https://evil.test','//evil.test','/protected/a?next=https://evil.test','/api/dashboard-report/pdf','/protected/a/../admin','/\\evil','%2f%2fevil',{},null])assert.equal(safeReturnPath(value),'/protected/executive');
  for(const value of ['/protected/a','/protected/b','/protected/c','/protected/d','/protected/executive'])assert.equal(safeReturnPath(value),value);
+});
+test('the first verified identity is compared to the server-rendered identity hint',async()=>{
+ const p=createSessionProbe(async()=>new Response(null,{status:204,headers:{'x-session-version':'new-account'}}));p.seedVersion('old-account');assert.equal((await p.check()).changed,true);
+});
+test('bad JWT403 requires login, true403 stays forbidden, and transient errors stay temporary',()=>{
+ assert.equal(authFailureStatus({status:403,code:'bad_jwt'}),401);assert.equal(authFailureStatus({status:403,code:'session_not_found'}),401);assert.equal(authFailureStatus({status:403,code:'forbidden'}),403);assert.equal(authFailureStatus({status:429}),429);assert.equal(authFailureStatus({status:500}),503);
 });

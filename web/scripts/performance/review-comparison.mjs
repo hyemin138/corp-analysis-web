@@ -4,40 +4,46 @@ import assert from 'node:assert/strict';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 const {chromium}=await import(pathToFileURL(path.resolve('.performance/tools/node_modules/playwright/index.mjs')));
-const versions=[['main',4330],['phase1',4332],['phase2',4333],['review',4331]];
+const versions=[['main',4330],['phase1',4332],['phase2',4333],['review',4331]].filter(x=>!process.env.PERF_VERSION||x[0]===process.env.PERF_VERSION);
 const samples=Number(process.env.PERF_SAMPLES||10);
 const output=process.env.PERF_OUTPUT||'.performance/review-comparison.json';
-const out={environment:{date:new Date().toISOString(),samples,versions,order:'rotated four versions each repeat, sequential',apiFixture:'loopback proxy 150ms; 7 synthetic series; no production requests',authFixture:'loopback Auth protocol',cache:'Cold: CDP disabled+cleared; warm: enabled and explicitly primed, served-from-cache events recorded',readiness:'A actual SVG polygons/circles and two RAFs; CSS end reported separately; transitions add document load and CSS end',react:'React devtools commit callback when production renderer supports it; null means not available, not zero renders',chart:'A uses native SVG, so no separate chart library initialization; injected A script duration is measured separately'},runs:[]};
+const out={environment:{date:new Date().toISOString(),node:process.version,samples,versions,order:'rotated four versions each repeat, sequential',apiFixture:'loopback proxy 150ms; 7 synthetic series; no production requests',authFixture:'loopback Auth protocol',cache:'Cold: CDP disabled+cleared; warm: enabled and explicitly primed, served-from-cache events recorded',readiness:'A observed DOM/SVG readiness plus two RAFs, an automation upper-bound not exact first paint; CSS end reported separately; transitions add document load, CSS end and 100ms canvas draw quiet',react:'React devtools commit callback when production renderer supports it; null means not available, not zero renders',chart:'A uses native SVG, so no separate chart library initialization; injected A script duration is measured separately'},runs:[]};
 function observe(){
  window.__review={data:null,svg:null,boot:[],commits:0,react:false};
- const seen=new Set();
- const mark=(key)=>{if(seen.has(key))return;seen.add(key);requestAnimationFrame(()=>requestAnimationFrame(()=>window.__review[key]=performance.now()))};
- const check=()=>{const a=document.getElementById('tgl-page-A');if(a&&!a.hidden&&document.getElementById('tgl-style-A')?.media==='all'){mark('data');if(a.querySelectorAll('svg polygon').length>=2&&a.querySelectorAll('svg circle').length>=2)mark('svg')}};
- new MutationObserver(check).observe(document,{subtree:true,childList:true,attributes:true});
+ window.__reviewDraws=new WeakMap();
+ for(const name of ['fill','stroke','fillRect','strokeRect','clearRect','drawImage','fillText','strokeText']){const fn=CanvasRenderingContext2D.prototype[name];CanvasRenderingContext2D.prototype[name]=function(...args){window.__reviewDraws.set(this.canvas,performance.now());return fn.apply(this,args)}}
  const append=Node.prototype.appendChild;Node.prototype.appendChild=function(node){const start=performance.now();const result=append.call(this,node);if(node.nodeName==='SCRIPT'&&node.textContent.length>1000)window.__review.boot.push({bytes:node.textContent.length,ms:performance.now()-start});return result};
  window.__REACT_DEVTOOLS_GLOBAL_HOOK__={supportsFiber:true,renderers:new Map(),inject(){window.__review.react=true;return 1},onCommitFiberRoot(){window.__review.commits++},onCommitFiberUnmount(){},onPostCommitFiberRoot(){}};
 }
 async function frameFor(p){await p.waitForSelector('iframe');for(let i=0;i<200;i++){const f=p.frames().find(f=>f.url().includes('/api/dashboard-report'));if(f)return f;await p.waitForTimeout(10)}throw Error('Missing report frame')}
 async function aReady(p,start){
- const f=await frameFor(p);await f.waitForFunction(()=>window.__review?.svg!==null&&window.__review?.svg!==undefined);
+ const f=await frameFor(p);
+ let dataMs,svgMs;
+ try {
+  await f.waitForFunction(()=>{const a=document.getElementById('tgl-page-A');return a&&!a.hidden&&document.getElementById('tgl-style-A')?.media==='all'});
+  await f.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));dataMs=Date.now()-start;
+  await f.waitForFunction(()=>document.querySelectorAll('#tgl-page-A svg polygon').length>=2&&document.querySelectorAll('#tgl-page-A svg circle').length>=2);
+  await f.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));svgMs=Date.now()-start;
+ }
+ catch(error){fs.writeFileSync(output+'.diagnostic.json',JSON.stringify({url:p.url(),frame:f.url(),state:await f.evaluate(()=>({ready:window.__review,A:!!document.getElementById('tgl-page-A'),hidden:document.getElementById('tgl-page-A')?.hidden,media:document.getElementById('tgl-style-A')?.media,polygons:document.querySelectorAll('#tgl-page-A svg polygon').length,circles:document.querySelectorAll('#tgl-page-A svg circle').length,status:document.readyState}))},null,2));throw error;}
  const points=await f.evaluate(()=>({origin:performance.timeOrigin,...window.__review}));
  await f.waitForFunction(()=>!document.getElementById('tgl-page-A').getAnimations({subtree:true}).some(x=>x.playState==='running'));
  const steadyMs=Date.now()-start;await f.waitForLoadState('load');
  const nav=await f.evaluate(()=>{const n=performance.getEntriesByType('navigation')[0];return{ttfb:n.responseStart-n.requestStart,download:n.responseEnd-n.responseStart}});
- return {f,dataMs:points.origin+points.data-start,svgMs:points.origin+points.svg-start,steadyMs,loadMs:Date.now()-start,boot:points.boot,nav};
+ return {f,dataMs,svgMs,steadyMs,loadMs:Date.now()-start,boot:points.boot,nav};
 }
 async function partReady(p,part){
  const f=await frameFor(p);await f.waitForLoadState('load');await f.waitForSelector('#tgl-page-'+part+':not([hidden])');
  if(part==='C')await f.waitForSelector('#root canvas');
  await f.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
- await f.waitForFunction(k=>!document.getElementById('tgl-page-'+k).getAnimations({subtree:true}).some(a=>a.playState==='running'),part);
+ await f.waitForFunction(k=>{const s=document.getElementById('tgl-page-'+k);return !s.getAnimations({subtree:true}).some(a=>a.playState==='running')&&[...s.querySelectorAll('canvas')].filter(c=>c.getBoundingClientRect().width&&c.getBoundingClientRect().height).every(c=>performance.now()-(window.__reviewDraws?.get(c)||0)>100)},part);
  return f;
 }
 const cpu=async c=>Object.fromEntries((await c.send('Performance.getMetrics')).metrics.map(x=>[x.name,x.value]));
 const browser=await chromium.launch({channel:'chrome',headless:true});out.environment.chrome=browser.version();
 try{
-for(const profile of ['loopback','12Mbps-40ms'])for(let repeat=0;repeat<samples;repeat++)for(let slot=0;slot<4;slot++){
- const [version,port]=versions[(repeat+slot)%4],base='http://127.0.0.1:'+port;
+for(const profile of (process.env.PERF_PROFILE?[process.env.PERF_PROFILE]:['loopback','12Mbps-40ms']))for(let repeat=0;repeat<samples;repeat++)for(let slot=0;slot<versions.length;slot++){
+ const [version,port]=versions[(repeat+slot)%versions.length],base='http://127.0.0.1:'+port;
  const ctx=await browser.newContext({viewport:{width:1600,height:900}});await ctx.addInitScript(observe);
  const p=await ctx.newPage();const errors=[];p.on('pageerror',e=>errors.push(e.message));
  const cdp=await ctx.newCDPSession(p);await cdp.send('Network.enable');await cdp.send('Performance.enable');

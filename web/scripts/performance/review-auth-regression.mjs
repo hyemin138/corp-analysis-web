@@ -32,6 +32,12 @@ for(const channel of ['chrome','msedge']){
   await ctx.addCookies([{...authCookie,value:'base64-'+Buffer.from(JSON.stringify(savedSession)).toString('base64url')}]);
   await control('/fixture/auth-failure?status=429&retryAfter=2');assert.equal((await ctx.request.get(base+'/api/dashboard-report/pdf')).status(),429);assert.ok((await ctx.cookies()).some(x=>x.name===authCookie.name));
   await control('/fixture/auth-failure?status=0');assert.equal((await ctx.request.get(base+'/api/dashboard-report/pdf')).status(),200);pass(channel,'expired refresh429 preserves cookies and recovers to authorized PDF');
+  for(const failure of ['500','delay']){
+   const fresh=(await ctx.cookies()).find(x=>x.name===authCookie.name);const session=JSON.parse(Buffer.from(fresh.value.slice(7),'base64url'));session.expires_at=Math.floor(Date.now()/1000)-10;
+   await ctx.addCookies([{...fresh,value:'base64-'+Buffer.from(JSON.stringify(session)).toString('base64url')}]);
+   await control(failure==='500'?'/fixture/auth-failure?status=500':'/fixture/auth-delay?ms=8000');const before=await control('/counts');const started=Date.now();const failed=await ctx.request.get(base+'/api/auth/session',{timeout:12000});const elapsed=Date.now()-started;const after=await control('/counts');assert.equal(failed.status(),503);assert.ok(elapsed<7000);assert.ok((after['POST /auth/v1/token']||0)-(before['POST /auth/v1/token']||0)<=1);assert.ok((await ctx.cookies()).some(x=>x.name===authCookie.name));
+   await control('/fixture/auth-failure?status=0');await control('/fixture/auth-delay?ms=0');assert.equal((await ctx.request.get(base+'/api/dashboard-report/pdf')).status(),200);pass(channel,'expired refresh '+failure+' bounded to one upstream attempt and request deadline');
+  }
   await p.route('**/api/dashboard-report/pdf',r=>r.fulfill({status:401,contentType:'application/json',body:'{"error":"AUTH_REQUIRED"}'}));
   await download.click();await f.getByRole('alert').filter({hasText:'다시 로그인'}).waitFor();assert.equal(await f.locator('#tw-pdf-error a').getAttribute('href'),'/auth/login?next=/protected/a');pass(channel,'download401 is an accessible re-login notice, not a fake PDF');
   await p.unroute('**/api/dashboard-report/pdf');
@@ -52,9 +58,11 @@ for(const channel of ['chrome','msedge']){
   await ctx.clearCookies();const expired=await ctx.newPage();await expired.goto(base+'/api/dashboard-report/pdf');await expired.getByRole('heading',{name:'PDF 접근 안내'}).waitFor();assert.ok((await expired.locator('body').innerText()).includes('다시 로그인'));pass(channel,'expired PDF new tab explains401');
   await expired.getByRole('link',{name:'다시 로그인하고 보고서로 돌아가기'}).click();await expired.locator('[name=email]').fill('user@fixture.local');await expired.locator('[name=password]').fill('FixtureOnly123!');await expired.locator('button[type=submit]').click();await expired.waitForURL('**/protected/a');await expired.waitForSelector('iframe');const reopened=await reportFrame(expired);await reopened.waitForLoadState('load');await reopened.waitForSelector('#tgl-page-A:not([hidden])');assert.equal((await ctx.request.get(base+'/api/dashboard-report/pdf')).status(),200);pass(channel,'re-login returns to the allowlisted report and PDF works');await expired.close();
   await p.goto(base+'/auth/login?next=https://evil.example');await p.locator('[name=email]').fill('user@fixture.local');await p.locator('[name=password]').fill('FixtureOnly123!');await p.locator('button[type=submit]').click();await p.waitForURL('**/protected/executive');pass(channel,'untrusted login return URL cannot redirect externally');
-  await report(p);await p.evaluate(()=>window.dispatchEvent(new Event('focus')));await p.waitForTimeout(200);
+  await report(p);
   await control('/fixture/role?role=admin');await p.evaluate(()=>{window.dispatchEvent(new Event('tw:supabase-auth'));window.dispatchEvent(new Event('focus'))});await p.locator('.boost-account-id').filter({hasText:'관리자'}).waitFor();pass(channel,'server-verified role change invalidates hint and refreshes shell');
   await control('/fixture/role');
+  await p.evaluate(()=>{window.dispatchEvent(new Event('tw:supabase-auth'));window.dispatchEvent(new Event('focus'))});await p.locator('.boost-account-id').filter({hasText:'사용자'}).waitFor();
+  let forbidden=0;await p.route('**/api/auth/session',r=>{forbidden++;return r.fulfill({status:403})});await p.evaluate(()=>window.dispatchEvent(new Event('tw:session-change')));for(let i=0;i<6;i++){await p.evaluate(()=>window.dispatchEvent(new Event('focus')));await p.waitForTimeout(100)}assert.equal(forbidden,1);await p.unroute('**/api/auth/session');pass(channel,'403 refresh happens once without resetting the no-retry gate');
  }finally{await control('/fixture/auth-failure?status=0');await control('/fixture/auth-delay?ms=0');await control('/fixture/role');await b.close();}
 }
 assert.equal(out.errors.length,0);fs.writeFileSync('.performance/review-auth-regression.json',JSON.stringify(out,null,2));console.log('REVIEW_AUTH_COMPLETE',out.checks.length);

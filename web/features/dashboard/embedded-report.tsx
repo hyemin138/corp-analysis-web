@@ -6,8 +6,8 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { reportDestination, reportHash, reportTitles, type ReportPart } from "@/lib/report-navigation";
 
 // 분석 전용 공유 레이아웃에서 한 문서를 유지한다. HTTP 캐시나 계정 데이터 캐시는 만들지 않는다.
-export function EmbeddedReport() {
-  useReportSession();
+export function EmbeddedReport({ initialVersion }: { initialVersion: string }) {
+  useReportSession(initialVersion);
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const router = useRouter();

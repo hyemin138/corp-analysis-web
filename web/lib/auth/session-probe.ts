@@ -53,7 +53,7 @@ export function createSessionProbe(fetcher: typeof fetch = fetch, now = Date.now
     })();
     return pending;
   }
-  return { check, invalidate };
+  return { check, invalidate, seedVersion: (value: string) => { version = value; } };
 }
 export const sessionProbe = createSessionProbe();
 export function notifySessionChange() {

@@ -3,10 +3,12 @@ import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { sessionProbe } from '@/lib/auth/session-probe';
 
-export function useReportSession() {
+export function useReportSession(initialVersion: string) {
   const router = useRouter();
   useEffect(() => {
     let disposed = false;
+    let forbiddenRefreshed = false;
+    sessionProbe.seedVersion(initialVersion);
     let sdkChannel: BroadcastChannel | undefined;
     const credentials = () => document.cookie.split(';').map(x => x.trim()).filter(x => /^sb-[\w-]+-auth-token(?:\.\d+)?=/.test(x)).sort().join(';');
     let credentialSnapshot = credentials(); // Ephemeral browser-only equality check; never logged or used for authorization.
@@ -16,7 +18,8 @@ export function useReportSession() {
       void sessionProbe.check({ force, visible: !document.hidden }).then(result => {
         if (disposed) return;
         if (result.status === 401) window.location.replace('/auth/login');
-        else if (result.status === 403 || result.changed) { sessionProbe.invalidate(); router.refresh(); }
+        else if (result.status === 403) { if (!forbiddenRefreshed) { forbiddenRefreshed = true; router.refresh(); } }
+        else if (result.changed) router.refresh();
       });
     };
     const focus = () => verify();
@@ -52,5 +55,5 @@ export function useReportSession() {
       document.removeEventListener('visibilitychange', visibility); document.removeEventListener('submit', submit, true);
       window.removeEventListener('tw:session-change', invalidate);
     };
-  }, [router]);
+  }, [router, initialVersion]);
 }
