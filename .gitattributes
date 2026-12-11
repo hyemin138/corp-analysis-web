@@ -1,0 +1,4 @@
+# C reproducibility digests use LF across platforms.
+research/** text eol=lf
+analysis/c_external/** text eol=lf
+preprocessing/c_external/** text eol=lf

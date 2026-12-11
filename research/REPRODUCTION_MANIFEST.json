@@ -1,0 +1,706 @@
+{
+  "schema": "research-reproduction-metadata-v1",
+  "scope": "C external market only; hashes and file identifiers, no source values",
+  "inputs": [
+    {
+      "area": "c",
+      "path": "forecast/RESEARCH_DESIGN.md",
+      "bytes": 6066,
+      "sha256": "38fcecb6f227c6183d5172cc4052e88ebd6063dfbd388d056e895894874e91b4",
+      "lock_only": false,
+      "generated_by": null
+    },
+    {
+      "area": "c",
+      "path": "forecast/audit/design_lock.json",
+      "bytes": 3800,
+      "sha256": "ac7141bdde8e70bf96e59eca0318e638458bb0009fb8d62377a6574c90e4628d",
+      "lock_only": true,
+      "generated_by": null
+    },
+    {
+      "area": "c",
+      "path": "forecast/audit/implementation_amendment.json",
+      "bytes": 392,
+      "sha256": "87ee498aaa3cbec6ca491bf84696d5ea3471662deb202ce96b18d0d56eb632ee",
+      "lock_only": true,
+      "generated_by": null
+    },
+    {
+      "area": "c",
+      "path": "forecast/inputs/INPUT_MANIFEST.json",
+      "bytes": 4660,
+      "sha256": "497eb6cbe7784bbf803050bb58078e072d88f19141927ef6e84020a1d3c6fae3",
+      "lock_only": true,
+      "generated_by": null
+    },
+    {
+      "area": "c",
+      "path": "forecast/inputs/brent_daily.csv",
+      "bytes": 143066,
+      "sha256": "e48edf97e77244a4ad1d57865bbe6e2e879522953b071b7f5d99794942a3521c",
+      "lock_only": false,
+      "generated_by": null
+    },
+    {
+      "area": "c",
+      "path": "forecast/inputs/forecast_features.csv",
+      "bytes": 130950,
+      "sha256": "8e7326e7f89fe02e69d1fc9129fc5ccc3050ae4cc29b52e8115c5d58cdecd0a2",
+      "lock_only": false,
+      "generated_by": "c-features"
+    },
+    {
+      "area": "c",
+      "path": "forecast/inputs/forecast_features_lag8.csv",
+      "bytes": 130944,
+      "sha256": "f6811731e4c385b22e4c9acfb4f47302bf298a89db9bcacd0fb7dc4cb9a77c0e",
+      "lock_only": false,
+      "generated_by": "c-features"
+    },
+    {
+      "area": "c",
+      "path": "forecast/inputs/fx_daily.csv",
+      "bytes": 141887,
+      "sha256": "8b51821f51bfe94abf42e178d2b65fc84fe3d26897e9f38f09bdb8d699f2baa6",
+      "lock_only": false,
+      "generated_by": null
+    },
+    {
+      "area": "c",
+      "path": "forecast/inputs/kcci_original.xls",
+      "bytes": 47616,
+      "sha256": "f62e32f689481050c14e7b013a4e0f7e7f72e45dad8d09fa4a8b445e2dd57ef4",
+      "lock_only": true,
+      "generated_by": null
+    },
+    {
+      "area": "c",
+      "path": "forecast/inputs/legacy_all_predictions.csv",
+      "bytes": 1326407,
+      "sha256": "488dd3ae71fce3777a4d048936b34572993fa5e6edf63e4f9b73a39060ed8b93",
+      "lock_only": true,
+      "generated_by": null
+    },
+    {
+      "area": "c",
+      "path": "forecast/inputs/legacy_engine.py",
+      "bytes": 12806,
+      "sha256": "953cd2ca69e3cb06e7ddd84b9265a2c8cfa3af5e4651e14c6c95180e3a478d33",
+      "lock_only": true,
+      "generated_by": null
+    },
+    {
+      "area": "c",
+      "path": "forecast/inputs/legacy_inference.py",
+      "bytes": 3040,
+      "sha256": "1ec437819321e2b35ee71ea772f43386f6150e99e6c611995119e332c2f6ce4a",
+      "lock_only": true,
+      "generated_by": null
+    },
+    {
+      "area": "c",
+      "path": "forecast/inputs/legacy_master.csv",
+      "bytes": 142549,
+      "sha256": "26ca5232b30baa6b0a9f45b7d5c606b21b81ef0761cfd616932b2a900a6a9de9",
+      "lock_only": true,
+      "generated_by": null
+    },
+    {
+      "area": "c",
+      "path": "forecast/inputs/legacy_metrics.csv",
+      "bytes": 7621,
+      "sha256": "1510d3ed016d34129213c4a35b4f71b668ff8edc2afc74d5e497359669a23d14",
+      "lock_only": true,
+      "generated_by": null
+    },
+    {
+      "area": "c",
+      "path": "forecast/inputs/legacy_official_spec.json",
+      "bytes": 5551,
+      "sha256": "bdac1ac5800d357afc66599b41c6bd40d4e0603d1de186a8e8daa5f2c4f56427",
+      "lock_only": true,
+      "generated_by": null
+    },
+    {
+      "area": "c",
+      "path": "forecast/inputs/legacy_route_predictions.csv",
+      "bytes": 1054797,
+      "sha256": "81dd84e6f4b3bb7f7383954f8ec0e12f78b94eaf8d16650734d62114f29d85e7",
+      "lock_only": true,
+      "generated_by": null
+    },
+    {
+      "area": "c",
+      "path": "forecast/inputs/official_master72.csv",
+      "bytes": 192212,
+      "sha256": "8d85a21a3e891c9c1580b1b5a80053707ebe4fa88dde6ab75996ef34d99bae9f",
+      "lock_only": true,
+      "generated_by": null
+    },
+    {
+      "area": "c",
+      "path": "forecast/inputs/routes.csv",
+      "bytes": 15879,
+      "sha256": "72f987b6c1996bc2bb94552802e84f1ef2c1c6cf2b168db1b7de9e7e7da52361",
+      "lock_only": false,
+      "generated_by": null
+    },
+    {
+      "area": "c",
+      "path": "forecast/inputs/v4_information_lookup.json",
+      "bytes": 2221486,
+      "sha256": "1bd196a42d3020c3ab4820e1afbcde41f7144ce94f21310a84b4ddd2318c5f5e",
+      "lock_only": false,
+      "generated_by": null
+    },
+    {
+      "area": "c",
+      "path": "forecast/inputs/v4_market_states.csv",
+      "bytes": 477752,
+      "sha256": "3eb6dfbbe2b8b245bb0792ab82c9115da41143d87fb242ffd842fe1b6dbb6565",
+      "lock_only": true,
+      "generated_by": null
+    },
+    {
+      "area": "c",
+      "path": "forecast/inputs/v4_observation_lookup.json",
+      "bytes": 3592593,
+      "sha256": "259a9c8eb8f1692dbaa40c7fea170d5bf0f767a9113fb30db705462a792b6178",
+      "lock_only": true,
+      "generated_by": null
+    },
+    {
+      "area": "c",
+      "path": "forecast/inputs/v4_thresholds.json",
+      "bytes": 1521,
+      "sha256": "5d6e82a06abd23e569636beea43f8c81b4e07ca673809355a60816b473e7687b",
+      "lock_only": true,
+      "generated_by": null
+    },
+    {
+      "area": "c",
+      "path": "forecast/inputs/weekly_indices.csv",
+      "bytes": 206455,
+      "sha256": "06f6b2e0c9991cac21099adc759f0df7b5ef3a4951f5afd98142f0467189baea",
+      "lock_only": false,
+      "generated_by": null
+    },
+    {
+      "area": "c",
+      "path": "regime/inputs/joined_features.csv",
+      "bytes": 270585,
+      "sha256": "9ff82ebc7ce9e028b798c524a426c48dcd7d7ea41011e56692accbafb24d8f4c",
+      "lock_only": false,
+      "generated_by": "c-preprocess"
+    },
+    {
+      "area": "c",
+      "path": "regime/inputs/kcci_canonical.csv",
+      "bytes": 34013,
+      "sha256": "2949c75ac2cfbbddc51ff60f8adeaebf490e457ff94fb7dc52cb122a5c90c8a7",
+      "lock_only": false,
+      "generated_by": null
+    },
+    {
+      "area": "c",
+      "path": "regime/inputs/kcci_original.xls",
+      "bytes": 47616,
+      "sha256": "f62e32f689481050c14e7b013a4e0f7e7f72e45dad8d09fa4a8b445e2dd57ef4",
+      "lock_only": false,
+      "generated_by": null
+    },
+    {
+      "area": "c",
+      "path": "regime/inputs/native_time_series.csv",
+      "bytes": 352352,
+      "sha256": "9468f60f22ad2f5c9262800781df4baefca4a01f902d43f029992bf8b8766ebf",
+      "lock_only": false,
+      "generated_by": "c-preprocess"
+    },
+    {
+      "area": "c",
+      "path": "regime/inputs/portwatch_canonical.csv",
+      "bytes": 1230189,
+      "sha256": "69839d6b4ca3aeee0fcfbff7a19ced4e8837ab2564ecd43eb276796cc73c1b72",
+      "lock_only": false,
+      "generated_by": null
+    },
+    {
+      "area": "c",
+      "path": "regime/inputs/portwatch_raw_records.csv",
+      "bytes": 1147761,
+      "sha256": "aef898180bc78ed58feeb7d3be28627cc35b660f73cb3f89678c7c0a1ed3160e",
+      "lock_only": false,
+      "generated_by": null
+    },
+    {
+      "area": "c",
+      "path": "regime/inputs/raw/국가물류통합정보센터_국외해상운임지수_261120 (1).xls",
+      "bytes": 28672,
+      "sha256": "040e40974b24d6ecb9a9ac428c46ae48df4d7e4be0e2ec5cfd3e235d1ac342dd",
+      "lock_only": false,
+      "generated_by": null
+    },
+    {
+      "area": "c",
+      "path": "regime/inputs/raw/국가물류통합정보센터_국외해상운임지수_261120(2).xls",
+      "bytes": 19968,
+      "sha256": "c97532ded4805a8f30c69d2c3917972947ecd5970ff7b350c4de3169e765c445",
+      "lock_only": false,
+      "generated_by": null
+    },
+    {
+      "area": "c",
+      "path": "regime/inputs/raw/국가물류통합정보센터_국외해상운임지수_261120.xls",
+      "bytes": 27136,
+      "sha256": "d511c5d35088d6aaf5c0c33dbc6549a2256998313567dfc3bc2b82fdf51eec0e",
+      "lock_only": false,
+      "generated_by": null
+    },
+    {
+      "area": "c",
+      "path": "regime/inputs/selected_cases.csv",
+      "bytes": 734,
+      "sha256": "100588c29179a8ef3039cc482defff804a3e9f822d1fdd3ff3e284757b7bcd6a",
+      "lock_only": false,
+      "generated_by": null
+    },
+    {
+      "area": "c",
+      "path": "regime/inputs/weekly_indices.csv",
+      "bytes": 206455,
+      "sha256": "06f6b2e0c9991cac21099adc759f0df7b5ef3a4951f5afd98142f0467189baea",
+      "lock_only": false,
+      "generated_by": "c-preprocess"
+    }
+  ],
+  "comparisons": [
+    {
+      "area": "c",
+      "output": "regime/analysis/alignment_comparison.csv",
+      "reference_source": "taewoong_c_regime_v4/analysis/alignment_comparison.csv",
+      "reference_sha256": "a37178d0a25c8d3d6785a8edb75ecfc404c17a4df46e6fd279cd8114bc92a37d",
+      "rows": 4,
+      "ignored_reference_columns": [],
+      "allowed_extra_columns": []
+    },
+    {
+      "area": "c",
+      "output": "regime/analysis/date_alignment.csv",
+      "reference_source": "taewoong_c_regime_v4/analysis/date_alignment.csv",
+      "reference_sha256": "2df70c861b121a16734181e5be60d2a7550282578e10dc8843d3f4aa8a3d525f",
+      "rows": 1206,
+      "ignored_reference_columns": [],
+      "allowed_extra_columns": []
+    },
+    {
+      "area": "c",
+      "output": "regime/analysis/flow_added_value.csv",
+      "reference_source": "taewoong_c_regime_v4/analysis/flow_added_value.csv",
+      "reference_sha256": "9a9682abb61f583c9ae1ad3fc48422bd9ba7a58f4e77619403e527c0e5c7a970",
+      "rows": 19,
+      "ignored_reference_columns": [],
+      "allowed_extra_columns": []
+    },
+    {
+      "area": "c",
+      "output": "regime/analysis/independent_checks.csv",
+      "reference_source": "taewoong_c_regime_v4/analysis/independent_checks.csv",
+      "reference_sha256": "1092a18539cf6ae29e8540544593e161e4104c550732d07e204f0233ba2d8d07",
+      "rows": 12,
+      "ignored_reference_columns": [],
+      "allowed_extra_columns": []
+    },
+    {
+      "area": "c",
+      "output": "regime/analysis/joint27_counts.csv",
+      "reference_source": "taewoong_c_regime_v4/analysis/joint27_counts.csv",
+      "reference_sha256": "9f5bb8bbbaa4a5047113f768af33112d03705a67a47561501d46a54eda804b6e",
+      "rows": 27,
+      "ignored_reference_columns": [],
+      "allowed_extra_columns": []
+    },
+    {
+      "area": "c",
+      "output": "regime/analysis/legacy_cases.csv",
+      "reference_source": "taewoong_c_regime_v4/analysis/legacy_cases.csv",
+      "reference_sha256": "62baa2e7a1f6253980987c70d5de478ab6c6bbbab9727e51cc03e03c44a06852",
+      "rows": 12,
+      "ignored_reference_columns": [],
+      "allowed_extra_columns": []
+    },
+    {
+      "area": "c",
+      "output": "regime/analysis/market_states.csv",
+      "reference_source": "taewoong_c_regime_v4/analysis/market_states.csv",
+      "reference_sha256": "3eb6dfbbe2b8b245bb0792ab82c9115da41143d87fb242ffd842fe1b6dbb6565",
+      "rows": 201,
+      "ignored_reference_columns": [
+        "rule_regime",
+        "C-BASE_kmeans_k2",
+        "C-BASE_kmeans_k3",
+        "C-BASE_kmeans_k4",
+        "C-BASE_ward_k2",
+        "C-BASE_ward_k3",
+        "C-BASE_ward_k4",
+        "C-FLOW_kmeans_k2",
+        "C-FLOW_kmeans_k3",
+        "C-FLOW_kmeans_k4",
+        "C-FLOW_ward_k2",
+        "C-FLOW_ward_k3",
+        "C-FLOW_ward_k4",
+        "legacy_rule",
+        "exploratory_cluster",
+        "exploratory_name",
+        "beyond_global_q95",
+        "beyond_global_max",
+        "beyond_cluster_q95",
+        "beyond_cluster_max",
+        "boundary_margin_lt10pct",
+        "cluster_q95_small_n_warning",
+        "exploratory_model"
+      ],
+      "allowed_extra_columns": []
+    },
+    {
+      "area": "c",
+      "output": "regime/analysis/observation_intervals.csv",
+      "reference_source": "taewoong_c_regime_v4/analysis/observation_intervals.csv",
+      "reference_sha256": "4453b97313f27d0b2683ebb7cc77da64267e64c982b1a926d6b0d44809cfe0e5",
+      "rows": 201,
+      "ignored_reference_columns": [],
+      "allowed_extra_columns": []
+    },
+    {
+      "area": "c",
+      "output": "regime/analysis/runs.csv",
+      "reference_source": "taewoong_c_regime_v4/analysis/runs.csv",
+      "reference_sha256": "3d5bf8667fb379a2cc756cc7c91c38cb01b89a49440994ba7dbd367f00bf24ed",
+      "rows": 62,
+      "ignored_reference_columns": [],
+      "allowed_extra_columns": []
+    },
+    {
+      "area": "c",
+      "output": "regime/analysis/runs_2026.csv",
+      "reference_source": "taewoong_c_regime_v4/analysis/runs_2026.csv",
+      "reference_sha256": "8edcf4658ae60691b9e906b83976f108b89fb122c45fa2fe7ccedd118b35781f",
+      "rows": 14,
+      "ignored_reference_columns": [],
+      "allowed_extra_columns": []
+    },
+    {
+      "area": "c",
+      "output": "regime/analysis/runs_all.csv",
+      "reference_source": "taewoong_c_regime_v4/analysis/runs_all.csv",
+      "reference_sha256": "506f042e465306953306969b1c0eee4cc9d66824e42820bef8147118e3252f7e",
+      "rows": 62,
+      "ignored_reference_columns": [],
+      "allowed_extra_columns": []
+    },
+    {
+      "area": "c",
+      "output": "regime/analysis/runs_development.csv",
+      "reference_source": "taewoong_c_regime_v4/analysis/runs_development.csv",
+      "reference_sha256": "a92a69eb2dc57aae3b399d9faf7918b065039265f6c7dadb459f7b4d0115dbda",
+      "rows": 48,
+      "ignored_reference_columns": [],
+      "allowed_extra_columns": []
+    },
+    {
+      "area": "c",
+      "output": "regime/analysis/sensitivity.csv",
+      "reference_source": "taewoong_c_regime_v4/analysis/sensitivity.csv",
+      "reference_sha256": "e30b2f2d9b1e2ff2654c78a2210eeaae86381dcc5dd13219a70b686803b45082",
+      "rows": 7,
+      "ignored_reference_columns": [],
+      "allowed_extra_columns": []
+    },
+    {
+      "area": "c",
+      "output": "regime/analysis/state_counts.csv",
+      "reference_source": "taewoong_c_regime_v4/analysis/state_counts.csv",
+      "reference_sha256": "477c904d3dca24c05cdafcc43c25a3974df57d63f25d49f7cc75a7c4fc66f1ee",
+      "rows": 54,
+      "ignored_reference_columns": [],
+      "allowed_extra_columns": []
+    },
+    {
+      "area": "c",
+      "output": "regime/analysis/state_profiles.csv",
+      "reference_source": "taewoong_c_regime_v4/analysis/state_profiles.csv",
+      "reference_sha256": "530e4dfeddef0036fc625b34db4fc076a220496c2c1edcf60ecbda8ee3bc3f57",
+      "rows": 552,
+      "ignored_reference_columns": [],
+      "allowed_extra_columns": []
+    },
+    {
+      "area": "c",
+      "output": "regime/analysis/state_support.csv",
+      "reference_source": "taewoong_c_regime_v4/analysis/state_support.csv",
+      "reference_sha256": "ccb60141cc1a677011b73057c580cb7f4688d74578d875ec0dd4243727c77453",
+      "rows": 9,
+      "ignored_reference_columns": [],
+      "allowed_extra_columns": []
+    },
+    {
+      "area": "c",
+      "output": "regime/analysis/transitions.csv",
+      "reference_source": "taewoong_c_regime_v4/analysis/transitions.csv",
+      "reference_sha256": "9818f87b652c721287d3ebc38c2cfbdc742d13313553c5fc866994450bc58201",
+      "rows": 53,
+      "ignored_reference_columns": [],
+      "allowed_extra_columns": []
+    },
+    {
+      "area": "c",
+      "output": "regime/analysis/transition_beforeafter.csv",
+      "reference_source": "taewoong_c_regime_v4/analysis/transition_beforeafter.csv",
+      "reference_sha256": "a2ae9edeabd8114b20227b17b1416f0835a262e91a6e07d3723c21180a2da2b8",
+      "rows": 1219,
+      "ignored_reference_columns": [],
+      "allowed_extra_columns": []
+    },
+    {
+      "area": "c",
+      "output": "regime/analysis/transition_candidates.csv",
+      "reference_source": "taewoong_c_regime_v4/analysis/transition_candidates.csv",
+      "reference_sha256": "1b84d385f1c93312276fc6964699a13452d4d1244282eeba2e69d92ee61459d8",
+      "rows": 53,
+      "ignored_reference_columns": [],
+      "allowed_extra_columns": []
+    },
+    {
+      "area": "c",
+      "output": "regime/analysis/transition_matrix.csv",
+      "reference_source": "taewoong_c_regime_v4/analysis/transition_matrix.csv",
+      "reference_sha256": "99d6ee93ca3996718eab90570d479061dedc5c1850f6d6489e7b0373411b16d3",
+      "rows": 76,
+      "ignored_reference_columns": [],
+      "allowed_extra_columns": []
+    },
+    {
+      "area": "c",
+      "output": "forecast/results/asof_fixed_train_metrics.csv",
+      "reference_source": "taewoong_c_forecast_v5/results/asof_fixed_train_metrics.csv",
+      "reference_sha256": "a8753a12175a98bc45fe8d3761eac7a4c4af93a5f9a7f229a56082f9a5dcb31f",
+      "rows": 6,
+      "ignored_reference_columns": [],
+      "allowed_extra_columns": []
+    },
+    {
+      "area": "c",
+      "output": "forecast/results/asof_fixed_train_rows.csv",
+      "reference_source": "taewoong_c_forecast_v5/results/asof_fixed_train_rows.csv",
+      "reference_sha256": "0c951149cd9baf34a654dc7e1e06b3de3bad3937a5b3e9371b8f94abf9572439",
+      "rows": 462,
+      "ignored_reference_columns": [],
+      "allowed_extra_columns": []
+    },
+    {
+      "area": "c",
+      "output": "forecast/results/asof_lag8_predictions.csv",
+      "reference_source": "taewoong_c_forecast_v5/results/asof_lag8_predictions.csv",
+      "reference_sha256": "5f0f049e769f26d72b01adb9b45c0de687ca06fc2c6cf123d6a9dc45a7da9c8f",
+      "rows": 462,
+      "ignored_reference_columns": [],
+      "allowed_extra_columns": []
+    },
+    {
+      "area": "c",
+      "output": "forecast/results/asof_sensitivity_metrics.csv",
+      "reference_source": "taewoong_c_forecast_v5/results/asof_sensitivity_metrics.csv",
+      "reference_sha256": "558b5e7457cb5ccbe8dad05206904f38a186649e29601f523c5d8c502289e131",
+      "rows": 6,
+      "ignored_reference_columns": [],
+      "allowed_extra_columns": []
+    },
+    {
+      "area": "c",
+      "output": "forecast/results/brent_sign_vs_magnitude.csv",
+      "reference_source": "taewoong_c_forecast_v5/results/brent_sign_vs_magnitude.csv",
+      "reference_sha256": "781a75ef4c9541a4aa7691b767e2e270f092ee58fe9cba96f4ac9fef351e02e6",
+      "rows": 80,
+      "ignored_reference_columns": [],
+      "allowed_extra_columns": []
+    },
+    {
+      "area": "c",
+      "output": "forecast/results/brent_sign_vs_magnitude_summary.csv",
+      "reference_source": "taewoong_c_forecast_v5/results/brent_sign_vs_magnitude_summary.csv",
+      "reference_sha256": "7ceacf1a701e4fa9aef09959b8f88f2d94904f6883c690132a58cd087223d33c",
+      "rows": 4,
+      "ignored_reference_columns": [],
+      "allowed_extra_columns": []
+    },
+    {
+      "area": "c",
+      "output": "forecast/results/development_tuning_rows.csv",
+      "reference_source": "taewoong_c_forecast_v5/results/development_tuning_rows.csv",
+      "reference_sha256": "eb751607d7fd8b7fcdc69b06da96f5f8a609e18ce7ec9f4165520d041c10e605",
+      "rows": 48,
+      "ignored_reference_columns": [],
+      "allowed_extra_columns": []
+    },
+    {
+      "area": "c",
+      "output": "forecast/results/development_tuning_scores.csv",
+      "reference_source": "taewoong_c_forecast_v5/results/development_tuning_scores.csv",
+      "reference_sha256": "31b0acfca5b9c369cdecfd4dce1cc67ce63d2419d72a69f7a1c4eeee98af5c8c",
+      "rows": 6,
+      "ignored_reference_columns": [],
+      "allowed_extra_columns": []
+    },
+    {
+      "area": "c",
+      "output": "forecast/results/direction_intervals.csv",
+      "reference_source": "taewoong_c_forecast_v5/results/direction_intervals.csv",
+      "reference_sha256": "03e5ea2c804b1d9ee940af06bb3eb950e8bf6f7ec3aca6198babced7bdfa179a",
+      "rows": 11,
+      "ignored_reference_columns": [],
+      "allowed_extra_columns": []
+    },
+    {
+      "area": "c",
+      "output": "forecast/results/direction_paired_tests.csv",
+      "reference_source": "taewoong_c_forecast_v5/results/direction_paired_tests.csv",
+      "reference_sha256": "eaa589226bcd35a11daebe9ce7baec18e0398799388c15f8467b5ecc57b81f50",
+      "rows": 4,
+      "ignored_reference_columns": [],
+      "allowed_extra_columns": []
+    },
+    {
+      "area": "c",
+      "output": "forecast/results/extreme_error_contributions.csv",
+      "reference_source": "taewoong_c_forecast_v5/results/extreme_error_contributions.csv",
+      "reference_sha256": "d4e9da389cbf37b988be69854f17e6d0c1c154e8e71b672308d1b929d5892cc1",
+      "rows": 22,
+      "ignored_reference_columns": [],
+      "allowed_extra_columns": []
+    },
+    {
+      "area": "c",
+      "output": "forecast/results/fallback_free_common_metrics.csv",
+      "reference_source": "taewoong_c_forecast_v5/results/fallback_free_common_metrics.csv",
+      "reference_sha256": "6e80f14d36f62da9b9fad7fd35ad886a2ed407b532db261c4ec48edf3da6a9de",
+      "rows": 11,
+      "ignored_reference_columns": [],
+      "allowed_extra_columns": []
+    },
+    {
+      "area": "c",
+      "output": "forecast/results/largest_ridge_errors.csv",
+      "reference_source": "taewoong_c_forecast_v5/results/largest_ridge_errors.csv",
+      "reference_sha256": "ee43cb438948f69ac47ee8bbeb3d2a6c06b49df15375099dd1aebbf12be290e6",
+      "rows": 6,
+      "ignored_reference_columns": [],
+      "allowed_extra_columns": []
+    },
+    {
+      "area": "c",
+      "output": "forecast/results/model_metrics.csv",
+      "reference_source": "taewoong_c_forecast_v5/results/model_metrics.csv",
+      "reference_sha256": "efce011e19eef96981108668fc80f32c692623f60371980dcff58bb6c82c3516",
+      "rows": 76,
+      "ignored_reference_columns": [],
+      "allowed_extra_columns": []
+    },
+    {
+      "area": "c",
+      "output": "forecast/results/near_zero_direction_sensitivity.csv",
+      "reference_source": "taewoong_c_forecast_v5/results/near_zero_direction_sensitivity.csv",
+      "reference_sha256": "b6a064a3bc561aecda1a793aaa3bf9807fc6a75679f050a9fa0f67661f86d377",
+      "rows": 33,
+      "ignored_reference_columns": [],
+      "allowed_extra_columns": []
+    },
+    {
+      "area": "c",
+      "output": "forecast/results/nonoverlap_metrics.csv",
+      "reference_source": "taewoong_c_forecast_v5/results/nonoverlap_metrics.csv",
+      "reference_sha256": "3dcc4d827fc6ec971eeb8633de2abab5bcb824abe16816c4c431cff4d10824db",
+      "rows": 44,
+      "ignored_reference_columns": [],
+      "allowed_extra_columns": []
+    },
+    {
+      "area": "c",
+      "output": "forecast/results/paired_loss_tests.csv",
+      "reference_source": "taewoong_c_forecast_v5/results/paired_loss_tests.csv",
+      "reference_sha256": "e10b8b7a1f92a6d40fdb5759c44c427aaef3160fed36221e56837ddca0936a2b",
+      "rows": 21,
+      "ignored_reference_columns": [],
+      "allowed_extra_columns": []
+    },
+    {
+      "area": "c",
+      "output": "forecast/results/predictions_all.csv",
+      "reference_source": "taewoong_c_forecast_v5/results/predictions_all.csv",
+      "reference_sha256": "160d8fd5ae577e20bf2201ff8b9d066253225d3749bcae5a0281f2d8516254b9",
+      "rows": 2660,
+      "ignored_reference_columns": [],
+      "allowed_extra_columns": []
+    },
+    {
+      "area": "c",
+      "output": "forecast/results/predictions_with_errors.csv",
+      "reference_source": "taewoong_c_forecast_v5/results/predictions_with_errors.csv",
+      "reference_sha256": "21ad828178d06ff4847371320e6d961c0b747e0d68f0a2b3fe14a5038f7cc880",
+      "rows": 2660,
+      "ignored_reference_columns": [],
+      "allowed_extra_columns": []
+    },
+    {
+      "area": "c",
+      "output": "forecast/results/regime_metrics.csv",
+      "reference_source": "taewoong_c_forecast_v5/results/regime_metrics.csv",
+      "reference_sha256": "6a8e5b6bac8af116d2f165cef433a4a0356363687caf9d5d5497914128c33b88",
+      "rows": 319,
+      "ignored_reference_columns": [],
+      "allowed_extra_columns": []
+    },
+    {
+      "area": "c",
+      "output": "forecast/results/secondary_vs_ridge_tests.csv",
+      "reference_source": "taewoong_c_forecast_v5/results/secondary_vs_ridge_tests.csv",
+      "reference_sha256": "ffb3f64af8a35565418c0ea36b0af4f789a8ec36bda432c9c2aa191f742ddaf1",
+      "rows": 2,
+      "ignored_reference_columns": [],
+      "allowed_extra_columns": []
+    },
+    {
+      "area": "c",
+      "output": "forecast/results/strict_four_release_subset_metrics.csv",
+      "reference_source": "taewoong_c_forecast_v5/results/strict_four_release_subset_metrics.csv",
+      "reference_sha256": "04979c1bacc9049f1ba2b0098bf1fdee78aa85ba219637b62ead8a73c9a237c4",
+      "rows": 11,
+      "ignored_reference_columns": [],
+      "allowed_extra_columns": []
+    },
+    {
+      "area": "c",
+      "output": "forecast/inputs/forecast_features.csv",
+      "reference_source": "taewoong_c_forecast_v5/inputs/forecast_features.csv",
+      "reference_sha256": "8e7326e7f89fe02e69d1fc9129fc5ccc3050ae4cc29b52e8115c5d58cdecd0a2",
+      "rows": 201,
+      "ignored_reference_columns": [],
+      "allowed_extra_columns": []
+    },
+    {
+      "area": "c",
+      "output": "forecast/inputs/forecast_features_lag8.csv",
+      "reference_source": "taewoong_c_forecast_v5/inputs/forecast_features_lag8.csv",
+      "reference_sha256": "f6811731e4c385b22e4c9acfb4f47302bf298a89db9bcacd0fb7dc4cb9a77c0e",
+      "rows": 201,
+      "ignored_reference_columns": [],
+      "allowed_extra_columns": []
+    }
+  ],
+  "comparison_tolerance": {
+    "reference_integer_elements": "exact, including mixed columns and NA float dtype",
+    "float_rtol": 0,
+    "float_atol": 1e-07,
+    "row_order": "exact"
+  }
+}
