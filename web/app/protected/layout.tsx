@@ -5,7 +5,6 @@
  */
 export const dynamic = "force-dynamic";
 
-import { DeployButton } from "@/components/deploy-button";
 import { ThemeSwitcher } from "@/components/theme-switcher";
 import { Button } from "@/components/ui/button";
 import { Sidebar } from "@/components/dashboard/sidebar";
@@ -35,7 +34,7 @@ export default async function ProtectedLayout({ children }: { children: React.Re
       <footer className="boost-footer">
         <div className="boost-footer-inner">
           <Link href="/protected/executive" className="boost-brand"><span className="boost-mark" aria-hidden="true"/><span><strong>BOOST</strong><small>태웅로직스 경영 브리핑</small></span></Link>
-          <div className="boost-footer-tools"><p>Powered by <a href="https://supabase.com/?utm_source=create-next-app&utm_medium=template&utm_term=nextjs" target="_blank" className="font-bold hover:underline" rel="noreferrer">Supabase</a></p><DeployButton/><ThemeSwitcher/></div>
+          <div className="boost-footer-tools"><ThemeSwitcher/></div>
         </div>
       </footer>
     </div>
