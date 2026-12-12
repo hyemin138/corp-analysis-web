@@ -1,6 +1,6 @@
 # C 운임·통항 전처리
 
-[대표 README](../../README.md)의 비공개 입력 스냅숏을 준비한 뒤 `research.run c-preprocess`를 실행합니다.
+[C 분석 README](../../analysis/c_external/README.md)의 비공개 입력 스냅숏을 준비한 뒤 `analysis.c_external.runner.run c-preprocess`를 실행합니다.
 
 - `pipeline.py`: 저장된 원자료 정제와 출력 연결.
 - `weekly.py`: SCFI·CCFI 원 셀 정제, 등록일+1일 가용일 정렬.

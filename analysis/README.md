@@ -8,8 +8,9 @@
 |---|---|---|---|
 | `a_company/` | A 회사 — 재무지표(`a_build.py`), 영업이익 감소 분해, 경쟁사 비교, 대손·채권·현금흐름 | `data/01_A_COMPANY/core·analysis_results/` | 추가 예정 |
 | `b_customer/` | B 고객산업 — 석유화학 수출 물량·단가·지역과 마진 비교 | `data/02_B_INDUSTRY/analysis_results/` | 있음 |
-| `c_external/` | C 외부환경 — 운임 상태 라벨·구간·전환, 통항 비교 | `data/03_C_MARKET/regime/` | 추가 예정 |
-| `c_external/forecast/` | C 운임 예측 — 특징 생성(`forecast_data.py`), 11개 모델 비교 (경보용) | `data/04_C_FORECAST/` | 추가 예정 |
+| `c_external/regime/` | C 외부환경 — 운임 상태 라벨·구간·전환, 통항 비교 | `data/03_C_MARKET/regime/` | 있음 |
+| `c_external/forecast/` | C 운임 예측 — 특징 생성(`forecast_data.py`), 11개 모델 비교 (경보용) | `data/04_C_FORECAST/` | 있음 |
+| `c_external/runner/` | C 실행·검증 도구 — 단계별 실행, 입력·누수 검증, 재현 대조, 단위 테스트 | | 있음 |
 | `abc_cross/` | A·B·C 교차분석 — 운임–마진 상관, B·C 기간 비교 | `data/05_ABC_BC_CROSS/` | 추가 예정 |
 | `d_strategy/` | D 경영전략 — A·B·C 결과 종합, KPI·기대효과 (코드 없음) | | |
 

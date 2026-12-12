@@ -1,6 +1,6 @@
 # C EUMED 예측
 
-[대표 README](../../../README.md)의 Python 3.12·NumPy 2.3.5·pandas 3.0.1 환경과 입력 계약을 따릅니다. 루트의 `research.run c-features → c-fit → c-evaluate`로 실행합니다. 원 설계 잠금 두 파일을 함께 받은 경우에만 `c-features` 다음 `research.prepare_lock`을 실행합니다. 둘 다 없는 새 로컬 잠금은 원 잠금 재현과 구분합니다.
+[C 분석 README](../README.md)의 Python 3.12·NumPy 2.3.5·pandas 3.0.1 환경과 입력 계약을 따릅니다. 저장소 루트에서 `analysis.c_external.runner.run c-features → c-fit → c-evaluate`로 실행합니다. 원 설계 잠금 두 파일을 함께 받은 경우에만 `c-features` 다음 `analysis.c_external.runner.prepare_lock`을 실행합니다. 둘 다 없는 새 로컬 잠금은 원 잠금 재현과 구분합니다.
 
 - `forecast_data.py`: 기존 목표·특징 생성. EUMED=(2×유럽+지중해)/3, 달력28일 후 100×로그변화.
 - `forecast_models.py`: 기존11사양 학습·예측·구간. 학습 목표 성숙 조건·훈련 표준화·Ridge alpha 유지. ARIMA/ETS 사양은 2025년 이전 개발 8원점에서 고정하여 이후 원점마다 재적합합니다(2025년 이전 원점은 기본 사양).
