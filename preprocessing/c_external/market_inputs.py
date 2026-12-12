@@ -2,7 +2,7 @@ from pathlib import Path
 import csv,json,hashlib,math
 import numpy as np
 import pandas as pd
-from research.runtime import area_root
+from analysis.c_external.runner.runtime import area_root
 ROOT=area_root("regime")
 OUT=ROOT/"inputs"
 INP=OUT

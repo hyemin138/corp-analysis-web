@@ -7,7 +7,7 @@
 |---|---|---|---|
 | `a_company/` | `a_prepare.py`, `a_inspect_inputs.py` | `A/inputs/` (재무패널·공시 원문 복사본) | 추가 예정 |
 | `b_customer/` | `customs_trade.py`, `clean_trade_b.py`, `build_taewoong_margin.py`, `build_b_quarterly.py`, `build_country_region.py` | `data/02_B_INDUSTRY/core/` | 있음 |
-| `c_external/` | 없음 (README 참고) | | 추가 예정 |
+| `c_external/` | `pipeline.py`, `weekly.py`, `market_inputs.py`, `native.py` | `_local/work/regime/inputs/` (`analysis/c_external/README.md` 참고) | 있음 |
 
 - D 경영전략은 A·B·C 분석 결과를 사용하므로 전처리 폴더 없음
 - 분석 코드가 불러 쓰는 전처리 코드는 분석 폴더에 함께 둠 (`a_build.py`, `forecast_data.py`)

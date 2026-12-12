@@ -6,16 +6,16 @@ from pathlib import Path
 
 
 def main():
-    root = Path(__file__).resolve().parent
+    repo = Path(__file__).resolve().parents[3]
     failures = []
-    files = [p for p in root.rglob('*') if p.is_file() and '__pycache__' not in p.parts]
+    files = []
     for relative in ['preprocessing/c_external','analysis/c_external']:
-        files += [p for p in (root.parent/relative).rglob('*') if p.is_file() and '__pycache__' not in p.parts]
-    files += [root.parent/name for name in ['.gitignore','.gitattributes','README.md'] if (root.parent/name).is_file()]
+        files += [p for p in (repo/relative).rglob('*') if p.is_file() and '__pycache__' not in p.parts]
+    files += [repo/name for name in ['.gitignore','.gitattributes','README.md'] if (repo/name).is_file()]
     forbidden_suffixes = {'.csv','.xls','.xlsx','.parquet','.pkl','.pickle','.joblib','.zip','.html','.pdf'}
     forbidden_names = ('abc_', 'bc_', 'margin_corr_', 'volatility_outlier_sensitivity')
     for p in files:
-        relative = str(p.relative_to(root.parent))
+        relative = p.relative_to(repo).as_posix()
         if p.suffix in forbidden_suffixes or (p.suffix == '.json' and p.name not in ['SOURCE_CODE_MANIFEST.json','REPRODUCTION_MANIFEST.json']):
             failures.append(relative+': raw data/output extension')
         if p.name.lower().startswith(forbidden_names):
