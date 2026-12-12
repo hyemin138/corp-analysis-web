@@ -66,6 +66,13 @@ export default async function Page({
         <p className="mt-2 text-sm text-muted-foreground">
           사용자 및 관리자 계정을 관리합니다.
         </p>
+
+        <Link
+          href="/protected/admin/datasets"
+          className="mt-4 inline-block rounded-md border px-4 py-2 text-sm"
+        >
+          데이터 관리 →
+        </Link>
       </header>
 
       {params.result && (
