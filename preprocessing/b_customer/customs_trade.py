@@ -18,7 +18,6 @@ COUNTRIES = []     # 국가코드 (비우면 전체 국가)
 OUT_FILE = "trade_hs_country_month.csv"
 # ===============================================================
 
-import os
 import sys
 import time
 import xml.etree.ElementTree as ET
