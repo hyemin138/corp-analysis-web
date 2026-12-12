@@ -88,10 +88,10 @@ def run(tables,p0dir,out,verified=False,source_hash='',scope='FILTERED_JSON_ONLY
     byreport=defaultdict(list)
     for t in tables:
         if primary(t):byreport[t['rcept_no']].append(t)
-    tmap={t['table_id']:t for t in tables};byp0=defaultdict(list)
+    byp0=defaultdict(list)
     for v in values:byp0[(v['rcept_no'],v['canonical_account'])].append(v)
     ages=[];ageqa=[];ratios=[];reported_rates=[];rate_candidates=[];movements=[];movementqa=[]
-    issue=[];report_rows=[];evidence_ids=set()
+    report_rows=[];evidence_ids=set()
     # Explicit labels searched independently of whether aging is present.
     rate_terms=['기대신용손실률','기대신용손실율','기대손실률','기대손실율','신용손실률','평균손실률','손상률']
     for receipt,arr in sorted(byreport.items()):
@@ -158,10 +158,10 @@ def run(tables,p0dir,out,verified=False,source_hash='',scope='FILTERED_JSON_ONLY
             if begin is None or end is None or not begin<=t['table_index']<end:continue
             if not ('매출채권' in text and '기초' in text and '기말' in text):continue
             if not ('대손상각비' in text or '기대신용손실전(환)입' in text):continue
-            header=None;col=None
+            col=None
             for r in g[:4]:
                 cols=[j for j,x in enumerate(r) if norm(x)=='매출채권']
-                if len(cols)==1:header=r;col=cols[0];break
+                if len(cols)==1:col=cols[0];break
             if col is None:continue
             evidence_ids.add(t['table_id'])
             movement_unit_ok=any(prev and len(prev['grid'])<=3 and '단위' in norm(str(prev['grid'])) and '천원' in norm(str(prev['grid'])) for prev in [idx.get(t['table_index']-d) for d in (1,2,3)])
@@ -267,7 +267,6 @@ def run(tables,p0dir,out,verified=False,source_hash='',scope='FILTERED_JSON_ONLY
     for v in values:mapping_groups[(v['account_label'],v['canonical_account'])].append(v)
     mappings=[]
     for (label,account),vs in sorted(mapping_groups.items()):
-        ts=[tmap[v['table_id']] for v in vs if v['table_id'] in tmap]
         note='매출채권 및 기타채권' if account.startswith('trade_receivables') or account=='loss_allowance' else '판매비와 관리비'
         mappings.append({'original_account_label':label,'canonical_account':account,'statement_basis':'CFS','note_topic':note,
                         'observed_period_start':min(v['period_start'] for v in vs),'observed_period_end':max(v['period_end'] for v in vs),
@@ -354,5 +353,5 @@ if __name__=='__main__':
                 if a.input:raise ValueError('--verify-raw와 --input은 함께 사용하지 않습니다.')
                 c.extract(root);tables=scan_original_tables(root);scope='ALL_PRIMARY_XML_TABLES'
             else:tables=c.readjson(source);scope='FILTERED_JSON_ONLY'
-            s=run(tables,a.p0_dir or root/'reports/p0_full',a.output or root/'reports/b_remaining',a.verify_raw,hashlib.sha256(source.read_bytes()).hexdigest(),scope,a.p1_dir or root/'reports/p1_annual')
+            s=run(tables,a.p0_dir or root/'reports/p0_full',a.output or root/'reports/p2_receivables',a.verify_raw,hashlib.sha256(source.read_bytes()).hexdigest(),scope,a.p1_dir or root/'reports/p1_annual')
     except (RuntimeError,ValueError,KeyError,FileNotFoundError,IndexError) as e:print('ERROR:',str(e),file=sys.stderr);sys.exit(2)

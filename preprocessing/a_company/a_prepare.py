@@ -3,7 +3,7 @@
 입력: 이전 연구 폴더 / 출력: data/a_legacy/A.
 주의: 팀 공유 ZIP만으로 실행할 수 없는 원본 참고 코드다."""
 from pathlib import Path
-import csv,hashlib,json,shutil
+import hashlib,shutil
 import pandas as pd
 R=Path(__file__).resolve().parents[2]/'data'/'a_legacy'; BASE=R.parent; A=R/'A'; V=BASE/'taewoong_ac_cluster_v2'; F=BASE/'taewoong_business_market_rootcause'; G=BASE/'taewoong_global_peer_case_study'
 for d in ['inputs','sources','logs','figures','figure_data']: (A/d).mkdir(parents=True,exist_ok=True)

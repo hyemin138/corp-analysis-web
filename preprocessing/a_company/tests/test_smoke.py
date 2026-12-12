@@ -10,9 +10,9 @@ from decimal import Decimal
 from pathlib import Path
 
 import collector
-import complete_track2_b
-import refine_track2_b
-import refine_track2_b_p1
+import refine_p2_receivables
+import refine_p0_accounts
+import refine_p1_annual
 
 
 class SmokeTests(unittest.TestCase):
@@ -47,7 +47,7 @@ class SmokeTests(unittest.TestCase):
 
     def test_period_meta_quarter(self):
         t = {'fiscal_period': '2025-03', 'member': 'synthetic', 'table_index': 0}
-        meta, evidence = refine_track2_b.period_meta(
+        meta, evidence = refine_p0_accounts.period_meta(
             t, 1, [['항목', '당기']], {}, 'flow')
         self.assertEqual(meta['period_start'], '2025-01-01')
         self.assertEqual(meta['period_end'], '2025-03-31')
@@ -55,7 +55,7 @@ class SmokeTests(unittest.TestCase):
         self.assertEqual(evidence, [])
 
     def test_annual_col_mapping(self):
-        self.assertEqual(refine_track2_b_p1.yearcols(['항목', '2025년', '2024년'], 2025),
+        self.assertEqual(refine_p1_annual.yearcols(['항목', '2025년', '2024년'], 2025),
                          {1: 2025, 2: 2024})
 
     def test_aging_schema(self):
@@ -63,7 +63,7 @@ class SmokeTests(unittest.TestCase):
             ['항목','3개월 이하','3~6개월','6~12개월','1년 초과','합계'],
             ['매출채권','1','2','3','4','10'],
         ]}
-        self.assertEqual(complete_track2_b.age_schema(t), 1)
+        self.assertEqual(refine_p2_receivables.age_schema(t), 1)
 
 
 if __name__ == '__main__':
