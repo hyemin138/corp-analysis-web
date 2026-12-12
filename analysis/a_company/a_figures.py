@@ -9,7 +9,7 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib import font_manager
-from a_build import ROOT,INPUT,METRICS,GROUP_NAMES,save,sha
+from a_build import INPUT,METRICS,GROUP_NAMES,save,sha
 RED='#cf443b';BLUE='#286887';GRAY='#8c9ba6';DARK='#213642'
 def render(m,stats,pos,b,out):
  """분석 결과로 그래프를 생성한다."""

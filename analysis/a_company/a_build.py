@@ -4,7 +4,7 @@
 주의: 원본 연구의 실행 구조이며 공시 원문 등 추가 입력이 필요하다."""
 from pathlib import Path
 from functools import lru_cache
-import argparse,csv,hashlib,json,math,re,sys
+import argparse,hashlib,json,math,re
 import numpy as np
 import pandas as pd
 from lxml import html

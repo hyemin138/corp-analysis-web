@@ -6,7 +6,7 @@ from build import ROOT,read,save
 from fractions import Fraction as F
 from statistics import median
 from lxml import html
-import re,json
+import re
 def n(x):
     """공시 금액의 부호와 쉼표를 처리한다."""
     return int(x.replace(',','').replace('(','-').replace(')','')) if x!='-' else 0

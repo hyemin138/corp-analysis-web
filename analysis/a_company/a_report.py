@@ -2,11 +2,8 @@
 
 입력: a_build.py 결과 및 원문 근거 / 출력: A의 Markdown 보고서.
 주의: 최종 보고서 v3 자체를 생성하는 코드는 아니다."""
-import json,math
-from pathlib import Path
-import numpy as np
 import pandas as pd
-from a_build import INPUT,RAW,METRICS,GROUP_NAMES,read
+from a_build import METRICS,GROUP_NAMES,read
 def fmt(v,n=2):
     """표시용 숫자의 자릿수를 정리한다."""
     return 'NA' if pd.isna(v) else f'{v:,.{n}f}'
@@ -24,7 +21,7 @@ def picture(key,caption):
     return f'\n![{caption}](figures/{key}.png)\n\n*{caption}. 각 점·계열의 근거: [figure_data/{key}.csv](figure_data/{key}.csv).*\n'
 def reports(out,m,g,stats,pos,b,s):
  """분석표와 근거를 활용해 보고서를 생성한다."""
- A=out/'A';p=m[(m.period_type=='FY')&(m.role=='primary')];t=p[p.company_id=='taewoong'].sort_values('year');latest=t[t.year==2025].iloc[0];names=dict(zip(m.company_id,m.company));fy25=p[p.year==2025];bridge=b[(b.period_type=='FY')&(b.year==2025)];bt=bridge[bridge.company_id=='taewoong'].iloc[0]
+ A=out/'A';p=m[(m.period_type=='FY')&(m.role=='primary')];t=p[p.company_id=='taewoong'].sort_values('year');latest=t[t.year==2025].iloc[0];fy25=p[p.year==2025];bridge=b[(b.period_type=='FY')&(b.year==2025)];bt=bridge[bridge.company_id=='taewoong'].iloc[0]
  def write(name,text):
      """보고서 파일을 저장한다."""
      (A/name).write_text(text.strip()+'\n',encoding='utf-8')

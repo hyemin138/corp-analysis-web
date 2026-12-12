@@ -3,7 +3,7 @@
 입력: 이전 A 결과와 편집 전 백업 / 출력: A/logs/editorial_N1_N4.
 주의: 백업이 없는 현재 팀 ZIP에서는 실행하지 않는다."""
 from pathlib import Path
-import csv,hashlib,json,shutil,sys
+import csv,hashlib,json,shutil
 import pandas as pd
 from a_report import reports
 
