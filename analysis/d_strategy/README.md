@@ -8,7 +8,7 @@ A·B·C 근거로 무엇을 할 것인가
 - 전략별 KPI와 기대효과 시뮬레이션
 
 ## 사용 데이터
-- 별도 코드·전처리 없음. `analysis/a_company/`, `b_customer/`, `c_external/`, `abc_cross/`의 결과를 사용
+- 별도 코드·전처리 없음. `analysis/a_company/`, `b_customer/`, `c_external/`의 결과를 사용 (A·B·C 교차분석은 범위 제외)
 
 ## 가정 (기대효과 시뮬레이션)
 | 전략 | 산식 | 근거 |
