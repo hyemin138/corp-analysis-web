@@ -3,7 +3,7 @@
 입력: data/a_deep_legacy/inputs / 출력: 분석 CSV.
 주의: 별도 원본 연구 입력 폴더가 필요하다."""
 from pathlib import Path
-import csv, hashlib, json
+import csv
 from fractions import Fraction as F
 ROOT=Path(__file__).resolve().parents[3]/'data'/'a_deep_legacy'
 def read(p):
@@ -42,7 +42,6 @@ def main():
     save('A_SEGMENT_PROFITABILITY.csv',segments)
     peers=[]
     ids=['taewoong','hansol','intergis','kctc','hanjin','hanex','cj']
-    available=sorted(set(r['company_id'] for r in panel))
     for r in panel:
         if r['period_type']!='FY' or r['company_id'] not in ids:continue
         a={k:r[k] for k in ['company_id','company','year','period','scope','statement_source_id','revenue','cogs','gp','op','cfo']}
@@ -53,10 +52,6 @@ def main():
     wc=[r for r in wc if r['unit']!='TEU']
     for r in wc:r.update(scope='consolidated',reuse='existing ROOTCAUSE result',period_type='FY' if r['period'].startswith('FY') else 'interim')
     save('A_BAD_DEBT_WORKING_CAPITAL.csv',wc)
-    return
-    save('A_B_C_EVIDENCE_REVIEW.csv',[dict(r,evidence_type='existing B observation; not customer linkage') for r in b])
-    checks={'gross_identities':True,'rational_decomposition_residuals':0,'peer_ids_requested':ids,'available_ids':available,'status':'PENDING_INDEPENDENT_QA'}
-    (ROOT/'logs/calculation_checks.json').write_text(json.dumps(checks,ensure_ascii=False,indent=2),encoding='utf-8')
 if __name__=='__main__':
     main()
     from financial_extra import run

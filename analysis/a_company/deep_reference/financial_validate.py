@@ -2,10 +2,8 @@
 
 입력: 원문 HTML과 build·financial_extra 결과 / 출력: 검증 로그.
 주의: 기존 원문과 작업 폴더 필요."""
-from financial_extra import ROOT,read,save,tables,n
-from pathlib import Path
-from fractions import Fraction as F
-import hashlib,json,shutil,subprocess,sys,re
+from financial_extra import ROOT,read,save,tables
+import hashlib,json
 def sha(p):
     """원본 바이트의 SHA-256 해시를 계산한다."""
     return hashlib.sha256(p.read_bytes()).hexdigest()
