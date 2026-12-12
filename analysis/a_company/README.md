@@ -60,7 +60,7 @@ python analysis/a_company/reproduce_a.py
 - 보고서 v3의 핵심 표시값과 팀 CSV를 이용한 재계산 33건 모두 통과 (분해는 원 단위로 확인, 표시값은 반올림 오차 허용)
 
 ### 기존 연구 코드
-- 원본 경로를 복원한 경우 `a_prepare.py` → `a_build.py`, 별도로 `deep_reference/build.py` → `financial_validate.py` 순서로 실행 (각 build 안에서 후속 모듈 호출)
+- 원본 경로를 복원한 경우 `preprocessing/a_company/a_prepare.py` → `a_build.py`, 별도로 `deep_reference/build.py` → `deep_reference/financial_validate.py` 순서로 실행 (각 build 안에서 후속 모듈 호출)
 - 필요 패키지 : numpy·pandas·lxml, `a_figures.py`는 matplotlib과 맑은 고딕 글꼴
 - 기존 테스트와 편집 전 백업이 팀 ZIP에 없어 `a_validate.py`·`a_editorial_verify.py`는 현재 ZIP만으로 재실행할 수 없음
 - 현재 패키지에서 전체 원문 재생성은 검증하지 않음
