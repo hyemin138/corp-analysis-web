@@ -20,6 +20,14 @@
 - `runner/`의 JSON manifest 2개는 **파일 식별자·SHA·대조 규칙만** 담고 있으며 관측 데이터가 아님
 - `runner/SOURCE_CODE_MANIFEST.json`은 원 코드에서 옮긴 파일의 SHA를 기록하므로, C 코드 파일을 고치면 이 값도 함께 갱신해야 `validate`가 통과함
 
+## 코드 원작성자와 정리 이력
+- 원 연구 코드 작성 : 박수용 (원본은 팀 ZIP `06_SUPPORT_REFERENCE/code/source_reference/C/`, `FORECAST/`)
+- 저장소 반영 : 팀 폴더 구조에 맞춘 import·경로 이식 (계산 코드 변경 없음)
+- 가독성 정리 : `regime/engine.py`, `forecast/`의 4개 파일에 한국어 주석·함수 설명·줄 간격 추가
+  - 계산 코드는 원본과 동일 (주석·설명·줄바꿈을 뺀 코드 구조(AST)가 정리 전과 같음을 확인)
+  - 파일 내용이 바뀌어 `SOURCE_CODE_MANIFEST.json`의 SHA를 함께 갱신
+  - 정리 전에 `prepare_lock`을 실행한 작업 폴더는 `prepare_lock`을 다시 실행해야 `c-fit` 통과 (코드 해시 기록 갱신)
+
 ## 사용 데이터
 팀 ZIP은 표준 결과 전달본으로, 전체 원자료·학습 입력을 대신하지 않습니다.
 C 재현에는 별도 승인받은 원 입력 스냅숏을 `_local/work/`에 준비해야 합니다.
@@ -90,6 +98,19 @@ if ((Test-Path '_local/work/forecast/audit/design_lock.json') -and
 `forecast/audit/`(잠금·진단), `forecast/dashboard/`(요약).
 검증 상태는 work-dir의 `input_verification_c_*.json`, `validation_c.json`,
 `comparison_c.json`에 남으며 오류 시 이전 PASS를 FAIL로 교체합니다.
+
+### 팀 공유 데이터와의 대응
+실행 결과 중 아래 파일은 팀 ZIP에 같은 이름으로 들어 있습니다 (행 수 일치, 팀 데이터 정리 과정에서 형식이 달라질 수 있음).
+
+| 실행 결과 (`_local/work/` 기준) | 팀 공유 데이터 (`data/` 기준) |
+|---|---|
+| `regime/analysis/runs.csv`, `transitions.csv`, `state_counts.csv`, `state_profiles.csv`, `legacy_cases.csv` | `03_C_MARKET/regime/` 같은 이름 |
+| `forecast/inputs/forecast_features.csv` | `04_C_FORECAST/targets/forecast_features.csv` (파일 동일) |
+| `forecast/results/model_metrics.csv`, `paired_loss_tests.csv`, `regime_metrics.csv` | `04_C_FORECAST/evaluations/` 같은 이름 |
+| `forecast/results/direction_intervals.csv`, `strict_four_release_subset_metrics.csv` | `04_C_FORECAST/evaluations/` 같은 이름 (파일 동일) |
+| `forecast/results/predictions_with_errors.csv` | `04_C_FORECAST/predictions/predictions_with_errors.csv` |
+
+- 데이터 없이 결과만 볼 때는 팀 ZIP의 위 파일 사용
 
 ## 기준 결과와 해석 주의
 - 완전입력 192개(개발 151·이후 설명 41), 설명용 9상태, 연속 62구간, 유효 53전환을 유지합니다.
