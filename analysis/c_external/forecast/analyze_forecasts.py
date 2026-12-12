@@ -1,7 +1,7 @@
 """Predeclared paired comparisons and descriptive failure diagnosis."""
 import sys
 from pathlib import Path
-from research.runtime import area_root
+from analysis.c_external.runner.runtime import area_root
 ROOT=area_root("forecast")
 import json,math
 import numpy as np

@@ -1,7 +1,7 @@
 """Connect the frozen input transformations without the discarded cluster search."""
 import numpy as np
 import pandas as pd
-from research.runtime import area_root
+from analysis.c_external.runner.runtime import area_root
 from preprocessing.c_external import weekly, market_inputs, native
 
 # Final adopted qualification union, not selected again on new data.

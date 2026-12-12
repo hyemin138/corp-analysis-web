@@ -3,7 +3,7 @@ from pathlib import Path
 import json,hashlib
 import numpy as np
 import pandas as pd
-from research.runtime import area_root
+from analysis.c_external.runner.runtime import area_root
 ROOT=area_root("forecast")
 def sha(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def savecsv(name,d):d.to_csv(ROOT/name,index=False,encoding='utf-8-sig',na_rep='NA',float_format='%.12g',lineterminator='\n')
