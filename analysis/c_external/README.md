@@ -153,10 +153,20 @@ if ((Test-Path '_local/work/forecast/audit/design_lock.json') -and
 - 후향 예측을 미래 성능·회사 이익 예측으로 해석하지 않음
 
 ## C 최종 HTML
-- ABCD 통합 제출본에 채택된 C 개별 완성본은 **`C_dashboard.html`** (시장 변화·운임/통항·같은 상태 비교·예측 신뢰도와 출처/검산)
-- 연구 관측 JSON과 전체 보고서 PDF가 내장되어 있고 공개 재배포 권한이 확인되지 않아, 팀의 데이터 미업로드 정책에 따라 **저장소에 올리지 않음**
-- 담당자 박수용에게 승인된 별도 제출파일을 받아 Chrome/Edge에서 더블클릭해 열기
-- 수신자는 파일의 이용조건을 확인해야 하며 HTML의 데이터를 추출·재공개하지 않음
+
+### 공개 단독 시안
+- [`prototype/c_external.html`](../../prototype/c_external.html): ABCD 통합본에서 C 화면만 분리한 단독 실행용 HTML
+- 시장 변화·운임/통항·같은 상태 비교·예측 신뢰도와 출처/검산 제공
+- Chrome/Edge에서 파일을 열고 승인된 팀 공유 최종 HTML 또는 C 시장 JSON을 선택하여 실행
+- 데이터 형식은 `c-market-desk/1.0`; `market.json` 및 `{"market": ...}` JSON도 지원
+- 선택 파일에서 C의 `market`만 사용하며 서버로 전송하지 않음. 공개 HTML에는 관측자료·보고서 PDF·A/B/D 화면이 없음
+- 현재 저장소 `prototype/integrated.html`의 C 실행 번들을 그대로 사용했으며, 분석 엔진이나 예측 평가 수치를 변경하지 않음
+
+### 원본 제출 파일
+- 기존 **`C_dashboard.html`**은 관측 JSON과 전체 보고서 PDF가 내장된 별도 제출본
+- 팀의 데이터 미업로드 정책에 따라 원본 전체는 계속 별도 전달하며, 승인된 파일은 담당자 박수용에게 받음
+- 해당 원본 또는 기존 최종 통합 HTML을 공개 단독 시안의 자료 선택 창에서 불러올 수 있음
+- 자료 이용조건을 확인하며 데이터를 추출·재공개하지 않음
 
 ## 코드 원작성자와 정리 이력
 - 원 연구 코드 작성 : 박수용 (원본은 팀 ZIP `06_SUPPORT_REFERENCE/code/source_reference/C/`, `FORECAST/`)
