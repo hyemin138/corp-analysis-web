@@ -14,7 +14,8 @@
 | B 고객산업 | 주력 화주(석유화학) 수출 변화가 이익률과 연결되나 | `analysis/b_customer/` |
 | C 외부환경 | 해상운임·통항 변화가 원인인가, 운임 예측은 쓸 만한가 | `analysis/c_external/` |
 | D 경영전략 | A·B·C 근거로 무엇을 할 것인가 (전략·KPI·기대효과) | `analysis/d_strategy/` |
-| A·B·C 교차 | 운임·수출·마진을 같은 기간으로 묶어 관계와 반례 확인 | `analysis/abc_cross/` |
+
+- A·B·C 교차분석은 팀 결정으로 연구 범위에서 제외
 
 ## 링크
 - 배포 주소 : (배포 후 작성)
@@ -24,7 +25,7 @@
 ## 기술 스택
 - 분석·전처리 : Python
 - 시안 : HTML
-- 웹 : React
+- 웹 : React (Next.js)
 - DB·인증 : Supabase
 - 배포 : Vercel
 
@@ -43,7 +44,6 @@ corp-analysis-web/
 │   │   ├── regime/             # C: 운임 9개 상태·구간·전환, 항로별 통항 비교
 │   │   ├── forecast/           # C: 운임 예측 11개 모델 비교 (경보용)
 │   │   └── runner/             # C: 단계별 실행·입력 검증·재현 대조·단위 테스트
-│   ├── abc_cross/              # A·B·C 분기 교차분석 (운임–마진 상관, 반례)
 │   └── d_strategy/             # D: 4대 전략·KPI·기대효과 가정 (코드 없음)
 ├── prototype/                  # 브리핑보드 HTML 시안 (관점별 + 통합본, 배포 안 함)
 ├── web/                        # 실제 웹 브리핑보드 (React, Vercel 배포, 성능 보고서 `PERFORMANCE_REPORT.md`)
@@ -97,14 +97,14 @@ corp-analysis-web/
 ### 어디에 넣나
 | 파일 종류 | 위치 | 예 |
 |---|---|---|
-| 원자료 수집·정제 코드 | `preprocessing/<관점>/` | `preprocessing/c_external/build_market_features.py` |
+| 원자료 수집·정제 코드 | `preprocessing/<관점>/` | `preprocessing/c_external/weekly.py` |
 | 분석·검정·모델링 코드 | `analysis/<관점>/` | `analysis/c_external/forecast/forecast_models.py` |
 | HTML 시안 | `prototype/` | `prototype/c_external.html` |
 | React 웹 | `web/` | |
 | 테이블 SQL·RLS | `db/` | |
 | 데이터(CSV·PDF·엑셀) | 올리지 않음 | 팀 공유 ZIP으로 전달 |
 
-- 관점 폴더 이름 : `a_company`, `b_customer`, `c_external`, `abc_cross`, `d_strategy`
+- 관점 폴더 이름 : `a_company`, `b_customer`, `c_external`, `d_strategy`
 - 서로 불러 쓰는(`import`) 코드는 같은 폴더에 둠
 - 새 파일을 넣으면 그 폴더 README의 파일 구성(실행 순서)에 한 줄 추가
 
@@ -118,6 +118,7 @@ corp-analysis-web/
 - 파일 맨 위 : 무엇을 하는지 한 줄, 입력·출력 파일, 주의할 점
 - 함수마다 : 무엇을 하는지 한 줄 (필요하면 두 줄)
 - 긴 함수 안 : 단계 구분 주석 (`# 1. ...`, `# 2. ...`)
+- 주석은 명사형으로 끝맺음 (예: `~ 계산`, `~ 저장`)
 - 짧고 핵심만, 이모지 쓰지 않음
 
 ```python
@@ -129,7 +130,7 @@ corp-analysis-web/
 """
 
 def build(delay=1):
-    """예측 시점별 특징과 28일 뒤 정답을 만든다."""
+    """예측 시점별 특징과 28일 뒤 정답 표"""
     # 1. 노선 운임으로 EUMED 계산
     ...
 ```
