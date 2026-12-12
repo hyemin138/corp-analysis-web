@@ -171,7 +171,7 @@ if ((Test-Path '_local/work/forecast/audit/design_lock.json') -and
 ## 코드 원작성자와 정리 이력
 - 원 연구 코드 작성 : 박수용 (원본은 팀 ZIP `06_SUPPORT_REFERENCE/code/source_reference/C/`, `FORECAST/`)
 - 저장소 반영 : 팀 폴더 구조에 맞춘 import·경로 이식 (계산 코드 변경 없음)
-- 가독성 정리 : `regime/engine.py`, `forecast/`의 4개 파일에 한국어 주석·함수 설명·줄 간격 추가
+- 가독성 정리 : `regime/engine.py`, `forecast/`의 4개 파일, `preprocessing/c_external/`의 4개 파일에 한국어 주석·함수 설명·줄 간격 추가
   - 계산 코드는 원본과 동일 (주석·설명·줄바꿈을 뺀 코드 구조(AST)가 정리 전과 같음을 확인)
   - 파일 내용이 바뀌어 `SOURCE_CODE_MANIFEST.json`의 SHA를 함께 갱신
   - 정리 전에 `prepare_lock`을 실행한 작업 폴더는 `prepare_lock`을 다시 실행해야 `c-fit` 통과 (코드 해시 기록 갱신)
