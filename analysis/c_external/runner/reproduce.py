@@ -51,7 +51,7 @@ def verify_inputs(work, area='c', phase='delivered'):
 
 
 def _verify_inputs(work,area,phase,report):
-    from research.guards import forecast_lock
+    from analysis.c_external.runner.guards import forecast_lock
     results = []
     lock_kind = forecast_lock(work/'forecast')
     report.update(phase=phase,lock_kind=lock_kind,results=results)

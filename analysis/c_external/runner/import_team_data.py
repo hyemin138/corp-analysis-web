@@ -4,7 +4,7 @@ import hashlib
 import json
 import zipfile
 from pathlib import Path
-from research.reproduce import specification, inside
+from analysis.c_external.runner.reproduce import specification, inside
 
 
 def main():

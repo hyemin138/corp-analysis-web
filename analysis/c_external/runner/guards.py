@@ -61,7 +61,7 @@ def forecast_lock(root):
     if amendment.exists() and not lock.exists():
         raise ValueError('Partial original lock: design_lock.json is missing')
     if lock.exists() and not amendment.exists():
-        current = Path(__file__).parent.parent/'analysis/c_external/forecast/forecast_models.py'
+        current = Path(__file__).resolve().parents[3]/'analysis/c_external/forecast/forecast_models.py'
         code_hash = hashlib.sha256(current.read_bytes()).hexdigest()
         config = json.loads(lock.read_text(encoding='utf8'))
         if config.get('code_hash') != code_hash:

@@ -2,7 +2,7 @@
 import os,sys
 os.environ.setdefault('OMP_NUM_THREADS','1');os.environ.setdefault('OPENBLAS_NUM_THREADS','1');os.environ.setdefault('MKL_NUM_THREADS','1')
 from pathlib import Path
-from research.runtime import area_root
+from analysis.c_external.runner.runtime import area_root
 ROOT=area_root("forecast")
 import json,hashlib,warnings,time,math
 import numpy as np

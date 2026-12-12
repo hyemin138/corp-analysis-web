@@ -7,7 +7,7 @@ from pathlib import Path
 from unittest.mock import patch
 import numpy as np
 import pandas as pd
-from research import guards, reproduce
+from analysis.c_external.runner import guards, reproduce
 
 
 class GuardTests(unittest.TestCase):
@@ -78,7 +78,7 @@ class GuardTests(unittest.TestCase):
             with self.assertRaises(ValueError): guards.forecast_lock(root)
             amendment.unlink();lock.write_text('{"code_hash":"old-original"}')
             with self.assertRaises(ValueError): guards.forecast_lock(root)
-            model=Path(guards.__file__).parent.parent/'analysis/c_external/forecast/forecast_models.py'
+            model=Path(guards.__file__).resolve().parents[3]/'analysis/c_external/forecast/forecast_models.py'
             lock.write_text(json.dumps({'code_hash':hashlib.sha256(model.read_bytes()).hexdigest()}))
             self.assertEqual(guards.forecast_lock(root),'NEW_LOCAL_LOCK')
             spec={'inputs':[{'area':'c','path':'forecast/inputs/unused.txt','sha256':'0'*64,'lock_only':True,'generated_by':None}]}
@@ -104,7 +104,7 @@ class GuardTests(unittest.TestCase):
             with patch.object(reproduce,'specification',return_value=spec):
                 with self.assertRaises(ValueError): reproduce.compare(work,work/'reference','c')
             self.assertEqual(json.loads(report.read_text())['status'],'FAIL')
-            from research import validate
+            from analysis.c_external.runner import validate
             report=work/'validation_c.json';report.write_text('{"status":"PASS"}')
             with patch.dict(os.environ,{'TAEWOONG_WORKDIR':str(work)}):
                 with self.assertRaises(FileNotFoundError): validate.main('c')

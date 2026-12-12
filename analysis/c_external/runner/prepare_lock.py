@@ -9,8 +9,8 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--work-dir', type=Path, default=Path('_local/work'))
     args = p.parse_args()
-    repo = Path(__file__).resolve().parent.parent
-    entries = json.loads((repo/'research/SOURCE_CODE_MANIFEST.json').read_text(encoding='utf8'))
+    repo = Path(__file__).resolve().parents[3]
+    entries = json.loads((Path(__file__).resolve().parent/'SOURCE_CODE_MANIFEST.json').read_text(encoding='utf8'))
     entry = next(x for x in entries if x['destination'].endswith('/forecast_models.py'))
     digest = hashlib.sha256((repo/entry['destination']).read_bytes()).hexdigest()
     if digest != entry['destination_sha256']:
