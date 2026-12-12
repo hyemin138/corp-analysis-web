@@ -45,50 +45,50 @@
     "source": "taewoong_c_regime_v4/code/engine_analysis.py",
     "source_sha256": "818b6b211c9193323e1f47d28929534ec767a8a434cdb069590f9e95953bfd0d",
     "destination": "analysis/c_external/regime/engine.py",
-    "destination_sha256": "efe1620c20fa7774a2be0ab59f0538e6fd9c2436f73e1899c45ba3923c049283",
+    "destination_sha256": "9650189a04079a52eacc52ffec04ed839053f188a0fe72a55b8ca2fba2be9737",
     "symbols": [
       "module"
     ],
-    "adaptation": "기존 계산 보존. 팀 폴더 구조에 맞춘 import·경로 이식 및 반복 주석 정리."
+    "adaptation": "기존 계산 보존. 팀 폴더 구조에 맞춘 import·경로 이식 및 반복 주석 정리. 이후 가독성을 위한 한국어 주석·줄 간격 추가 (계산 코드 구조는 원본과 동일)."
   },
   {
     "source": "taewoong_c_forecast_v5/code/forecast_data.py",
     "source_sha256": "aacb28265691d9f1ccd8f3dbd12329cb65273a90ace2438e0f4e87aeb428e5c0",
     "destination": "analysis/c_external/forecast/forecast_data.py",
-    "destination_sha256": "9aa284f215c54ab6f4306fab0d1d5892423f5b67745599c91d96ad5a4d2a3eeb",
+    "destination_sha256": "d6ad73fe86ebd2b06d6767d6c812bc69774bdc6e16203ff5d5817b63e892faf4",
     "symbols": [
       "module"
     ],
-    "adaptation": "기존 계산 보존. 팀 폴더 구조에 맞춘 import·경로 이식 및 반복 주석 정리."
+    "adaptation": "기존 계산 보존. 팀 폴더 구조에 맞춘 import·경로 이식 및 반복 주석 정리. 이후 가독성을 위한 한국어 주석·줄 간격 추가 (계산 코드 구조는 원본과 동일)."
   },
   {
     "source": "taewoong_c_forecast_v5/code/forecast_models.py",
     "source_sha256": "343e752cd5cbc4ff6881b31a8788b6d1f3b8deb5e935260d30b83e6e0909265b",
     "destination": "analysis/c_external/forecast/forecast_models.py",
-    "destination_sha256": "ad1d826a7f6ff2700a28b41a0a4f07c746433c5e9fd4d5ddbd3d9f1534781257",
+    "destination_sha256": "4869dacc61b552d4895c8d1fdcb9ee586a388032b0e4060a1dbe0fd6c4d98d0e",
     "symbols": [
       "module"
     ],
-    "adaptation": "기존 계산 보존. 팀 폴더 구조에 맞춘 import·경로 이식 및 반복 주석 정리."
+    "adaptation": "기존 계산 보존. 팀 폴더 구조에 맞춘 import·경로 이식 및 반복 주석 정리. 이후 가독성을 위한 한국어 주석·줄 간격 추가 (계산 코드 구조는 원본과 동일)."
   },
   {
     "source": "taewoong_c_forecast_v5/code/analyze_forecasts.py",
     "source_sha256": "16edfb958f1ed4a8390f13f16852558cc7ece6b400d9316963c9f5d0abfcb0aa",
     "destination": "analysis/c_external/forecast/analyze_forecasts.py",
-    "destination_sha256": "2d8574f0278a2b17769203706d07bd828184bd60bd08e2f0d54a7d246eea5a73",
+    "destination_sha256": "90dc4ebf75400638f4474bff3d5dfe0e1fca043fb6d9ad0dbd6481cd7ce25548",
     "symbols": [
       "module"
     ],
-    "adaptation": "기존 계산 보존. 팀 폴더 구조에 맞춘 import·경로 이식 및 반복 주석 정리."
+    "adaptation": "기존 계산 보존. 팀 폴더 구조에 맞춘 import·경로 이식 및 반복 주석 정리. 이후 가독성을 위한 한국어 주석·줄 간격 추가 (계산 코드 구조는 원본과 동일)."
   },
   {
     "source": "taewoong_c_forecast_v5/code/asof_fixed_train.py",
     "source_sha256": "e0f5334bf2fef7edee0d8af49a20c368d1babb9be274d59271442f9306d79040",
     "destination": "analysis/c_external/forecast/asof_fixed_train.py",
-    "destination_sha256": "99ebf38eaab9350b1c15c535eb7c85179c1c84e32d24bd25386388b588449b9f",
+    "destination_sha256": "7c66e96b9fd8f10416b9dbe71572d2c25b875d8f4c0ddda5d280fa28e07cfb90",
     "symbols": [
       "module"
     ],
-    "adaptation": "기존 계산 보존. 팀 폴더 구조에 맞춘 import·경로 이식 및 반복 주석 정리."
+    "adaptation": "기존 계산 보존. 팀 폴더 구조에 맞춘 import·경로 이식 및 반복 주석 정리. 이후 가독성을 위한 한국어 주석·줄 간격 추가 (계산 코드 구조는 원본과 동일)."
   }
 ]
