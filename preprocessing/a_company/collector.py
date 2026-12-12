@@ -196,7 +196,7 @@ class Store:
             self.db.commit()
             query = urllib.parse.urlencode({**params, 'crtfc_key': key})
             try:
-                req = urllib.request.Request(BASE + endpoint + '?' + query, headers={'User-Agent': 'Track2BCollector/' + VERSION})
+                req = urllib.request.Request(BASE + endpoint + '?' + query, headers={'User-Agent': 'TaewoongDartCollector/' + VERSION})
                 with urllib.request.urlopen(req, timeout=45) as resp:
                     payload = resp.read(64*1024*1024 + 1)
                 if len(payload) > 64*1024*1024:
