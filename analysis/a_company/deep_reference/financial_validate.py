@@ -4,12 +4,17 @@
 주의: 기존 원문과 작업 폴더 필요."""
 from financial_extra import ROOT,read,save,tables
 import hashlib,json
+
+
 def sha(p):
     """원본 바이트의 SHA-256 해시를 계산한다."""
     return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
 def run():
  """회계 항등식과 원문 대조 결과를 검증한다."""
  rows=read(ROOT/'logs/financial_cfo_source_rows.csv');note=[r for r in rows if r['file']=='finance_taewoong_q3_notes.html'];old=[r for r in rows if r['file']=='finance_taewoong_25q3_notes.html'];face=[r for r in rows if r['file']=='finance_taewoong_q3_cfs.html']
+
  def find(rs,s):
      """지정 계정에 대응하는 행을 찾는다."""
      return next(r for r in rs if s in r['account'])
@@ -40,4 +45,6 @@ def run():
    if r and ('매출총이익' in r[0] or '영업이익' in r[0]):samples.append(dict(file=file,table=ti,row=ri,account=r[0],values=' | '.join(r[1:])))
  save('logs/financial_html_samples.csv',samples)
  (ROOT/'logs/financial_validation.json').write_text(json.dumps(dict(peer_rows=42,prior_9m_wc_html_match=True,cfo_exact_bridge=True,status='AUTHOR_VERIFIED_PENDING_INDEPENDENT_QA'),indent=2),encoding='utf-8')
+
+
 if __name__=='__main__':run()

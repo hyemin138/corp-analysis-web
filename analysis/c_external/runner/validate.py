@@ -34,8 +34,10 @@ def validate_c(c,f,check,near):
 def _run(area):
     c, f = [area_root(x) for x in ['regime','forecast']]
     checks = []
+
     def check(name, passed):
         checks.append({'check':name, 'passed':bool(passed)})
+
     def near(name, actual, expected, atol=1e-7):
         check(name, np.isclose(actual,expected,rtol=0,atol=atol))
     validate_c(c,f,check,near)

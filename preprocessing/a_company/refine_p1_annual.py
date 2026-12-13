@@ -16,13 +16,17 @@ FIELDS=['value_id','dataset','rcept_no','report_nm','filed_date','report_year','
         'table_id','member','row','col','metric','business','item','market','row_level','mode',
         'raw_value','unit','value','value_eok','source_url','raw_sha256','derivation','input_value_ids','note']
 
+
 def norm(s):
     """공시 문자열을 정규화한다."""
     return re.sub(r'\s+','',str(s)).replace('&cr;','')
+
+
 def num(x):
  """금액을 수치로 변환한다."""
  try:return c.number(x)
  except ValueError:return None
+
 
 def yearcols(header,report_year):
     """연간 사업표의 연도별 열을 판별한다."""
@@ -35,6 +39,7 @@ def yearcols(header,report_year):
         elif base is not None and (m:=re.search(r'제(\d+)기',text)):result[i]=report_year+int(m[1])-base
     return result
 
+
 def mode_of(item):
     """운송 항목의 유형을 판별한다."""
     text=norm(item)
@@ -43,6 +48,7 @@ def mode_of(item):
     if '내륙' in text:return 'inland_unspecified'
     return 'other'
 
+
 def run(tables,out,verified=False,source_hash=''):
     """사업부문·물동량·운송매입의 연간 지표를 정제한다."""
     reports=defaultdict(list)
@@ -50,6 +56,7 @@ def run(tables,out,verified=False,source_hash=''):
         if t['member']==t['rcept_no']+'.xml' and t['fiscal_period'].endswith('-12') and '사업보고서' in t['report_nm']:
             reports[t['rcept_no']].append(t)
     values=[];selected=[];checks=[];issues=[]
+
     def record(t,year,ri,col,dataset,metric,business,unit,item='',market='',level='',mode='',note=''):
         """원문 좌표와 연간 지표를 기록한다."""
         raw=t['grid'][ri][col];v=num(raw)
@@ -64,6 +71,7 @@ def run(tables,out,verified=False,source_hash=''):
                    unit=unit,value=str(actual),value_eok='' if unit=='TEU' else str(actual/100000000),
                    derivation='direct_cell',input_value_ids='',note=note)
         values.append(row)
+
     def check(receipt,tid,name,left,right):
         """계산값과 대조값의 검증 결과를 기록한다."""
         diff=left-right
@@ -207,6 +215,7 @@ def run(tables,out,verified=False,source_hash=''):
                             '2018-2019 비교값·공시별 버전을 보존; 요약은 2020-2025','2020 구분 체계가 달라 3개 물류 부문 합산을 명시',
                             '내륙운송료는 트럭운송으로 단정하지 않음; 없는 운송수단은 공백 유지']}
     c.jsonout(out/'p1_summary.json',summary);print(json.dumps(summary,ensure_ascii=False,indent=2));return summary
+
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--root',type=Path,default=Path(__file__).resolve().parents[2]/'data'/'dart')

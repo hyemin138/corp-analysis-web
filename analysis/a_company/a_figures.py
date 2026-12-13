@@ -11,6 +11,8 @@ import matplotlib.pyplot as plt
 from matplotlib import font_manager
 from a_build import INPUT,METRICS,GROUP_NAMES,save,sha
 RED='#cf443b';BLUE='#286887';GRAY='#8c9ba6';DARK='#213642'
+
+
 def render(m,stats,pos,b,out):
  """분석 결과로 그래프를 생성한다."""
  font=Path('C:/Windows/Fonts/malgun.ttf')
@@ -19,6 +21,7 @@ def render(m,stats,pos,b,out):
  plt.rcParams.update({'font.size':11,'axes.unicode_minus':False,'axes.spines.top':False,'axes.spines.right':False,'figure.facecolor':'#ffffff','axes.labelcolor':DARK,'text.color':DARK,'axes.titleweight':'bold','savefig.facecolor':'white'})
  ao=out/'A';(ao/'figures').mkdir(parents=True,exist_ok=True);(ao/'figure_data').mkdir(exist_ok=True);catalog=[]
  primary=m[(m.role=='primary')&(m.period_type=='FY')];latest=primary[primary.year==2025].copy();names=dict(zip(m.company_id,m.company))
+
  def finish(fig,key,title,data,subtitle,unit):
   """그림과 그림별 데이터 및 출처를 저장한다."""
   fig.suptitle(title,x=.055,y=.99,ha='left',fontsize=21,fontweight='bold')

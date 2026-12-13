@@ -32,12 +32,18 @@ METRICS={
  'bad_debt_margin':('영업대손/매출','fraction','known operating bad-debt expense/revenue; NA is not zero'),
  'ar_revenue_closing':('기말채권/매출','ratio','ar_statement/revenue; mixed definitions, within-company only; NO cross-firm ranking')}
 GROUP_NAMES={'direct':'직접 사업중첩','adjacent':'인접 물류','direct_adjacent':'직접+인접','all_primary':'전체 primary','core_four_sensitivity':'직접 핵심4 민감도'}
+
+
 def read(name):
     """지정한 입력 자료를 읽는다."""
     return pd.read_csv(INPUT/name,keep_default_na=True)
+
+
 def sha(p):
     """원본 바이트의 SHA-256 해시를 계산한다."""
     return hashlib.sha256(Path(p).read_bytes()).hexdigest()
+
+
 def json_safe(x):
  """JSON에 저장할 수 있도록 결측값을 변환한다."""
  if isinstance(x,dict):return {str(k):json_safe(v) for k,v in x.items()}
@@ -46,16 +52,24 @@ def json_safe(x):
  if isinstance(x,(np.floating,float)):return None if not math.isfinite(x) else float(x)
  if pd.isna(x):return None
  return x
+
+
 def js(path,obj):
     """JSON 산출물을 저장한다."""
     path.parent.mkdir(parents=True,exist_ok=True);path.write_text(json.dumps(json_safe(obj),ensure_ascii=False,indent=2,allow_nan=False)+'\n',encoding='utf-8')
+
+
 def save(path,frame):
  """분석 결과 CSV를 저장한다."""
  path.parent.mkdir(parents=True,exist_ok=True)
  frame.to_csv(path,index=False,encoding='utf-8-sig',lineterminator='\n',float_format='%.15g',na_rep='')
+
+
 def div(a,b):
     """분모가 양수일 때만 비율을 계산한다."""
     return a/b if pd.notna(a) and pd.notna(b) and b>0 else np.nan
+
+
 def amount(s):
  """공시 금액 표기를 해석한다."""
  s=str(s).strip().replace('−','-')
@@ -64,21 +78,31 @@ def amount(s):
  if s.startswith('(') and s.endswith(')'):s='-'+s[1:-1]
  s=s.replace(',','')
  return int(float(s)) if re.fullmatch(r'-?\d+(?:\.0+)?',s) else None
+
+
 @lru_cache(None)
 def document(p):
  """공시 HTML 문서를 읽는다."""
  b=Path(p).read_bytes();enc='cp949' if re.search(br'charset\s*=\s*["\x27]?(?:euc-kr|ks_c_5601|cp949)',b[:3000],re.I) else 'utf-8'
  return html.fromstring(b.decode(enc))
+
+
 @lru_cache(None)
 def tables(p):
     """공시 HTML에서 표를 추출한다."""
     return [[[' '.join(' '.join(c.itertext()).split()) for c in row.xpath('./td|./th')] for row in t.xpath('./tr|./thead/tr|./tbody/tr|./tfoot/tr')] for t in document(p).xpath('//table')]
+
+
 def source_path(old):
     """기존 출처 경로를 보관 원문 위치에 연결한다."""
     return ROOT/'A/sources/v2'/Path(str(old).replace('\\','/')).relative_to('A')
+
+
 def freeze():
     """동결된 기업 분류 기준을 읽는다."""
     return json.loads((INPUT/'business_classification.json').read_text(encoding='utf-8'))
+
+
 def peer_table():
  """비교기업의 분류와 분석 포함 여부를 정리한다."""
  sel=read('selection.csv');cl=freeze()['classes'];sel['business_class']=sel.company_id.map(cl).fillna('excluded')
@@ -89,6 +113,8 @@ def peer_table():
  sel['same_tender_customer_proven']=False;sel['market_share_proven']=False
  sel['class_basis']='official_business_overlap; see evidence_register business rows; not financial distance'
  return sel
+
+
 def build_metrics():
  """기간과 회계 범위를 구분해 재무지표를 계산한다."""
  p=read('financial_panel.csv');g=peer_table();eligible=set(g[g.analysis_included].company_id)
@@ -137,6 +163,8 @@ def build_metrics():
   rows.append(r)
  keep=['company_id','company','year','period','period_type','months','scope','role','business_class','currency','statement_source_id','filed','edition']+RAW+['cogs_expense','sga_expense','cost_sign_policy','other_operating_items','bad_debt_location','outside_sga_bad_debt','sga_operating','other_sga','other_operating_ex_bad_debt','prior_revenue','prior_op','prior_assets','prior_equity','average_assets','average_equity','revenue_change','op_change','op_growth_status']+list(METRICS)+['interest_expense','interest_coverage','dso_comparable','receivable_comparison_note']
  return pd.DataFrame(rows)[keep]
+
+
 def group_statistics(metrics):
  """비교군별 중앙값·분위수와 태웅의 상대 위치를 계산한다."""
  p=metrics[(metrics.period_type=='FY')&(metrics.role=='primary')];peers=peer_table();classes=freeze()['classes'];rows=[];pos=[]
@@ -152,6 +180,8 @@ def group_statistics(metrics):
     rank=1+int((v>target).sum()) if n>=3 and pd.notna(target) else np.nan
     pos.append(dict(group=group,year=year,metric=metric,group_n=len(ids),valid_n=n,taewoong_value=target,rank_high_first=rank,rank_denominator=n+1 if pd.notna(rank) else np.nan,rank_label=f'{n+1}개 중 {int(rank)}위' if pd.notna(rank) else 'NA: n<3 or target missing',above_peer_count=int((v<target).sum()) if pd.notna(target) else np.nan,below_peer_count=int((v>target).sum()) if pd.notna(target) else np.nan,equal_peer_count=int((v==target).sum()) if pd.notna(target) else np.nan,target_minus_median=target-row['median'],interpretation='Observed high-value rank; not percentile or desirability score'))
  return pd.DataFrame(rows),pd.DataFrame(pos)
+
+
 def bridges(m):
  """영업이익 변화를 회계 항목으로 분해한다."""
  rows=[]
@@ -167,6 +197,8 @@ def bridges(m):
     bd=-delta('bad_debt');os=-delta('other_sga');ot=delta('other_operating_ex_bad_debt')
     rows.append(dict(company_id=c,company=b.company,role=b.role,period_type=period_type,from_period=a.period,to_period=b.period,year=int(b.year),revenue_change=delta('revenue'),op_change=op,op_margin_change=delta('op_margin'),gp_effect=gp,sga_face_effect=sg,other_operating_effect=other,bad_debt_effect=bd,other_sga_effect=os,other_operating_ex_bad_debt_effect=ot,bridge_residual=op-gp-sg-other,split_bridge_residual=op-gp-bd-os-ot,gp_revenue_scale_effect=delta('revenue')*div(a.gp,a.revenue),gp_margin_effect=b.revenue*(div(b.gp,b.revenue)-div(a.gp,a.revenue)),bad_debt_split_available=bool(pd.notna(bd) and pd.notna(os)),sga_missing=bool(pd.isna(a.sga_expense) or pd.isna(b.sga_expense)),note='Accounting identities, not causes; SGA positive cost; bad debt appears once; NA never zero'))
  return pd.DataFrame(rows)
+
+
 def evidence_register():
  """계정별 공시 원문 근거를 연결한다."""
  e=read('amount_evidence.csv').fillna('');rows=[]
@@ -208,6 +240,8 @@ def evidence_register():
    mt=re.search(kw,txt)
    if mt:rows.append(dict(evidence_id=f'IR_{filename}_{i}',company_id='taewoong',kind='company_explanation_not_causal_estimate',claim=kw,report_period='FY2025' if '25fy' in filename else '2026M9',published_date=rr.filed,url=rr.url,source_path=path.relative_to(ROOT).as_posix(),source_sha256=sha(path),locator=f'normalized text character {mt.start()}',excerpt=txt[max(0,mt.start()-100):mt.start()+500],value_krw='',verified='official company attributed explanation',source_id=path.stem))
  return pd.DataFrame(rows)
+
+
 def build_summary(m,stats,pos,b):
  """재무진단의 핵심 결과를 요약한다."""
  t=m[(m.company_id=='taewoong')&(m.period_type=='FY')];latest=t[t.year==2025].iloc[0]
@@ -215,6 +249,8 @@ def build_summary(m,stats,pos,b):
  counter=m[(m.period_type=='FY')&(m.role=='primary')&(m.year>2020)].copy()
  counter['case']=np.select([(counter.revenue_change>0)&(counter.op_change<0),(counter.revenue_change<0)&(counter.op_change>0)],['revenue_up_op_down','revenue_down_op_up'],default='other')
  return dict(schema_version='a_research_v3.1',status='executed; independent output QA pending',research_type='retrospective descriptive comparative; known v2 outcomes',model_fit_calls=0,as_of='2026-11-23',sample=dict(input_panel_rows=129,eligible_primary=11,auxiliary=6,annual_rows=int((m.period_type=='FY').sum()),m9_rows=int((m.period_type=='M9').sum()),m9_firms=4,comparison_excludes_target=True),n_by_class=freeze()['n_by_class_excluding_target'],classification=freeze(),taewoong_fy2025=latest.to_dict(),latest_relative_position=p25.to_dict('records'),annual_relative_position=pos[pos.metric.isin(['revenue_growth','asset_turnover_average','op_margin','cfo_margin'])].to_dict('records'),taewoong_2024_25_bridge=b[(b.company_id=='taewoong')&(b.period_type=='FY')&(b.year==2025)].to_dict('records')[0],m9_individual=m[m.period_type=='M9'][['company_id','company','period','revenue','op','gp_margin','op_margin','cfo_margin','revenue_growth','cfo','bad_debt']].to_dict('records'),counterexamples=counter[counter.case!='other'][['company_id','company','year','case','revenue_growth','revenue_change','op_change','op_margin','cfo_margin']].to_dict('records'),limitations=['No FY2019: FY2020 growth/average-balance metrics NA','M9 no ROA/ROE/turnover; only 4 companies; no pooled median n3','Quantiles require n>=5, observed rank n>=3; never percentile','Interest expense and interest coverage NA, never zero','Mixed AR definitions: no cross-firm DSO ranking','Auxiliary and separate statements excluded from primary statistics','SGA face missing for Yusung FY2023-25: no fabricated accounting decomposition','Business overlap is not same tender/customer or market share; direct boundary uncertain','Financial distance is frozen auxiliary; no homogeneous cluster claim','Consolidation changes, gross/net revenues, ROU and customer mix limit comparability'],artifacts=dict(metrics='A/financial_metrics.csv',groups='A/peer_groups.csv',statistics='A/group_statistics.csv',relative='A/relative_position.csv',bridge='A/accounting_bridge.csv',evidence='A/evidence_register.csv',figures='A/figure_data',contract='dashboard/a_contract.json'),definitions={k:dict(label=v[0],unit=v[1],formula=v[2]) for k,v in METRICS.items()})
+
+
 def main(output_root=None):
  """명령행 실행 절차를 처리한다."""
  out=Path(output_root) if output_root else ROOT;ao=out/'A';ao.mkdir(parents=True,exist_ok=True)
@@ -254,5 +290,7 @@ def main(output_root=None):
  save(ao/'output_manifest.csv',pd.DataFrame([dict(path=p.relative_to(out).as_posix(),sha256=sha(p),bytes=p.stat().st_size) for p in sorted(products)]))
  print(json.dumps(dict(metrics_rows=len(m),groups=len(g),group_stat_rows=len(stats),relative_rows=len(pos),bridges=len(b),evidence=len(e),figures=len(figure_list),model_fit_calls=0),ensure_ascii=False))
  return summary
+
+
 if __name__=='__main__':
  parser=argparse.ArgumentParser();parser.add_argument('--output-root',type=Path);args=parser.parse_args();main(args.output_root)

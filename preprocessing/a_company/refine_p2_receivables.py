@@ -15,25 +15,33 @@ import collector as c
 VERSION='0.1.0'
 D=Decimal
 
+
 def norm(s):
     """공시 문자열을 정규화한다."""
     return re.sub(r'\s+','',str(s)).replace('&cr;','')
+
+
 def num(s):
  """금액을 수치로 변환한다."""
  try:return c.number(s)
  except ValueError:return None
 
+
 def percent(s):
     """퍼센트 표기를 수치로 변환한다."""
     return num(str(s).strip().rstrip('%')) if '%' in str(s) else None
 
+
 def readcsv(p):
     """CSV 입력을 읽는다."""
     return c.csvin(p)
+
+
 def writecsv(p,rows,fields=None):
  """결과 CSV를 저장한다."""
  if fields is None:fields=list(dict.fromkeys(k for row in rows for k in row))
  c.csvout(p,rows,fields)
+
 
 def scan_original_tables(root):
     """Scan every primary XML table, including ones omitted by the original keyword filter."""
@@ -53,9 +61,12 @@ def scan_original_tables(root):
     if not tables:raise ValueError('수집 완료 원문이 없습니다.')
     return list({t['table_id']:t for t in tables}.values())
 
+
 def primary(t):
     """공시 본문 XML인지 확인한다."""
     return t['member']==t['rcept_no']+'.xml'
+
+
 def age_schema(t):
     """채권 경과기간 표의 구조를 판별한다."""
     g=t['grid']
@@ -65,6 +76,7 @@ def age_schema(t):
     if not ('3개월이하' in header[1] and '6개월' in header[2] and '12개월' in header[3] and '1년초과' in header[4]):return None
     rows=[i for i,row in enumerate(g) if row and norm(row[0])=='매출채권']
     return rows[0] if len(rows)==1 else None
+
 
 def bounds(arr):
     """경과기간 항목의 범위를 파악한다."""
@@ -241,6 +253,7 @@ def run(tables,p0dir,out,verified=False,source_hash='',scope='FILTERED_JSON_ONLY
     sga_accounts=sorted({v['canonical_account'] for v in values if v['canonical_account'] not in {'trade_receivables_gross','trade_receivables_net','loss_allowance'}})
     vi=defaultdict(list)
     for v in values:vi[(v['rcept_no'],v['canonical_account'],v['period_end'],v['value_kind'])].append(v)
+
     def choose(xs):
         """후보 중 기간과 검토 조건에 맞는 값을 선택한다."""
         if not xs:return None
@@ -299,6 +312,7 @@ def run(tables,p0dir,out,verified=False,source_hash='',scope='FILTERED_JSON_ONLY
         if source_hash and p1summary['source_json_sha256']!=source_hash:
             raise ValueError('P1 요약과 원문 해시 불일치. P1을 먼저 재실행하세요.')
         annuals={r['year']:r for r in readcsv(p1dir/'annual_business_summary.csv')}
+
         def own_annual(year,account):
             """해당 연도의 연간 계정값을 선택한다."""
             matches=[v for v in values if v['period_end']==year+'-12-31' and v['value_kind']=='annual'
@@ -341,6 +355,7 @@ def run(tables,p0dir,out,verified=False,source_hash='',scope='FILTERED_JSON_ONLY
                             'descriptive latest-own-report panel requires an as-of vintage choice before forecasting']}
     c.jsonout(out/'completion_summary.json',summary)
     print(json.dumps(summary,ensure_ascii=False,indent=2));return summary
+
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--root',type=Path,default=Path(__file__).resolve().parents[2]/'data'/'dart')

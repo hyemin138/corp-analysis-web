@@ -4,27 +4,39 @@
 주의: 최종 보고서 v3 자체를 생성하는 코드는 아니다."""
 import pandas as pd
 from a_build import METRICS,GROUP_NAMES,read
+
+
 def fmt(v,n=2):
     """표시용 숫자의 자릿수를 정리한다."""
     return 'NA' if pd.isna(v) else f'{v:,.{n}f}'
+
+
 def pct(v):
     """비율을 백분율로 표시한다."""
     return fmt(v*100)+'%' if pd.notna(v) else 'NA'
+
+
 def table(headers,rows):
  """보고서용 표를 생성한다."""
  def clean(x):
      """표시 문자열을 정리한다."""
      return str(x).replace('|','/').replace('\n',' ')
  return '| '+' | '.join(map(clean,headers))+' |\n|'+'|'.join(['---']*len(headers))+'|\n'+'\n'.join('| '+' | '.join(map(clean,r))+' |' for r in rows)+'\n'
+
+
 def picture(key,caption):
     """보고서에 그림과 근거 파일을 연결한다."""
     return f'\n![{caption}](figures/{key}.png)\n\n*{caption}. 각 점·계열의 근거: [figure_data/{key}.csv](figure_data/{key}.csv).*\n'
+
+
 def reports(out,m,g,stats,pos,b,s):
  """분석표와 근거를 활용해 보고서를 생성한다."""
  A=out/'A';p=m[(m.period_type=='FY')&(m.role=='primary')];t=p[p.company_id=='taewoong'].sort_values('year');latest=t[t.year==2025].iloc[0];fy25=p[p.year==2025];bridge=b[(b.period_type=='FY')&(b.year==2025)];bt=bridge[bridge.company_id=='taewoong'].iloc[0]
+
  def write(name,text):
      """보고서 파일을 저장한다."""
      (A/name).write_text(text.strip()+'\n',encoding='utf-8')
+
  def source(c):
   """보고서의 출처 문구를 구성한다."""
   e=pd.read_csv(A/'evidence_register.csv');z=e[(e.company_id==c)&(e.kind=='business_detail')]
