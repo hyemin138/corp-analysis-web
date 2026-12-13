@@ -22,6 +22,7 @@
 | `country_region_map.csv` | `data/02_B_INDUSTRY/core/country_region_map.csv` |
 
 ## 실행 전 준비
+- 패키지 설치 : Python 3.12 이상, `pip install -r requirements.txt` (pandas·numpy·requests·pdfplumber)
 - `customs_trade.py`는 공공데이터포털 인증키를 환경변수 `DATA_GO_KR_KEY`에서 읽음 (파일에 키를 쓰지 않음)
   - Windows 명령 프롬프트 : `set DATA_GO_KR_KEY=발급받은키` 후 같은 창에서 `python customs_trade.py`
   - PowerShell : `$env:DATA_GO_KR_KEY="발급받은키"`

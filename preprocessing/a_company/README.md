@@ -61,6 +61,7 @@ python -B -m unittest discover -s tests -v
 ## 기존 연구용 코드
 - `a_prepare.py`, `a_inspect_inputs.py`는 팀 공유 ZIP의 `06_SUPPORT_REFERENCE/code/source_reference/A/`에서 가져옴
 - 예전 연구 폴더(`data/taewoong_ac_cluster_v2/`, `data/taewoong_business_market_rootcause/`, `data/taewoong_global_peer_case_study/`)와 별도 보관 공시 HTML이 필요하며, 원래 입력이 없으면 실행하지 않음
+- 필요 패키지는 `analysis/a_company/requirements.txt`와 같음 (pandas·lxml)
 - 팀 공유 CSV로 핵심 수치를 재현하려면 `analysis/a_company/reproduce_a.py` 사용
 
 ## 범위와 출처

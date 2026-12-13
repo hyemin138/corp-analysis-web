@@ -48,11 +48,11 @@
 
 ## 실행
 ### 재현용
-- Python 3.10 이상, pandas 필요
+- Python 3.12 이상, 패키지는 `requirements.txt` (재현용은 pandas만 사용)
 - 팀 공유 ZIP의 `TAEWOONG_TEAM_DATA_FINAL/` **내부 내용**을 저장소 루트의 `data/`에 풀기 (원본 파일은 수정하지 않음)
 
 ```powershell
-python -m pip install pandas
+python -m pip install -r analysis/a_company/requirements.txt
 python analysis/a_company/reproduce_a.py
 ```
 
@@ -61,7 +61,7 @@ python analysis/a_company/reproduce_a.py
 
 ### 기존 연구 코드
 - 원본 경로를 복원한 경우 `preprocessing/a_company/a_prepare.py` → `a_build.py`, 별도로 `deep_reference/build.py` → `deep_reference/financial_validate.py` 순서로 실행 (각 build 안에서 후속 모듈 호출)
-- 필요 패키지 : numpy·pandas·lxml, `a_figures.py`는 matplotlib과 맑은 고딕 글꼴
+- 필요 패키지 : `requirements.txt` (numpy·pandas·lxml·matplotlib), `a_figures.py`는 맑은 고딕 글꼴도 필요
 - 기존 테스트와 편집 전 백업이 팀 ZIP에 없어 `a_validate.py`·`a_editorial_verify.py`는 현재 ZIP만으로 재실행할 수 없음
 - 현재 패키지에서 전체 원문 재생성은 검증하지 않음
 
