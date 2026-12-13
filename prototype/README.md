@@ -15,9 +15,8 @@
 - `web/`(React)을 만들 때 화면 구성·문구·그래프의 기준으로 사용
 
 ## 화면으로 보기
-- GitHub에서는 HTML이 코드로 보임 (정상)
+- GitHub에서는 HTML이 코드로 보임
 - 파일을 열고 오른쪽 위 다운로드(Download raw file) → 받은 파일을 더블클릭하면 브라우저에서 열림 (인터넷 연결 불필요)
-- 바로 보기 : https://raw.githack.com/hyemin138/corp-analysis-web/main/prototype/b_customer.html
 
 ## b_customer.html
 - 화면에 쓰는 데이터는 파일 안에 들어 있음 (`analysis/b_customer/` 결과와 같은 값)
