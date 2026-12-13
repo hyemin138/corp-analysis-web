@@ -30,7 +30,7 @@
 - `analysis_results/product_region_quarter.csv`는 B 코드 결과가 아니라 팀 데이터를 정리할 때 따로 만든 품목×지역×분기 지원표 (DB·웹에서 사용)
 
 ## 실행
-- 준비 : `pip install pandas matplotlib`
+- 준비 : Python 3.12 이상, `pip install -r requirements.txt` (pandas·matplotlib·scipy, scipy는 스피어만 상관계수 계산에 필요)
 - B 코드는 모든 파일이 한 폴더에 있다고 가정함. 위 표대로 입력 파일을 놓은 뒤 코드 폴더에서 실행
 
 ```powershell
