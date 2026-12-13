@@ -7,13 +7,19 @@ from fractions import Fraction as F
 from statistics import median
 from lxml import html
 import re
+
+
 def n(x):
     """공시 금액의 부호와 쉼표를 처리한다."""
     return int(x.replace(',','').replace('(','-').replace(')','')) if x!='-' else 0
+
+
 def tables(file):
  """공시 HTML에서 표를 추출한다."""
  d=(ROOT/'sources'/file).read_bytes();enc='euc-kr' if re.search(br'charset\s*=\s*["\x27]?(?:euc-kr|ks_c_5601|cp949)',d[:3000],re.I) else 'utf-8'
  return [[[' '.join(' '.join(c.itertext()).split()) for c in r.xpath('./td|./th')] for r in t.xpath('./tr|./thead/tr|./tbody/tr|./tfoot/tr')] for t in html.fromstring(d.decode(enc)).xpath('//table')]
+
+
 def run():
  """사업표 구성효과와 현금흐름 세부 분석을 생성한다."""
  p=read(ROOT/'inputs/financial_panel.csv');peers=read(ROOT/'A_PEER_COST_MARGIN_COMPARISON.csv');assert len(peers)==42

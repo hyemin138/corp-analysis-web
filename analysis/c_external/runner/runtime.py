@@ -2,8 +2,10 @@
 import os
 from pathlib import Path
 
+
 def area_root(area):
     return Path(os.environ.get('TAEWOONG_WORKDIR', '_local/work')).resolve()/area
+
 
 def prepare(area):
     root=area_root(area)

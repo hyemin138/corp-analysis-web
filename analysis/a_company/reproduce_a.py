@@ -136,6 +136,7 @@ def main(data, output):
     check('2026년 9개월 CFO',b.cfo/EOK,-161.68,.0051,'억원','financial_panel.csv; v3 p.12')
     check('9개월 CFO 변화',(b.cfo-a.cfo)/EOK,-240.71,.0051,'억원','financial_panel.csv; v3 p.12')
     # 보고서의 9개월 CFO 구성은 보관 주석 행을 이용해 차이를 구한다.
+
     def cash_delta(metric):
         """동일 9개월 누적 현금흐름 주석의 전년 대비 변화를 구한다."""
         return (int(one(credit,period='26M9',metric=metric).value)-int(one(credit,period='25M9',metric=metric).value))/EOK

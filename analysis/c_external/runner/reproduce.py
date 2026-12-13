@@ -26,6 +26,7 @@ def inside(root, relative):
 def report_run(path):
     """Replace a previous PASS before starting, including on exceptions."""
     record = {'status':'RUNNING'}
+
     def write():
         path.parent.mkdir(parents=True,exist_ok=True)
         temp = path.with_suffix(path.suffix+'.tmp')

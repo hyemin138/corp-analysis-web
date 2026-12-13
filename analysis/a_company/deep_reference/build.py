@@ -6,18 +6,26 @@ from pathlib import Path
 import csv
 from fractions import Fraction as F
 ROOT=Path(__file__).resolve().parents[3]/'data'/'a_deep_legacy'
+
+
 def read(p):
     """지정한 입력 자료를 읽는다."""
     with p.open(encoding='utf-8-sig',newline='') as f:return list(csv.DictReader(f))
+
+
 def save(name,rows):
     """분석 결과 CSV를 저장한다."""
     (ROOT/name).parent.mkdir(parents=True,exist_ok=True)
     keys=list(dict.fromkeys(k for r in rows for k in r))
     with (ROOT/name).open('w',encoding='utf-8-sig',newline='') as f:
         w=csv.DictWriter(f,keys);w.writeheader();w.writerows(rows)
+
+
 def num(x):
     """금액을 수치로 변환한다."""
     return int(x) if x else None
+
+
 def main():
     """명령행 실행 절차를 처리한다."""
     panel=read(ROOT/'inputs/financial_panel.csv')
@@ -52,6 +60,8 @@ def main():
     wc=[r for r in wc if r['unit']!='TEU']
     for r in wc:r.update(scope='consolidated',reuse='existing ROOTCAUSE result',period_type='FY' if r['period'].startswith('FY') else 'interim')
     save('A_BAD_DEBT_WORKING_CAPITAL.csv',wc)
+
+
 if __name__=='__main__':
     main()
     from financial_extra import run

@@ -10,16 +10,24 @@ from a_report import reports
 ROOT=Path(__file__).resolve().parents[2]/'data'/'a_legacy'
 A=ROOT/'A';LOG=A/'logs/editorial_N1_N4'
 CHANGED_MD={'COMPETITOR_SELECTION_AND_BUSINESS.md','COST_BRIDGE_AND_COUNTEREXAMPLES.md','RELATIVE_POSITION.md','A_FINAL_RESEARCH_REPORT.md'}
+
+
 def sha(p):
     """원본 바이트의 SHA-256 해시를 계산한다."""
     return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
 def read_csv(p):
  """CSV 기록을 읽는다."""
  with p.open(encoding='utf-8-sig',newline='') as f:return list(csv.DictReader(f))
+
+
 def write_csv(p,records,keys):
  """CSV 기록을 저장한다."""
  with p.open('w',encoding='utf-8-sig',newline='') as f:
   w=csv.DictWriter(f,fieldnames=keys,lineterminator='\n');w.writeheader();w.writerows(records)
+
+
 def main():
  """명령행 실행 절차를 처리한다."""
  baseline=read_csv(LOG/'baseline_manifest.csv')
@@ -64,4 +72,6 @@ def main():
  result=dict(status='PASS',scope='N1/N2/N4 wording and N3 individual-value caution only',qa_reference='qa/vera/A_ACTUAL_QA.md; PASS; no mandatory fixes',pre_edit_backup_files=13,baseline_files=len(baseline),changed_baseline_files=len(changed),unchanged_baseline_files=len(unchanged),protected_data_chart_changes=0,model_fit_calls=0,metric_or_statistics_recalculation_calls=0,figure_render_calls=0,code_regenerated_files=len(matches),manifest_entries_verified=len(entries),regeneration_matches=matches,changes=changed,pdf='unchanged; coordinator to regenerate',logs='A/logs/editorial_N1_N4')
  (LOG/'verification.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
  print(json.dumps({k:v for k,v in result.items() if k not in ['regeneration_matches','changes']},ensure_ascii=True))
+
+
 if __name__=='__main__':main()

@@ -8,13 +8,19 @@ import pandas as pd
 R=Path(__file__).resolve().parents[2]/'data'/'a_legacy'; BASE=R.parent; A=R/'A'; V=BASE/'taewoong_ac_cluster_v2'; F=BASE/'taewoong_business_market_rootcause'; G=BASE/'taewoong_global_peer_case_study'
 for d in ['inputs','sources','logs','figures','figure_data']: (A/d).mkdir(parents=True,exist_ok=True)
 manifest=[]
+
+
 def sha(p):
     """원본 바이트의 SHA-256 해시를 계산한다."""
     return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
 def cp(src,dst,url='',filed='',kind='input'):
     """원본을 복사하고 출처 및 해시를 기록한다."""
     dst.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(src,dst)
     manifest.append(dict(local_path=dst.relative_to(R).as_posix(),original_path=str(src),sha256=sha(dst),bytes=dst.stat().st_size,url=url,filed=filed,kind=kind))
+
+
 for name in ['financial_panel.csv','selection.csv','source_registry.csv','business_selection_evidence.csv','amount_evidence.csv','legacy_source_links.csv','four_firm_bridge.csv','taewoong_nearest_firms.csv','summary.json']:
     cp(V/'A'/name,A/'inputs'/name)
 cp(V/'A/legacy_tables/peer_panel.csv',A/'inputs/legacy_peer_panel.csv')

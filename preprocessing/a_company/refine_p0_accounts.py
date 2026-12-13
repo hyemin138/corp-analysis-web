@@ -28,26 +28,37 @@ FIELDS=['value_id','rcept_no','report_nm','filed_date','report_fiscal_period','t
  'raw_value','unit','value_krw','value_eok','analysis_value_krw','analysis_value_eok','derivation',
  'input_value_ids','available_date','source_url','raw_sha256','raw_revalidated','qa_status','note']
 
+
 def compact(s):
     """공백과 공시 특수 문자를 제거한다."""
     return re.sub(r'\s+','',str(s)).replace('&cr;','')
+
+
 def cleanlabel(s):
     """계정명 표기를 정규화한다."""
     return compact(s).strip('<>〈〉＜＞[]')
+
+
 def rowtext(row):
     """표 한 행을 검색용 문자열로 합친다."""
     return ' '.join(str(x) for x in row)
+
+
 def numeric(x):
  """변환할 수 있는 금액만 반환한다."""
  try:return c.number(x)
  except ValueError:return None
 
+
 def dates(y,m):
     """월말 기준 날짜를 생성한다."""
     return f'{y}-{m:02}-{calendar.monthrange(y,m)[1]}'
+
+
 def acct(s):
     """계정명을 표준 계정 ID로 변환한다."""
     return ALIASES.get(compact(s).replace(',판관비',''))
+
 
 def cfs_bounds(tables):
     """Ignore early contents-list mentions; use last major marker, then first CFS->OFS transition."""
@@ -62,6 +73,7 @@ def cfs_bounds(tables):
             finish=t['table_index'];break
     return begin,finish
 
+
 def sga_schema(t):
     """판관비 표의 열 구조를 판별한다."""
     g=t['grid']
@@ -73,6 +85,7 @@ def sga_schema(t):
         if len(salary)==1 and len(total)==1 and len(detail)>=8:
             return label_col,total[0],detail
     return None
+
 
 def receivable_schema(t):
     """매출채권 표의 열 구조를 판별한다."""
@@ -87,9 +100,11 @@ def receivable_schema(t):
         if len(candidates)==1:return i,candidates[0][0],candidates[0][1],gross,loss,net
     return None
 
+
 def preceding(t,index):
     """표 이전의 문맥을 찾는다."""
     return [index[(t['member'],t['table_index']-d)] for d in (1,2,3) if (t['member'],t['table_index']-d) in index]
+
 
 def unit_evidence(t,index):
     """금액 단위의 근거를 찾는다."""
@@ -99,6 +114,7 @@ def unit_evidence(t,index):
         text=compact(str(source['grid']))
         if re.search(r'단위[:：]?천원',text):return source['table_id']
     return None
+
 
 def period_meta(t,col,headers,index,kind):
     """표 열의 회계기간과 누적 여부를 판별한다."""
@@ -135,9 +151,11 @@ def run(tables,out,raw_verified=False,source_hash=''):
     for t in tables:
         if t['member']==t['rcept_no']+'.xml':byreport[t['rcept_no']].append(t)
     values=[];checks=[];issues=[];selected=[];movement_tables=[];scope_audit=[];report_audit=[];evidence_ids=set()
+
     def issue(t,reason,account='',kind='REVIEW_REQUIRED'):
         """검토 또는 보류 사유를 기록한다."""
         issues.append({'rcept_no':t['rcept_no'],'table_id':t['table_id'],'account':account,'status':kind,'reason':reason})
+
     def add(t,ri,col,label_col,account,meta,note=''):
         """원문 좌표와 정제값을 함께 기록한다."""
         raw=t['grid'][ri][col];v=numeric(raw)
@@ -151,6 +169,7 @@ def run(tables,out,raw_verified=False,source_hash=''):
                     analysis_value_krw=str(analysis),analysis_value_eok=str(analysis/100000000),derivation='direct_cell',input_value_ids='',
                     available_date=t['filed_date'],raw_revalidated='YES' if raw_verified else 'NO',qa_status='PARSED_REVIEW_REQUIRED',note=note,**meta)
         values.append(item);return item
+
     def check(t,name,left,right,note=''):
         """계산값과 대조값의 검증 결과를 기록한다."""
         delta=left-right
@@ -231,6 +250,7 @@ def run(tables,out,raw_verified=False,source_hash=''):
     long_index=defaultdict(list)
     for v in values:long_index[(v['rcept_no'],v['canonical_account'],v['period_end'],v['value_kind'])].append(v)
     quarter_rows=[];coverage=[];quarter_values=[]
+
     def choose(items,kind=None):
         """후보 중 기간과 검토 조건에 맞는 값을 선택한다."""
         items=[v for v in items if v['value_krw']!='']
@@ -321,6 +341,7 @@ def run(tables,out,raw_verified=False,source_hash=''):
     c.jsonout(out/'p0_summary.json',summary)
     print(json.dumps(summary,ensure_ascii=False,indent=2))
     return summary
+
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
