@@ -21,3 +21,10 @@ __pycache__/
 *.egg-info/
 # 로컬 성능 비교 서버·의존성·화면 증빙 (통합 결과만 별도 보존)
 .performance/
+
+# B 코드 실행 결과·입력 (코드 폴더 안에 생성됨, 저장소에 올리지 않음)
+preprocessing/b_customer/output/
+analysis/b_customer/output/
+preprocessing/b_customer/*.csv
+analysis/b_customer/*.csv
+dart_pdfs/
